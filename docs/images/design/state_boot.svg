@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="470" viewBox="0 0 1180 470">
+<rect x="0" y="0" width="1180" height="470" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">State machine: board (boot and main loop)</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">src/main.cpp setup() and loop()</text>
+<circle cx="40" cy="130" r="8" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="80" y="90" width="190" height="80" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+<text x="175.0" y="118.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Start</text>
+<text x="175.0" y="134.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">serial, error log,</text>
+<text x="175.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">buttons &amp; LED PWM</text>
+<rect x="320" y="90" width="170" height="80" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+<text x="405.0" y="126.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Mount SD</text>
+<text x="405.0" y="142.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">E101 if no card</text>
+<polygon points="545,113.0 562.0,130 545,147.0 528.0,130" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+<text x="545" y="105.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">firmware.bin?</text>
+<rect x="610" y="90" width="210" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="715.0" y="126.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Firmware update</text>
+<text x="715.0" y="142.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">sub-machine</text>
+<rect x="790" y="154" width="9" height="7" rx="2" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
+<rect x="805" y="154" width="9" height="7" rx="2" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
+<line x1="799" y1="157.5" x2="805" y2="157.5" stroke="#7c3aed" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="900" cy="130" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+<circle cx="900" cy="130" r="6" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="900" y="156" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">reboot into new firmware</text>
+<rect x="320" y="250" width="170" height="80" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+<text x="405.0" y="286.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Start audio</text>
+<text x="405.0" y="302.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">I2S driver (E205)</text>
+<rect x="560" y="250" width="210" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="665.0" y="286.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Scan card</text>
+<text x="665.0" y="302.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">sub-machine</text>
+<rect x="740" y="314" width="9" height="7" rx="2" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
+<rect x="755" y="314" width="9" height="7" rx="2" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
+<line x1="749" y1="317.5" x2="755" y2="317.5" stroke="#7c3aed" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="860" y="250" width="280" height="100" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1000.0" y="288.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Running</text>
+<text x="1000.0" y="304.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">loop: player.update, log failures,</text>
+<text x="1000.0" y="320.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">buttons, LEDs (5 ms), console</text>
+<polyline points="48.0,130.0 80.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="80.0,130.0 70.78939005997115,133.8941834230865 70.78939005997115,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="270.0,130.0 320.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="320.0,130.0 310.78939005997114,133.8941834230865 310.78939005997114,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="490.0,130.0 528.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="528.0,130.0 518.7893900599712,133.8941834230865 518.7893900599712,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="562.0,130.0 610.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="610.0,130.0 600.7893900599712,133.8941834230865 600.7893900599712,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="573.255" y="121.0" width="25.490000000000002" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="586.0" y="134.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">yes</text>
+<polyline points="820.0,130.0 889.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="889.0,130.0 879.7893900599712,133.8941834230865 879.7893900599712,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="830.095" y="121.0" width="48.81" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="854.5" y="134.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">Updated</text>
+<polyline points="694.0,170 694,205 440,205 439.0,250" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="439.0,250 435.3114074489837,240.70514739263785 443.0978519535635,240.87817949273963" fill="#dc2626" stroke="none" stroke-width="1"/>
+<rect x="567.7" y="196.0" width="124.60000000000001" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="630" y="209.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#dc2626">Failed (E1xx / E5xx)</text>
+<polyline points="545,147 545,205 440,205 439.0,250" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="439.0,250 435.3114074489837,240.70514739263785 443.0978519535635,240.87817949273963" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="506.02" y="171.0" width="77.96000000000001" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="545" y="184.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">no / no card</text>
+<polyline points="490.0,290.0 560.0,290.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="560.0,290.0 550.7893900599712,293.89418342308653 550.7893900599712,286.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="770.0,293.13432835820896 860.0,295.82089552238807" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="860.0,295.82089552238807 850.6772984299243,299.4385239493149 850.9096834802197,291.6536247644207" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="767.275" y="285.4776119402985" width="95.45" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="815.0" y="298.4776119402985" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">autoplay if set</text>
+<polyline points="944.0,350 944,410 665,410 665.0,330" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="665.0,330 668.8941834230865,339.21060994002886 661.1058165769135,339.21060994002886" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="728.125" y="394.0" width="153.75" height="32" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="805" y="407.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">rescan, or a button press</text>
+<text x="805" y="421.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">with an empty library</text>
+<polyline points="976.0,250 976.0,224 1024.0,224 1024.0,250" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1024.0,250 1020.1058165769135,240.78939005997114 1027.8941834230866,240.78939005997114" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="908.55" y="205.0" width="182.9" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="1000.0" y="218.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">console command / button event</text>
+</svg>

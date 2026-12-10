@@ -12,8 +12,9 @@ The pin and net map below **must match** [src/config.h](../src/config.h). If a p
    | Sheet | Contents |
    |---|---|
    | `Power.SchDoc` | J1 USB-C, R1/R2 CC, U4 ESD, U3 LDO, C1/C2, D1/R10 |
-   | `MCU.SchDoc` | U1 ESP32-S3, C3/C4, EN RC (R3/C5), SW2 BOOT, SW3 RESET, SW1 PLAY |
-   | `Audio.SchDoc` | U2 MAX98357A, C6/C7, R9 SD_MODE, J3 speaker |
+   | `MCU.SchDoc` | U1 ESP32-S3, C3/C4, EN RC (R3/C5), SW2 BOOT, SW3 RESET |
+   | `Buttons.SchDoc` | J7–J16 LED button ports p1–p10, Q1–Q10 LED MOSFETs, R11–R30 (one port drawn, then repeated, or use a multi-channel sheet) |
+   | `Audio.SchDoc` | Digital: U2 + U5 MAX98357A, C6/C7, C10/C11, R9/R31 SD_MODE, J3/J4 speakers. Analog: U6 PCM5102A, FB1, C12–C20, R32–R34, J5 3.5 mm jack, J6 line-out header |
    | `Storage.SchDoc` | J2 microSD, R4–R8 pull-ups, C8/C9 |
 3. Add a `Darko_MP3_Board.PcbDoc` to the project.
 
@@ -25,29 +26,70 @@ Work through these in order of preference:
 3. **Fallback, if a part is missing:** download the Altium model from SnapMagic or Ultra Librarian into a project library (`Darko_MP3_Board.SchLib` + `.PcbLib`). Check the pad sizes against the manufacturer's recommended land pattern before using it.
 
 ### Pin / net map
-![Schematic wiring](../docs/images/schematic_wiring.svg)
+[![Schematic wiring](../docs/images/schematic_wiring.svg)](../docs/images/schematic_wiring.svg)
+
+*Original: [schematic_wiring.svg](../docs/images/schematic_wiring.svg), drawn by [make_wiring_diagrams.py](../tools/make_wiring_diagrams.py)*
 
 | ESP32-S3 pin | Net | Connects to |
 |---|---|---|
-| GPIO4 | `I2S_BCLK` | U2 BCLK |
-| GPIO5 | `I2S_LRC` | U2 LRCLK |
-| GPIO6 | `I2S_DOUT` | U2 DIN |
+| GPIO4 | `I2S_BCLK` | U2 + U5 BCLK, U6 BCK |
+| GPIO5 | `I2S_LRC` | U2 + U5 LRCLK, U6 LRCK |
+| GPIO6 | `I2S_DOUT` | U2 + U5 DIN, U6 DIN |
 | GPIO10 | `SD_CS` | J2 DAT3/CD (10 k pull-up) |
 | GPIO11 | `SD_MOSI` | J2 CMD (10 k pull-up) |
 | GPIO12 | `SD_SCK` | J2 CLK |
 | GPIO13 | `SD_MISO` | J2 DAT0 (10 k pull-up) |
-| GPIO7 | `BTN_PLAY` | SW1 → GND (internal pull-up used) |
 | GPIO0 | `BOOT` | SW2 → GND |
 | EN | `EN` | SW3 → GND, R3 10 k to 3V3, C5 1 µF to GND |
 | GPIO19 / GPIO20 | `USB_DN` / `USB_DP` | U4 → J1 D-/D+ (both D+ pins and both D- pins tied) |
-| GPIO8 | spare | J2 card-detect, if the socket has one |
 
-Avoid GPIO 0/3/45/46 (strapping), 19/20 (USB), 26–32 (flash) and 35–37 (PSRAM on R8 variants) for any new signal.
+#### LED button ports
+Each port is a 4-pin **JST XH (2.50 mm)** header, B4B-XH-A; the button leads take an XHP-4 housing with SXH-001T-P0.6 crimps. Pinout: **1 SW** (to the switch GPIO, internal pull-up, switch closes to GND), **2 GND**, **3 LED+** (to VBUS), **4 LED−** (to the drain of that port's MOSFET). Each MOSFET gate gets its LED GPIO through a 100 Ω resistor, with a 100 k pull-down to GND; the source goes to GND.
+
+| Port | Connector | Switch GPIO (net) | LED GPIO (net) | MOSFET / gate R / pull-down | Default function (press / hold) |
+|---|---|---|---|---|---|
+| p1 | J7 | GPIO7 (`BTN1`) | GPIO15 (`LED1`) | Q1 / R11 / R21 | restart / stop |
+| p2 | J8 | GPIO16 (`BTN2`) | GPIO17 (`LED2`) | Q2 / R12 / R22 | play-pause / stop |
+| p3 | J9 | GPIO18 (`BTN3`) | GPIO8 (`LED3`) | Q3 / R13 / R23 | next |
+| p4 | J10 | GPIO9 (`BTN4`) | GPIO14 (`LED4`) | Q4 / R14 / R24 | previous |
+| p5 | J11 | GPIO21 (`BTN5`) | GPIO47 (`LED5`) | Q5 / R15 / R25 | skip forward |
+| p6 | J12 | GPIO39 (`BTN6`) | GPIO40 (`LED6`) | Q6 / R16 / R26 | skip back |
+| p7 | J13 | GPIO41 (`BTN7`) | GPIO42 (`LED7`) | Q7 / R17 / R27 | volume up |
+| p8 | J14 | GPIO1 (`BTN8`) | GPIO2 (`LED8`) | Q8 / R18 / R28 | volume down |
+| p9 | J15 | GPIO38 (`BTN9`) | GPIO48 (`LED9`) | Q9 / R19 / R29 | random |
+| p10 | J16 | GPIO44 (`BTN10`) | GPIO43 (`LED10`) | Q10 / R20 / R30 | stop |
+
+Functions are set in software ([src/config.h](../src/config.h)); the hardware for every port is the same.
+
+**10 ports is the maximum without resistor-ID expansion.** After the strapping, USB, flash and PSRAM pins, the module has 27 usable GPIOs: 3 go to I2S, 4 to the microSD card and the other 20 to 10 ports (one switch and one LED each). The LEDs of p1–p8 use the 8 LEDC PWM channels and p9–p10 use the sigma-delta modulator, so all 10 dim. More ports would need resistor-ID buttons, an I/O expander for the switches and a PWM driver (e.g. PCA9685) for the LEDs.
+
+Notes on the extra pins:
+- GPIO39–42 are also the JTAG pins, so external JTAG debugging isn't available while they're used for buttons (USB JTAG still works).
+- p10 uses UART0 (GPIO43 TX, GPIO44 RX). The custom PCB's console is on native USB, so UART0 is free, but the ROM prints its boot log on GPIO43 for about 0.3 s after reset, so the p10 LED glows briefly at power-up. On the DevKitC-1, UART0 is the serial console, so the firmware leaves p10 out of the DevKitC-1 build.
+- On the DevKitC-1 only, GPIO38 (v1.1) or GPIO48 (v1.0) also drives the on-board RGB LED, which flickers when p9 is used.
+
+Every usable GPIO is now taken. Don't use GPIO 0/3/45/46 (strapping), 19/20 (USB), 26–32 (flash) or 35–37 (PSRAM on R8 variants) for a new signal.
+
+#### Audio outputs (2 digital, 2 analog, mono or stereo)
+All four outputs share one I2S bus (`I2S_BCLK`, `I2S_LRC`, `I2S_DOUT`), so they play the same audio at the same time:
+
+| Output | Part | Connector | Channel |
+|---|---|---|---|
+| Digital 1 | U2 MAX98357A (3.2 W class D) | J3 `SPK1` (JST PH 2-pin) | Left, or (L+R)/2, set by R9 on SD_MODE |
+| Digital 2 | U5 MAX98357A (3.2 W class D) | J4 `SPK2` (JST PH 2-pin) | Right, or (L+R)/2, set by R31 on SD_MODE |
+| Analog 1 | U6 PCM5102A DAC, left (2.1 V RMS line level) | J5 `LINE` 3.5 mm jack tip, J6 pin 1 | Left |
+| Analog 2 | U6 PCM5102A DAC, right | J5 ring, J6 pin 3 | Right |
+
+- **Stereo:** set R9 for left and R31 for right (values from the MAX98357A SD_MODE table) and run `output stereo` (the default) on the console. The jack carries left and right.
+- **Mono:** run `output mono`; the firmware sends (L+R)/2 on both channels, so every output plays the mono mix whatever R9/R31 are set to. Two mono speakers can also be built in hardware by setting both R9 and R31 for (L+R)/2.
+- Fit only what a build needs: U5/J4 can be left off for one speaker, and U6 with its parts for no line out.
+- PCM5102A: SCK to GND (it makes its own clock from BCK), FMT to GND (I2S), FLT and DEMP to GND, XSMT high through R34 (not muted). AVDD from 3V3 through FB1 with C15 + C12, and 470 Ω + 2.2 nF (R32/C19, R33/C20) on each output. J5 and J6 carry line level for powered speakers or an external amplifier, not for driving speakers directly.
 
 ### Power
-- `VBUS` (5 V from J1) feeds U2 MAX98357A VDD directly (more output power) and U3 LDO → `3V3` for U1 and J2.
+- `VBUS` (5 V from J1) feeds the U2 and U5 MAX98357A VDD pins directly (more output power), and U3 LDO → `3V3` for U1, J2 and U6. Two amplifiers at full power can draw over 1 A from VBUS: use a USB-C supply rated 5 V / 2 A or more.
+- Button LEDs run from `VBUS`, switched on their low side by Q1–Q8. This suits 5 V LED buttons with a built-in resistor. For bare LEDs, add a series resistor; for 12 V buttons, supply LED+ from a 12 V rail instead.
 - Tie J2 DAT1 and DAT2 to 3V3 through 10 k even though they aren't used.
-- Connect U2's GAIN pin per its datasheet. Left floating gives 9 dB, which is a good start.
+- Connect the GAIN pins of U2 and U5 per the datasheet. Left floating gives 9 dB, which is a good start.
 
 ## 2. Board layout setup
 
@@ -55,10 +97,12 @@ Avoid GPIO 0/3/45/46 (strapping), 19/20 (USB), 26–32 (flash) and 35–37 (PSRA
 - FR-4, 1.6 mm thick, 1 oz copper, 2 layers: signals and power on top, a solid GND pour on the bottom.
 - Minimum trace/space 0.15 mm; vias 0.3 mm drill / 0.6 mm pad. These are within standard fab limits (JLCPCB, PCBWay, OSH Park).
 - `USB_DP`/`USB_DN`: route as a 90 Ω differential pair, short, with U4 next to J1.
-- Keep the I2S lines and the speaker output (U2 OUTP/OUTN, wide traces of at least 0.5 mm) away from the SD lines.
+- Keep the I2S lines and the speaker outputs (U2/U5 OUTP/OUTN, wide traces of at least 0.5 mm) away from the SD lines, and keep the class-D outputs away from U6 and the line-out traces.
 
-### Board outline (proposed: 60 × 40 mm, R2 corners, 4× M3 holes 3.5 mm in from the edges)
-![Board outline](../docs/images/board_outline.svg)
+### Board outline (proposed: 110 × 75 mm, R2 corners, 4× M3 holes 3.5 mm in from the edges)
+[![Board outline](../docs/images/board_outline.svg)](../docs/images/board_outline.svg)
+
+*Original: [board_outline.svg](../docs/images/board_outline.svg), drawn by [make_board_outline.py](../tools/make_board_outline.py)*
 
 1. If needed, change the size in `tools/make_board_outline.py` and run `python tools/make_board_outline.py`.
 2. In the PcbDoc: **File → Import → DXF/DWG** → `board_outline.dxf`. Set units to **mm** and map layer `BOARD_OUTLINE` → *Mechanical 1* and `MOUNTING_HOLES` → *Mechanical 13*.
@@ -66,7 +110,9 @@ Avoid GPIO 0/3/45/46 (strapping), 19/20 (USB), 26–32 (flash) and 35–37 (PSRA
 4. Place H1–H4 (3.2 mm plated pads) on the hole circles.
 
 ### Placement guide
-- **U1 ESP32-S3:** antenna end flush with (or hanging over) the top edge. Keep copper on every layer out of the antenna area, as the module datasheet specifies. Wi-Fi isn't used yet, but keep the option open.
-- **J1 USB-C:** left short edge. **J2 microSD:** right short edge, with the card opening facing out.
-- **J3 speaker, SW1 PLAY:** bottom long edge. SW2/SW3 can sit anywhere you can reach them.
-- U2 near J3; decoupling caps C4/C7/C9 right at their IC pins.
+The board outline picture shows this placement.
+- **U1 ESP32-S3:** top edge, right of centre, antenna end flush with (or hanging over) the edge. Keep copper on every layer out of the antenna area, as the module datasheet specifies. Wi-Fi isn't used yet, but keep the option open. SW2 BOOT and SW3 RESET sit next to it.
+- **Left edge (service side):** J1 USB-C, with U3 LDO and U4 ESD beside it, and J2 microSD with the card opening facing out.
+- **Top edge, left of U1 (audio):** J5 3.5 mm jack and J6 line-out header with U6 between them and FB1/C12–C20 around it; J3 SPK1 and J4 SPK2 with U2 and U5 right behind them.
+- **Bottom edge:** button ports J7–J12 (p1–p6). **Right edge:** J13–J16 (p7–p10). Each JST XH 4-pin header is 12.4 mm long; they're on a 15 mm pitch. Put each port's MOSFET (Q1–Q10) and its two resistors just inside its connector.
+- Decoupling caps C4/C7/C9/C11/C12–C14 right at their IC pins.

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520">
+<rect x="0" y="0" width="1180" height="520" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">State machine: LED (one per LED button)</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">LedController source per LED (led_controller.*); brightness comes from its Adjustable</text>
+<circle cx="60" cy="120" r="8" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="110" y="80" width="210" height="80" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+<text x="215.0" y="116.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">On (current)</text>
+<text x="215.0" y="132.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">current brightness</text>
+<rect x="110" y="310" width="210" height="80" rx="14" fill="#f9fafb" stroke="#6b7280" stroke-width="1.8"/>
+<text x="215.0" y="346.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Off</text>
+<text x="215.0" y="362.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">level 0</text>
+<rect x="520" y="80" width="210" height="80" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<text x="625.0" y="116.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Max</text>
+<text x="625.0" y="132.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">max brightness</text>
+<rect x="520" y="310" width="210" height="80" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<text x="625.0" y="346.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Min</text>
+<text x="625.0" y="362.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">min brightness</text>
+<rect x="880" y="170" width="260" height="130" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="1010.0" y="207.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Pattern</text>
+<text x="1010.0" y="223.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">Wave: rise → high → fall → low</text>
+<text x="1010.0" y="239.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">Flicker: random level &amp; hold</text>
+<text x="1010.0" y="255.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">synced (global clock) or</text>
+<text x="1010.0" y="271.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">restarts when set</text>
+<polyline points="68.0,120.0 110.00000000000001,120.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="110.00000000000001,120.0 100.78939005997117,123.8941834230865 100.78939005997117,116.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="30.104999999999997" y="87.0" width="83.79" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="72" y="100.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">boot: LEDs on</text>
+<polyline points="227.0,160.00000010244548 227.0,309.9999998975545" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="227.0,309.9999998975545 223.1058165769135,300.78938995752566 230.8941834230865,300.78938995752566" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="96.445" y="226.0" width="107.11" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="150" y="239.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">off, toggle onoff</text>
+<polyline points="203.0,309.9999998975545 203.0,160.00000010244548" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="203.0,160.00000010244548 206.8941834230865,169.21061004247434 199.1058165769135,169.21061004247434" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="234.36" y="226.0" width="101.28" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="285" y="239.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">on, toggle onoff</text>
+<polyline points="302.655874107187,309.9999998119044 570.0471780897727,160.00000001679535" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="570.0471780897727,160.00000001679535 563.9194417599474,167.90258487696227 560.108975692382,161.11001493043253" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="363.105" y="241.0" width="83.79" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="405" y="254.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">toggle maxoff</text>
+<polyline points="537.3441258928129,160.0000001880956 269.9528219102273,309.99999998320465" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="269.9528219102273,309.99999998320465 276.0805582400526,302.0974151230377 279.89102430761807,308.88998506956744" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="428.03999999999996" y="157.0" width="147.92000000000002" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="502" y="170.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">toggle maxoff (from max)</text>
+<polyline points="637.0,160.00000010244548 637.0,309.9999998975545" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="637.0,309.9999998975545 633.1058165769135,300.78938995752566 640.8941834230865,300.78938995752566" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="658.105" y="226.0" width="83.79" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="700" y="239.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">toggle maxmin</text>
+<polyline points="613.0,309.9999998975545 613.0,160.00000010244548" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="613.0,160.00000010244548 616.8941834230865,169.21061004247434 609.1058165769135,169.21061004247434" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="513.105" y="226.0" width="83.79" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="555" y="239.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">toggle maxmin</text>
+<polyline points="320.0,120.0 520.0,120.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="520.0,120.0 510.78939005997114,123.8941834230865 510.78939005997114,116.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="351.87" y="111.0" width="136.26000000000002" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="420.0" y="124.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">toggle maxoff / maxmin</text>
+<polyline points="520.0,350.0 320.0,350.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="320.0,350.0 329.21060994002886,346.10581657691347 329.21060994002886,353.89418342308653" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="407.255" y="341.0" width="25.490000000000002" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="420.0" y="354.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">off</text>
+<polyline points="730.0,151.36363636363637 880.0,196.16883116883116" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="880.0,196.16883116883116 870.0601485665347,197.2639811497187 872.2892263071525,189.80141653982423" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="766.02" y="164.76623376623377" width="77.96000000000001" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="805.0" y="177.76623376623377" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">pattern &lt;id&gt;</text>
+<polyline points="1010.0,300 1010,430 215,430 215.0,390" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="215.0,390 218.8941834230865,399.21060994002886 211.1058165769135,399.21060994002886" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="599.755" y="421.0" width="25.490000000000002" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="612.5" y="434.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">off</text>
+<polyline points="1010.0,170 1010,66 215,66 215.0,80" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="215.0,80 211.1058165769135,70.78939005997115 218.8941834230865,70.78939005997115" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="602.67" y="57.0" width="19.66" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="612.5" y="70.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">on</text>
+<polygon points="520,450 888,450 900,462 900,496 520,496" fill="#fffbeb" stroke="#b45309" stroke-width="1.2"/>
+<text x="530" y="470" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">Any state → Pattern with  led &lt;buttons&gt; pattern &lt;id&gt;.</text>
+<text x="530" y="486" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">bright up / down / set changes the level in every state.</text>
+</svg>

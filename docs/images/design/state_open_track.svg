@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="500" viewBox="0 0 1180 500">
+<rect x="0" y="0" width="1180" height="500" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Sub-state machine: open track</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">PlayerController::openCurrent(replay, direction): entered from Idle, Playing, Paused or Track ended</text>
+<circle cx="40" cy="140" r="8" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="80" y="100" width="170" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="165.0" y="136.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Close current</text>
+<text x="165.0" y="152.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">if not Idle</text>
+<rect x="300" y="100" width="190" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="395.0" y="136.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Open file</text>
+<text x="395.0" y="152.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">backend.open(track)</text>
+<polygon points="560,123.0 577.0,140 560,157.0 543.0,140" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+<text x="560" y="115.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">opened?</text>
+<rect x="630" y="100" width="170" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="715.0" y="136.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Learn length</text>
+<text x="715.0" y="152.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">setTrackLength</text>
+<polygon points="860,123.0 877.0,140 860,157.0 843.0,140" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+<text x="860" y="115.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">replay?</text>
+<rect x="920" y="210" width="200" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="1020.0" y="246.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Apply overrides</text>
+<text x="1020.0" y="262.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">track&#x27;s tracks.ini settings</text>
+<rect x="920" y="330" width="200" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="1020.0" y="366.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Push to backend</text>
+<text x="1020.0" y="382.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">volume, speed</text>
+<circle cx="1020" cy="450" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+<circle cx="1020" cy="450" r="6" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="1020" y="476" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">Playing (playNumber set)</text>
+<rect x="300" y="250" width="190" height="80" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="395.0" y="286.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Record error</text>
+<text x="395.0" y="302.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">failures++, lastError</text>
+<polygon points="395,378.0 412.0,395 395,412.0 378.0,395" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+<text x="372.0" y="385" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" fill="#6b7280">tries left?</text>
+<rect x="80" y="250" width="170" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="165.0" y="278.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Move</text>
+<text x="165.0" y="294.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">next / previous track</text>
+<text x="165.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">(skip direction)</text>
+<circle cx="560" cy="395" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+<circle cx="560" cy="395" r="6" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="560" y="421" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">Idle (nothing playable)</text>
+<polyline points="48.0,140.0 80.0,140.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="80.0,140.0 70.78939005997115,143.8941834230865 70.78939005997115,136.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="250.0,140.0 300.0,140.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="300.0,140.0 290.78939005997114,143.8941834230865 290.78939005997114,136.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="490.0,140.0 543.0,140.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="543.0,140.0 533.7893900599712,143.8941834230865 533.7893900599712,136.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="577.0,140.0 630.0,140.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="630.0,140.0 620.7893900599712,143.8941834230865 620.7893900599712,136.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="590.755" y="131.0" width="25.490000000000002" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="603.5" y="144.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">yes</text>
+<polyline points="800.0,140.0 843.0,140.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="843.0,140.0 833.7893900599712,143.8941834230865 833.7893900599712,136.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="877,140 1020,140 1020.0,210" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1020.0,210 1016.1058165769135,200.78939005997114 1023.8941834230865,200.78939005997114" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="1010.17" y="166.0" width="19.66" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="1020.0" y="179.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">no</text>
+<polyline points="860,157 860,370 920,370.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="920,370.0 910.7893900599712,373.89418342308653 910.7893900599712,366.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="826.85" y="251.0" width="66.30000000000001" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="860" y="264.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">yes (loop)</text>
+<polyline points="1020.0,290.0 1020.0,330.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1020.0,330.0 1016.1058165769135,320.78939005997114 1023.8941834230865,320.78939005997114" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="1020.0,410.0 1020.0,439.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1020.0,439.0 1016.1058165769135,429.78939005997114 1023.8941834230865,429.78939005997114" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="560,157 560,290 490,290.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="490,290.0 499.21060994002886,286.10581657691347 499.21060994002886,293.89418342308653" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="515.17" y="281.0" width="19.66" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="525.0" y="294.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">no</text>
+<polyline points="395.0,330.0 395.0,378.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="395.0,378.0 391.10581657691347,368.78939005997114 398.89418342308653,368.78939005997114" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="378,395 165,395 165.0,330" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="165.0,330 168.8941834230865,339.21060994002886 161.1058165769135,339.21060994002886" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="152.255" y="353.5" width="25.490000000000002" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="165.0" y="366.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">yes</text>
+<polyline points="199.0,250 199,215 395,215 395.0,180" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="395.0,180 398.89418342308653,189.21060994002886 391.10581657691347,189.21060994002886" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="412.0,395.0 549.0,395.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="549.0,395.0 539.7893900599712,398.89418342308653 539.7893900599712,391.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="421.115" y="386.0" width="118.77000000000001" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="480.5" y="399.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">no (or direction 0)</text>
+</svg>

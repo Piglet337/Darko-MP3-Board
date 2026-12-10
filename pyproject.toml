@@ -1,0 +1,3 @@
+# Python formatting for tools/*.py (Black; `python tools/format_code.py` runs it).
+[tool.black]
+line-length = 120

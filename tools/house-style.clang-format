@@ -1,0 +1,60 @@
+# Optional house style, base layout. Used only by `python tools/format_code.py --style house`,
+# which adds the rules clang-format can't express (one-line guard clauses, aligned columns,
+# section spacing, waterfalls, /* * */ comment blocks). The default style is ../.clang-format.
+BasedOnStyle: Google
+Language: Cpp
+Standard: c++11
+ColumnLimit: 120
+
+# Tab indent, tab width 4; spaces only for alignment
+UseTab: AlignWithSpaces
+IndentWidth: 4
+TabWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+IndentCaseLabels: true
+
+# One-line guards and cases (the script collapses multi-statement ones)
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AlignConsecutiveShortCaseStatements:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+  AlignCaseColons: false
+
+# Same block alignment everywhere: consecutive lines line up in columns
+AlignConsecutiveAssignments:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+AlignConsecutiveMacros:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+AlignConsecutiveBitFields:
+  Enabled: true
+AlignEscapedNewlines: Left
+
+# One row per line in braced tables (no packing into columns), so rows can be aligned
+BinPackArguments: false
+
+# Comments: keep as written, one space before end-of-line comments
+ReflowComments: Never
+SpacesBeforeTrailingComments: 1
+AlignTrailingComments:
+  Kind: Always
+
+DerivePointerAlignment: false
+PointerAlignment: Left
+IncludeBlocks: Preserve
+InsertNewlineAtEOF: true
+KeepEmptyLines:
+  AtStartOfBlock: true
+  AtEndOfFile: false

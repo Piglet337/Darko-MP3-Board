@@ -1,48 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="635" viewBox="0 0 780 635">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="985" viewBox="0 0 1280 985">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
-<rect x="0" y="0" width="780" height="635" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1280" height="985" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
 <text x="30" y="40" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Darko MP3 Board: board outline (proposed)</text>
-<text x="30" y="62" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#6b7280">60 × 40 mm · 1.6 mm FR-4, 2-layer · R2 corners · dashed boxes = proposed placement</text>
-<rect x="110" y="110" width="600.0" height="400.0" rx="20.0" fill="#1f6f43" stroke="#0f3d24" stroke-width="2"/>
-<rect x="320.0" y="170.0" width="180.0" height="195.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="410.0" y="267.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">U1 ESP32-S3</text>
-<text x="410.0" y="282.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">WROOM-1 module</text>
-<rect x="320.0" y="110.0" width="180" height="60" rx="0" fill="#ef4444" fill-opacity="0.45" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="410.0" y="144.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">antenna keep-out</text>
-<rect x="110" y="265.0" width="75.0" height="90.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="147.5" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">J1</text>
-<text x="147.5" y="325.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">USB-C</text>
-<rect x="570.0" y="235.0" width="140.0" height="150.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="640.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">J2</text>
-<text x="640.0" y="325.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">microSD</text>
-<rect x="530.0" y="450.0" width="60.0" height="60" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="560.0" y="484.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J3</text>
-<rect x="545.0" y="390.0" width="30.0" height="30" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="560.0" y="409.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#ffffff">U2</text>
-<rect x="234.0" y="448.0" width="52.000000000000014" height="52.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="260.0" y="478.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">SW1</text>
-<rect x="210" y="150.0" width="51.99999999999999" height="51.99999999999999" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="236.0" y="180.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">SW2</text>
-<rect x="210" y="230.0" width="51.99999999999999" height="51.99999999999999" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="236.0" y="260.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">SW3</text>
-<text x="410.0" y="450.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#ffffff" opacity="0.85">DARKO MP3</text>
-<circle cx="145.0" cy="475.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
-<circle cx="145.0" cy="475.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<circle cx="675.0" cy="475.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
-<circle cx="675.0" cy="475.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<circle cx="675.0" cy="145.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
-<circle cx="675.0" cy="145.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="30" y="62" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#6b7280">110 × 75 mm · 1.6 mm FR-4, 2-layer · R2 corners · dashed boxes = proposed placement (connectors at the edges, mating side out)</text>
+<rect x="110" y="110" width="1100.0" height="750.0" rx="20.0" fill="#1f6f43" stroke="#0f3d24" stroke-width="2"/>
+<rect x="730.0" y="170.0" width="180.0" height="195.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="820.0" y="267.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">U1 ESP32-S3</text>
+<text x="820.0" y="282.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">WROOM-1 module</text>
+<rect x="730.0" y="110.0" width="180" height="60" rx="0" fill="#ef4444" fill-opacity="0.45" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="820.0" y="144.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">antenna keep-out</text>
+<rect x="950" y="207.99999999999997" width="52.00000000000003" height="52.00000000000003" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="976.0" y="238.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">SW2</text>
+<rect x="950" y="288.0" width="52.00000000000003" height="52.00000000000003" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="976.0" y="318.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">SW3</text>
+<rect x="110" y="615.0" width="75.0" height="90.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="147.5" y="660.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">J1</text>
+<text x="147.5" y="675.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">USB-C</text>
+<rect x="200" y="615.0" width="35.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="217.5" y="634.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#ffffff">U4</text>
+<rect x="200" y="675.0" width="35.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="217.5" y="694.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#ffffff">U3</text>
+<rect x="110" y="370.0" width="140" height="150" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="180.0" y="445.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">J2</text>
+<text x="180.0" y="460.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">microSD</text>
+<rect x="230" y="110.0" width="60" height="120.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="260.0" y="170.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">J5</text>
+<text x="260.0" y="185.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">LINE</text>
+<rect x="320" y="110.0" width="98.99999999999999" height="57.5" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="369.5" y="138.75" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">J6</text>
+<text x="369.5" y="153.75" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">LINE</text>
+<rect x="335.0" y="230.0" width="65.0" height="45.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="367.5" y="256.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#ffffff">U6</text>
+<rect x="460" y="110.0" width="60" height="45.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="490.0" y="132.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J3</text>
+<text x="490.0" y="147.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">SPK1</text>
+<rect x="560" y="110.0" width="60" height="45.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="590.0" y="132.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J4</text>
+<text x="590.0" y="147.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">SPK2</text>
+<rect x="475.0" y="180.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="490.0" y="199.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#ffffff">U2</text>
+<rect x="575.0" y="180.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="590.0" y="199.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#ffffff">U5</text>
+<text x="425.0" y="320.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#d1fae5">audio: 2 digital (SPK1/2) + 2 analog (LINE L/R)</text>
+<rect x="225.0" y="802.5" width="123.99999999999999" height="57.5" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="287.0" y="831.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J7</text>
+<text x="287.0" y="846.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p1</text>
+<rect x="272.0" y="755.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="287.0" y="774.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q1</text>
+<rect x="375.0" y="802.5" width="123.99999999999999" height="57.5" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="437.0" y="831.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J8</text>
+<text x="437.0" y="846.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p2</text>
+<rect x="422.0" y="755.0" width="30.000000000000036" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="437.0" y="774.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q2</text>
+<rect x="525.0" y="802.5" width="123.99999999999999" height="57.5" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="587.0" y="831.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J9</text>
+<text x="587.0" y="846.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p3</text>
+<rect x="572.0" y="755.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="587.0" y="774.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q3</text>
+<rect x="675.0" y="802.5" width="124.00000000000006" height="57.5" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="737.0" y="831.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J10</text>
+<text x="737.0" y="846.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p4</text>
+<rect x="722.0" y="755.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="737.0" y="774.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q4</text>
+<rect x="825.0" y="802.5" width="124.00000000000006" height="57.5" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="887.0" y="831.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J11</text>
+<text x="887.0" y="846.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p5</text>
+<rect x="872.0" y="755.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="887.0" y="774.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q5</text>
+<rect x="975.0" y="802.5" width="124.00000000000006" height="57.5" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1037.0" y="831.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J12</text>
+<text x="1037.0" y="846.25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p6</text>
+<rect x="1022.0" y="755.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1037.0" y="774.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q6</text>
+<rect x="1152.5" y="633.0" width="57.5" height="123.99999999999999" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1181.25" y="695.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J13</text>
+<text x="1181.25" y="710.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p7</text>
+<rect x="1105.0" y="680.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1120.0" y="699.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q7</text>
+<rect x="1152.5" y="488.0" width="57.5" height="124.00000000000003" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1181.25" y="550.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J14</text>
+<text x="1181.25" y="565.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p8</text>
+<rect x="1105.0" y="535.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1120.0" y="554.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q8</text>
+<rect x="1152.5" y="343.0" width="57.5" height="124.00000000000006" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1181.25" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J15</text>
+<text x="1181.25" y="420.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p9</text>
+<rect x="1105.0" y="390.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1120.0" y="409.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q9</text>
+<rect x="1152.5" y="197.99999999999997" width="57.5" height="124.00000000000006" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1181.25" y="260.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">J16</text>
+<text x="1181.25" y="275.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">p10</text>
+<rect x="1105.0" y="245.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1120.0" y="264.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q10</text>
+<text x="590" y="540.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#ffffff" opacity="0.85">DARKO MP3</text>
+<text x="590" y="590.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#d1fae5">10 LED button ports · 4 audio outputs</text>
+<circle cx="145.0" cy="825.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
+<circle cx="145.0" cy="825.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<circle cx="1175.0" cy="825.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
+<circle cx="1175.0" cy="825.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<circle cx="1175.0" cy="145.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
+<circle cx="1175.0" cy="145.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <circle cx="145.0" cy="145.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
 <circle cx="145.0" cy="145.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="675.0" y1="115.0" x2="675.0" y2="88" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/>
-<text x="669.0" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#334155">4× Ø3.2 mm (M3), 3.5 mm from edges</text>
-<line x1="110" y1="516.0" x2="110" y2="561.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
-<line x1="710.0" y1="516.0" x2="710.0" y2="561.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
-<line x1="110" y1="555.0" x2="710.0" y2="555.0" stroke="#334155" stroke-width="1.5" stroke-linecap="round" marker-start="url(#arr)" marker-end="url(#arr)"/>
-<text x="410.0" y="577.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f2937">60.0 mm</text>
+<line x1="1175.0" y1="115.0" x2="1175.0" y2="88" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1169.0" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#334155">4× Ø3.2 mm (M3), 3.5 mm from edges</text>
+<line x1="110" y1="866.0" x2="110" y2="911.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+<line x1="1210.0" y1="866.0" x2="1210.0" y2="911.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+<line x1="110" y1="905.0" x2="1210.0" y2="905.0" stroke="#334155" stroke-width="1.5" stroke-linecap="round" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="660.0" y="927.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f2937">110.0 mm</text>
 <line x1="104" y1="110" x2="59" y2="110" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
-<line x1="104" y1="510.0" x2="59" y2="510.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
-<line x1="65" y1="110" x2="65" y2="510.0" stroke="#334155" stroke-width="1.5" stroke-linecap="round" marker-start="url(#arr)" marker-end="url(#arr)"/>
-<text x="53" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f2937" transform="rotate(-90 53 310.0)">40.0 mm</text>
-<text x="30" y="618.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Origin (0, 0) is the bottom-left corner. Generated by tools/make_board_outline.py; edit the parameters there and re-run.</text>
+<line x1="104" y1="860.0" x2="59" y2="860.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+<line x1="65" y1="110" x2="65" y2="860.0" stroke="#334155" stroke-width="1.5" stroke-linecap="round" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="53" y="485.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f2937" transform="rotate(-90 53 485.0)">75.0 mm</text>
+<text x="30" y="968.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Origin (0, 0) is the bottom-left corner. Generated by tools/make_board_outline.py; edit the parameters there and re-run.</text>
 </svg>

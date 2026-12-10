@@ -2,6 +2,7 @@
 
 That file is what goes in the root of the microSD card to update the board.
 """
+
 import os
 import shutil
 

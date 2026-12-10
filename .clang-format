@@ -1,0 +1,16 @@
+# Standard C/C++ formatting: what VS Code applies on Shift+Alt+F (C/C++ extension) and
+# what `python tools/format_code.py` applies by default. The optional house style is in
+# tools/house-style.clang-format (`python tools/format_code.py --style house`).
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++11
+IndentWidth: 4
+ColumnLimit: 120
+AccessModifierOffset: -4
+PointerAlignment: Left
+IncludeBlocks: Preserve
+ReflowComments: Never
+InsertNewlineAtEOF: true
+KeepEmptyLines:
+  AtStartOfBlock: false
+  AtEndOfFile: false

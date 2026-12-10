@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640">
+<rect x="0" y="0" width="1180" height="640" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Sequence: a button press skips to the next track</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Button p3 (Next) is pressed and released; the next track can&#x27;t be opened, so the one after it plays</text>
+<rect x="6" y="76" width="128" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="70" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">Button p3</text>
+<line x1="70" y1="108" x2="70" y2="620" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="154" y="76" width="128" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="218" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">loop()</text>
+<line x1="218" y1="108" x2="218" y2="620" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="302" y="76" width="128" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="366" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">ButtonDetector</text>
+<line x1="366" y1="108" x2="366" y2="620" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="450" y="76" width="128" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="514" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">buttons</text>
+<line x1="514" y1="108" x2="514" y2="620" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="598" y="76" width="128" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="662" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">PlayerController</text>
+<line x1="662" y1="108" x2="662" y2="620" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="746" y="76" width="128" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="810" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">Playlist</text>
+<line x1="810" y1="108" x2="810" y2="620" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="894" y="76" width="128" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="958" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">AudioBackend</text>
+<line x1="958" y1="108" x2="958" y2="620" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="1042" y="76" width="128" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1106" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">ErrorLog</text>
+<line x1="1106" y1="108" x2="1106" y2="620" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<line x1="70" y1="140" x2="218" y2="140" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="218,140 208.78939005997114,143.8941834230865 208.78939005997114,136.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="144.0" y="134" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">switch closes (raw low)</text>
+<line x1="218" y1="166" x2="366" y2="166" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="366,166 356.78939005997114,169.8941834230865 356.78939005997114,162.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="292.0" y="160" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">feed → update(raw, now)</text>
+<line x1="366" y1="192" x2="218" y2="192" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="218" y1="192" x2="227.21060994002886" y2="188.1058165769135" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="218" y1="192" x2="227.21060994002886" y2="195.8941834230865" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<text x="292.0" y="186" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">Press (after debounce): logged</text>
+<line x1="70" y1="226" x2="218" y2="226" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="218,226 208.78939005997114,229.8941834230865 208.78939005997114,222.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="144.0" y="220" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">switch opens</text>
+<line x1="218" y1="252" x2="366" y2="252" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="366,252 356.78939005997114,255.8941834230865 356.78939005997114,248.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="292.0" y="246" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">update(raw, now)</text>
+<line x1="366" y1="278" x2="218" y2="278" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="218" y1="278" x2="227.21060994002886" y2="274.10581657691347" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="218" y1="278" x2="227.21060994002886" y2="281.89418342308653" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<text x="292.0" y="272" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">Release(heldMs, wasHeld = false)</text>
+<line x1="218" y1="312" x2="514" y2="312" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="514,312 504.78939005997114,315.89418342308653 504.78939005997114,308.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="366.0" y="306" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">actionForEvent(def, event) → Next</text>
+<line x1="218" y1="338" x2="662" y2="338" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="662,338 652.7893900599712,341.89418342308653 652.7893900599712,334.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="440.0" y="332" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">performAction(Next) → next()</text>
+<line x1="662" y1="364" x2="810" y2="364" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="810,364 800.7893900599712,367.89418342308653 800.7893900599712,360.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="736.0" y="358" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">next(wrap = true)</text>
+<line x1="662" y1="390" x2="958" y2="390" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="958,390 948.7893900599712,393.89418342308653 948.7893900599712,386.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="810.0" y="384" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">close(); open(&quot;c.wav&quot;)</text>
+<line x1="958" y1="416" x2="662" y2="416" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="662" y1="416" x2="671.2106099400288" y2="412.10581657691347" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="662" y1="416" x2="671.2106099400288" y2="419.89418342308653" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<text x="810.0" y="410" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#dc2626">false, lastError() = E203</text>
+<polyline points="662,428 696,428 696,444 662,444" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="662,444 671.2106099400288,440.10581657691347 671.2106099400288,447.89418342308653" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="702" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">failures++, lastError_</text>
+<line x1="662" y1="470" x2="810" y2="470" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="810,470 800.7893900599712,473.89418342308653 800.7893900599712,466.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="736.0" y="464" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">next(true)  (skip forward)</text>
+<line x1="662" y1="496" x2="958" y2="496" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="958,496 948.7893900599712,499.89418342308653 948.7893900599712,492.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="810.0" y="490" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">open(&quot;d.wav&quot;) → true; setVolume, setSpeed</text>
+<line x1="218" y1="530" x2="662" y2="530" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="662,530 652.7893900599712,533.8941834230865 652.7893900599712,526.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="440.0" y="524" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">logPlayerFailures(): failureCount changed</text>
+<line x1="218" y1="556" x2="1106" y2="556" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="1106,556 1096.789390059971,559.8941834230865 1096.789390059971,552.1058165769135" fill="#dc2626" stroke="none" stroke-width="1"/>
+<text x="662.0" y="550" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#dc2626">record(lastError, millis())</text>
+<line x1="1106" y1="582" x2="218" y2="582" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="218" y1="582" x2="227.21060994002886" y2="578.1058165769135" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="218" y1="582" x2="227.21060994002886" y2="585.8941834230865" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<text x="662.0" y="576" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#dc2626">handler: &quot;[error] E203 unsupported WAV format: c.wav (audio)&quot;</text>
+</svg>

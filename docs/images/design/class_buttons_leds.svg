@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720">
+<rect x="0" y="0" width="1180" height="720" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Class diagram: buttons and LEDs</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">button_panel.h, buttons.h, button_detector.h, led_controller.h, led_pattern*.h, led_shape.h</text>
+<rect x="430" y="80" width="235.75000000000003" height="121" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="430" y="80" width="235.75000000000003" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="547.875" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">ButtonPanel</text>
+<text x="440" y="125" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ buttons : vector&lt;ButtonDef&gt;</text>
+<text x="440" y="140" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ switches : vector&lt;ButtonDetector&gt;</text>
+<text x="440" y="155" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ patterns : PatternLibrary</text>
+<text x="440" y="170" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ leds : LedController</text>
+<line x1="430" y1="174" x2="665.75" y2="174" stroke="#2563eb" stroke-width="1" stroke-linecap="round"/>
+<text x="440" y="193" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ feed(i, raw) : ButtonEvent</text>
+<rect x="40" y="80" width="278.1" height="106" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="40" y="80" width="278.1" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="179.05" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">ButtonDef</text>
+<text x="50" y="125" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ port, switchGpio, ledGpio</text>
+<text x="50" y="140" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ label : string</text>
+<text x="50" y="155" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ press, hold : Action</text>
+<line x1="40" y1="159" x2="318.1" y2="159" stroke="#2563eb" stroke-width="1" stroke-linecap="round"/>
+<text x="50" y="178" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ ButtonDef(LedButton, label, press, hold)</text>
+<rect x="40" y="270" width="126.85000000000001" height="91" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="40" y="270" width="126.85000000000001" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="103.42500000000001" y="287" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">LedButton</text>
+<text x="50" y="315" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ button : Button</text>
+<text x="50" y="330" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ led : Led</text>
+<line x1="40" y1="334" x2="166.85000000000002" y2="334" stroke="#2563eb" stroke-width="1" stroke-linecap="round"/>
+<text x="50" y="353" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ port() : int</text>
+<rect x="40" y="420" width="96.60000000000001" height="53" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="40" y="420" width="96.60000000000001" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="88.30000000000001" y="437" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">Button</text>
+<text x="50" y="465" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ port, gpio</text>
+<rect x="200" y="420" width="169.20000000000002" height="53" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="200" y="420" width="169.20000000000002" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="284.6" y="437" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">Led</text>
+<text x="210" y="465" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ port, gpio (-1 = none)</text>
+<rect x="40" y="540" width="247.85000000000002" height="120" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.6"/>
+<rect x="40" y="540" width="247.85000000000002" height="40" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1.6"/>
+<text x="163.925" y="555" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#6b7280" font-style="italic">free functions</text>
+<text x="163.925" y="571" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">buttons functions</text>
+<line x1="40" y1="588" x2="287.85" y2="588" stroke="#6b7280" stroke-width="1" stroke-linecap="round"/>
+<text x="50" y="607" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ actionForEvent(def, event) : Action</text>
+<text x="50" y="622" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ performAction(a, player) : bool</text>
+<text x="50" y="637" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ selectButtons(defs, selector, err)</text>
+<text x="50" y="652" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ actionName(a)  actionGroups(a)</text>
+<rect x="860" y="80" width="217.60000000000002" height="136" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="860" y="80" width="217.60000000000002" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="968.8" y="97" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">ButtonDetector</text>
+<text x="870" y="125" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">- debounceMs_, holdMs_</text>
+<text x="870" y="140" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">- raw_, pressed_, holdFired_</text>
+<text x="870" y="155" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">- rawChangedAt_, pressedAt_</text>
+<line x1="860" y1="159" x2="1077.6" y2="159" stroke="#2563eb" stroke-width="1" stroke-linecap="round"/>
+<text x="870" y="178" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ update(raw, now) : ButtonEvent</text>
+<text x="870" y="193" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ pressed() holding()</text>
+<text x="870" y="208" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ heldMs(now) lastHeldMs()</text>
+<rect x="860" y="300" width="169.20000000000002" height="83" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="860" y="300" width="169.20000000000002" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="944.6" y="317" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">ButtonEvent</text>
+<text x="870" y="345" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ type : ButtonEventType</text>
+<text x="870" y="360" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ heldMs : uint32_t</text>
+<text x="870" y="375" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ wasHeld : bool</text>
+<rect x="430" y="300" width="241.8" height="136" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="430" y="300" width="241.8" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="550.9" y="317" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">LedController</text>
+<text x="440" y="345" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">- leds_ : vector&lt;Led&gt;  (nested)</text>
+<text x="440" y="360" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">- patterns_ : const PatternLibrary&amp;</text>
+<line x1="430" y1="364" x2="671.8" y2="364" stroke="#2563eb" stroke-width="1" stroke-linecap="round"/>
+<text x="440" y="383" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ on(sel) off(sel) toggle(sel, mode)</text>
+<text x="440" y="398" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ adjustBrightness(sel, op, v)</text>
+<text x="440" y="413" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ setPattern(sel, id, now)</text>
+<text x="440" y="428" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ setSync(sel, on)  level(i, now)</text>
+<rect x="430" y="520" width="217.60000000000002" height="91" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="430" y="520" width="217.60000000000002" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="538.8" y="537" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">PatternLibrary</text>
+<text x="440" y="565" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">- patterns_ : vector&lt;LedPattern&gt;</text>
+<line x1="430" y1="569" x2="647.6" y2="569" stroke="#2563eb" stroke-width="1" stroke-linecap="round"/>
+<text x="440" y="588" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ at(id) find(nameOrId)</text>
+<text x="440" y="603" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ update(nameOrId, u, err)</text>
+<rect x="820" y="520" width="169.20000000000002" height="83" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="820" y="520" width="169.20000000000002" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="904.6" y="537" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">LedPattern</text>
+<text x="830" y="565" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ id : int (1-based)</text>
+<text x="830" y="580" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ name : string</text>
+<text x="830" y="595" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ params : PatternParams</text>
+<rect x="820" y="640" width="330" height="53" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="820" y="640" width="330" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="985.0" y="657" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">PatternParams</text>
+<text x="830" y="685" font-family="Consolas, Cascadia Mono, monospace" font-size="11" text-anchor="start" font-weight="normal" fill="#1f2937">+ kind, rise/high/fall/lowMs, shapes</text>
+<polyline points="430,120 318.1,120" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="318.1,120 329.1,114.0 340.1,120.0 329.1,126.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="367.135" y="111.0" width="13.83" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="374.05" y="124.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">*</text>
+<polyline points="665.75,120 860,120" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="860,120 849.0,126.0 838.0,120.0 849.0,114.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="755.96" y="111.0" width="13.83" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="762.875" y="124.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">*</text>
+<polyline points="560,201 560,300" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="560,300 554.0,289.0 560.0,278.0 566.0,289.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="553.085" y="241.5" width="13.83" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="560.0" y="254.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">1</text>
+<polyline points="665.75,180 780,180 780,540 647.6,540" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="647.6,540 658.6,534.0 669.6,540.0 658.6,546.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="773.085" y="351.0" width="13.83" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="780.0" y="364.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">1</text>
+<polyline points="560,436 560,520" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="560" y1="520" x2="556.1058165769135" y2="510.78939005997114" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="560" y1="520" x2="563.8941834230865" y2="510.78939005997114" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="544.34" y="469.0" width="31.32" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="560.0" y="482.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">uses</text>
+<polyline points="647.6,590 820,590" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="820,590 809.0,596.0 798.0,590.0 809.0,584.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="726.885" y="581.0" width="13.83" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="733.8" y="594.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">*</text>
+<polyline points="950,603 950,640" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="950,640 944.0,629.0 950.0,618.0 956.0,629.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+<polyline points="980,216 980,300" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="980" y1="300" x2="976.1058165769135" y2="290.78939005997114" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="980" y1="300" x2="983.8941834230865" y2="290.78939005997114" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="955.595" y="249.0" width="48.81" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="980.0" y="262.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">creates</text>
+<polyline points="120,186 120,270" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="120" y1="270" x2="116.1058165769135" y2="260.78939005997114" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="120" y1="270" x2="123.8941834230865" y2="260.78939005997114" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="86.85" y="219.0" width="66.30000000000001" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="120.0" y="232.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">built from</text>
+<polyline points="80,361 80,420" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="80,420 74.0,409.0 80.0,398.0 86.0,409.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+<polyline points="200,361 260,400 260,420" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="260,420 254.0,409.0 260.0,398.0 266.0,409.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="179.39999999999998" y="497.0" width="241.20000000000002" height="46" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="300" y="510.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#16a34a">config.h: BUTTON_n, LED_n, LED_BUTTON_n,</text>
+<text x="300" y="524.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#16a34a">VOLUME_UP_LED_BUTTON, ... are</text>
+<text x="300" y="538.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#16a34a">constexpr instances</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760">
+<rect x="0" y="0" width="1180" height="760" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Use cases</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Who uses the board and what for</text>
+<rect x="250" y="76" width="680" height="664" rx="12" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+<text x="590" y="100" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f2937">Darko MP3 Board</text>
+<circle cx="110" cy="150" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="110" y1="161" x2="110" y2="192" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="92" y1="172" x2="128" y2="172" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="110" y1="192" x2="96" y2="214" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="110" y1="192" x2="124" y2="214" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<text x="110" y="232" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">Listener</text>
+<text x="110" y="247" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#6b7280">(LED buttons)</text>
+<circle cx="110" cy="470" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="110" y1="481" x2="110" y2="512" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="92" y1="492" x2="128" y2="492" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="110" y1="512" x2="96" y2="534" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="110" y1="512" x2="124" y2="534" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<text x="110" y="552" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">Operator</text>
+<text x="110" y="567" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#6b7280">(serial console)</text>
+<circle cx="1070" cy="150" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="1070" y1="161" x2="1070" y2="192" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1052" y1="172" x2="1088" y2="172" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1070" y1="192" x2="1056" y2="214" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1070" y1="192" x2="1084" y2="214" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1070" y="232" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">Content author</text>
+<text x="1070" y="247" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#6b7280">(microSD card)</text>
+<circle cx="1070" cy="470" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="1070" y1="481" x2="1070" y2="512" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1052" y1="492" x2="1088" y2="492" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1070" y1="512" x2="1056" y2="534" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1070" y1="512" x2="1084" y2="534" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1070" y="552" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2937">Maintainer</text>
+<text x="1070" y="567" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#6b7280">(firmware, config)</text>
+<ellipse cx="430" cy="140" rx="150.0" ry="20.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="430" y="144" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Control playback (play, pause, stop)</text>
+<ellipse cx="430" cy="210" rx="150.0" ry="20.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="430" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Navigate tracks (next, prev, random)</text>
+<ellipse cx="430" cy="280" rx="150.0" ry="20.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="430" y="284" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Skip within a track</text>
+<ellipse cx="430" cy="350" rx="150.0" ry="20.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="430" y="354" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Adjust volume, speed, skip amount</text>
+<ellipse cx="430" cy="420" rx="150.0" ry="20.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="430" y="424" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Switch playlist and play order</text>
+<ellipse cx="430" cy="490" rx="150.0" ry="20.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="430" y="494" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Set end-of-track mode (loop, next)</text>
+<ellipse cx="430" cy="560" rx="150.0" ry="20.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="430" y="564" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Control LEDs and LED patterns</text>
+<ellipse cx="430" cy="630" rx="150.0" ry="20.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="430" y="634" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Check status, tracks and errors</text>
+<ellipse cx="760" cy="140" rx="135.0" ry="20.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="760" y="144" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Load WAV tracks</text>
+<ellipse cx="760" cy="210" rx="135.0" ry="20.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="760" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Make .m3u playlists</text>
+<ellipse cx="760" cy="280" rx="135.0" ry="20.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="760" y="284" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Set per-track overrides (tracks.ini)</text>
+<ellipse cx="760" cy="350" rx="135.0" ry="20.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="760" y="354" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Rescan the card</text>
+<ellipse cx="760" cy="420" rx="135.0" ry="20.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="760" y="424" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Update firmware from the card</text>
+<ellipse cx="760" cy="490" rx="135.0" ry="20.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="760" y="494" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Assign button functions and pins</text>
+<ellipse cx="760" cy="560" rx="135.0" ry="20.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="760" y="564" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Run tests and the formatter</text>
+<ellipse cx="760" cy="630" rx="135.0" ry="20.0" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="760" y="634" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Report errors (E codes)</text>
+<polyline points="130.0,176.5625 281.10175505049097,142.41959648042953" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.0,180.9375 280.69894169831286,208.07152799693654" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.0,185.3125 286.95584596605863,273.98022518440496" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.0,189.6875 297.7043236233622,340.5739330581646" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.0,494.0625 284.37217603612646,424.7935825388108" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.0,498.4375 280.0592909991127,490.5622776587533" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.0,502.8125 282.65324682803583,556.2549366902126" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.0,507.1875 291.1817810774278,622.4228388838096" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="110,459 110,262" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="110,262 116.71195754045884,274.2861558664652 103.28804245954116,274.2861558664652" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<polyline points="1050.0,176.48387096774192 893.9441764268391,142.49645060007012" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1050.0,181.0 894.3300206783485,208.00992561958003" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1050.0,185.51612903225805 888.3591366361134,273.80440965340625" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1050.0,190.03225806451613 878.2085485239726,340.3399465722345" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1050.0,493.9032258064516 890.8189425278267,424.9389230392824" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1050.0,498.4193548387097 894.9431420798766,490.58040061109625" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1050.0,502.93548387096774 892.459924810142,556.1385637211858" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="580.0,140.0 602,140.0 602,630.0 625.0,630.0" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="625.0" y1="630.0" x2="615.7893900599712" y2="633.8941834230865" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="625.0" y1="630.0" x2="615.7893900599712" y2="626.1058165769135" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<polyline points="625.0,280.0 602,280.0 602,630.0 625.0,630.0" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="625.0" y1="630.0" x2="615.7893900599712" y2="633.8941834230865" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="625.0" y1="630.0" x2="615.7893900599712" y2="626.1058165769135" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<polyline points="625.0,420.0 602,420.0 602,630.0 625.0,630.0" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="625.0" y1="630.0" x2="615.7893900599712" y2="633.8941834230865" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="625.0" y1="630.0" x2="615.7893900599712" y2="626.1058165769135" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="571.765" y="586.0" width="60.470000000000006" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="602" y="599.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#dc2626">«include»</text>
+</svg>
