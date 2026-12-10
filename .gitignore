@@ -13,3 +13,7 @@ hardware/**/*.SchDocPreview
 hardware/**/*.PcbDocPreview
 hardware/**/*.PrjPcbStructure
 __pycache__/
+
+# HTML copies of the .md files (python tools/export_html.py)
+README.html
+*.html

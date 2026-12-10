@@ -8,6 +8,7 @@ An ESP32-S3 MP3 player. It plays one `.mp3` from a microSD card through a MAX983
 | Schematic / layout (Altium AD25) | [hardware/README.md](hardware/README.md), [hardware/BOM.csv](hardware/BOM.csv) |
 | Board outline | `hardware/board_outline.dxf` (from `tools/make_board_outline.py`) |
 | Diagrams | `docs/images/` (from `tools/make_wiring_diagrams.py` and `tools/make_board_outline.py`) |
+| HTML copies of the docs | `python tools/export_html.py` writes a `.html` next to every `.md` (git-ignored; needs `pip install markdown`) |
 
 ## Board outline (proposed)
 ![Board outline: 60 x 40 mm, four M3 holes, proposed placement](docs/images/board_outline.svg)
