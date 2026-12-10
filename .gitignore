@@ -1,0 +1,15 @@
+.pio/
+.vscode/*
+!.vscode/extensions.json
+release/
+*.mp3
+
+# Altium generated output / history
+hardware/**/History/
+hardware/**/Project Logs for */
+hardware/**/Project Outputs for */
+hardware/**/__Previews/
+hardware/**/*.SchDocPreview
+hardware/**/*.PcbDocPreview
+hardware/**/*.PrjPcbStructure
+__pycache__/
