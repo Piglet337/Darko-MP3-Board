@@ -310,6 +310,15 @@ def switch_v(s, x, y):  # occupies y .. y+40
     s.line(x, y + 30, x, y + 40)
 
 
+def led_h(s, x, y, color):  # anode at x, cathode at x+30, current flows right
+    s.line(x, y, x + 8, y)
+    s.polygon([(x + 8, y - 8), (x + 8, y + 8), (x + 22, y)], fill=color, stroke=INK, width=1.5)
+    s.line(x + 22, y - 8, x + 22, y + 8, width=2.5)
+    s.line(x + 22, y, x + 30, y)
+    for dx in (12, 18):
+        s.line(x + dx, y - 12, x + dx + 7, y - 19, width=1.2)
+
+
 def no_connect(s, x, y):
     s.line(x - 5, y - 5, x + 5, y + 5, color="#dc2626")
     s.line(x - 5, y + 5, x + 5, y - 5, color="#dc2626")
@@ -478,6 +487,7 @@ def schematic():
         ("GPIO11", 370),
         ("GPIO12", 400),
         ("GPIO13", 430),
+        ("GPIO46 (STATUS)", 600),
     ]
     for name, py in left_pins:
         s.text(467, py + 4, name, size=11)
@@ -712,6 +722,30 @@ def schematic():
     s.text(820, 560, "R4–R6 10k pull-ups to 3V3 on CS, CMD, DAT0", size=11, color=MUTED)
     s.text(820, 576, "C8 10µF + C9 100nF at VDD", size=11, color=MUTED)
 
+    # Status LEDs: D1 red = powered (3V3 present), D2 green = firmware running (GPIO46)
+    s.text(720, 612, "Status LEDs (visible through the enclosure lid)", size=12, weight="bold")
+    s.polyline([(680, 600), (700, 600), (700, 640), (790, 640)])
+    wire_label(s, 745, 640, "STATUS")
+    res_h(s, 790, 820, 640)
+    s.text(805, 631, "R35 1k", size=10, anchor="middle", color=MUTED)
+    s.line(820, 640, 835, 640)
+    led_h(s, 835, 640, "#22c55e")
+    s.text(850, 665, "D2 green", size=10, anchor="middle", color=MUTED)
+    s.line(865, 640, 885, 640)
+    ground(s, 885, 640)
+    net(s, 935, 640, "3V3")
+    s.line(965, 640, 975, 640)
+    res_h(s, 975, 1005, 640)
+    s.text(990, 631, "R10 1k", size=10, anchor="middle", color=MUTED)
+    s.line(1005, 640, 1020, 640)
+    led_h(s, 1020, 640, "#ef4444")
+    s.text(1035, 665, "D1 red", size=10, anchor="middle", color=MUTED)
+    s.line(1050, 640, 1070, 640)
+    ground(s, 1070, 640)
+    s.text(
+        720, 690, "GPIO46 is a strapping pin; D2 to GND only pulls it low, its normal boot level.", size=11, color=MUTED
+    )
+
     port_table(s, 40, 720)
 
     notes = [
@@ -722,6 +756,7 @@ def schematic():
         "`output mono` plays (L+R)/2 on every output, `output stereo` plays left and right. Fit only the outputs a build needs.",
         "10 LED button ports use all 20 free GPIOs (no resistor-ID expansion). GPIOs are BUTTON_n / LED_n in src/config.h.",
         "p10 is on UART0 (GPIO43/44): custom PCB only. Its LED glows during the ROM boot log after reset.",
+        "D1 (red) is on whenever 3V3 is up. D2 (green, GPIO46) is on while the firmware runs and blinks after an error.",
     ]
     for i, n in enumerate(notes):
         s.text(720, 740 + i * 20, n, size=12, color=MUTED)

@@ -1,19 +1,18 @@
-"""Generate hardware/board_outline.dxf (DXF R12, millimetres) for Altium import.
+"""Generate hardware/board_outline.dxf (DXF R12, millimetres) for Altium import,
+and docs/images/board_outline.svg (dimensioned outline with the placement).
 
 Layers in the DXF:
-  BOARD_OUTLINE   rounded-rectangle board edge
+  BOARD_OUTLINE   board edge: rectangle with square corner notches, every corner filleted
   MOUNTING_HOLES  hole circles (drill diameter)
 
-Edit the parameters below, then run:  python tools/make_board_outline.py
+The geometry and placement come from tools/board_layout.py. Run:
+  python tools/make_board_outline.py
 """
 
+import math
 from pathlib import Path
 
-WIDTH_MM = 110.0  # X: 6 button ports along the bottom edge
-HEIGHT_MM = 75.0  # Y: 4 button ports along the right edge
-CORNER_RADIUS_MM = 2.0
-HOLE_DIAMETER_MM = 3.2  # M3 clearance
-HOLE_INSET_MM = 3.5  # hole centre distance from each edge
+import board_layout as L
 
 OUT = Path(__file__).resolve().parent.parent / "hardware" / "board_outline.dxf"
 
@@ -52,22 +51,44 @@ def circle(layer, cx, cy, r):
     return group(0, "CIRCLE") + group(8, layer) + group(10, cx) + group(20, cy) + group(30, 0.0) + group(40, r)
 
 
+def filleted(points, r):
+    """Fillets every corner of an axis-aligned counter-clockwise polygon.
+
+    Returns a list of segments: ("line", p, q) and ("arc", centre, start, end, ccw)."""
+    n = len(points)
+    corners = []
+    for i, v in enumerate(points):
+        a, b = points[i - 1], points[(i + 1) % n]
+        d1 = ((v[0] - a[0]) / math.dist(a, v), (v[1] - a[1]) / math.dist(a, v))
+        d2 = ((b[0] - v[0]) / math.dist(v, b), (b[1] - v[1]) / math.dist(v, b))
+        p1 = (v[0] - d1[0] * r, v[1] - d1[1] * r)
+        p2 = (v[0] + d2[0] * r, v[1] + d2[1] * r)
+        centre = (v[0] + (d2[0] - d1[0]) * r, v[1] + (d2[1] - d1[1]) * r)
+        ccw = d1[0] * d2[1] - d1[1] * d2[0] > 0  # left turn = convex corner
+        corners.append((p1, p2, centre, ccw))
+    segs = []
+    for i, (p1, p2, centre, ccw) in enumerate(corners):
+        segs.append(("arc", centre, p1, p2, ccw))
+        segs.append(("line", p2, corners[(i + 1) % n][0]))
+    return segs
+
+
+def angle(c, p):
+    return math.degrees(math.atan2(p[1] - c[1], p[0] - c[0])) % 360
+
+
 def main():
-    w, h, r = WIDTH_MM, HEIGHT_MM, CORNER_RADIUS_MM
     edge = "BOARD_OUTLINE"
-    ents = [
-        line(edge, r, 0, w - r, 0),
-        arc(edge, w - r, r, r, 270, 360),
-        line(edge, w, r, w, h - r),
-        arc(edge, w - r, h - r, r, 0, 90),
-        line(edge, w - r, h, r, h),
-        arc(edge, r, h - r, r, 90, 180),
-        line(edge, 0, h - r, 0, r),
-        arc(edge, r, r, r, 180, 270),
-    ]
-    i = HOLE_INSET_MM
-    for x, y in [(i, i), (w - i, i), (w - i, h - i), (i, h - i)]:
-        ents.append(circle("MOUNTING_HOLES", x, y, HOLE_DIAMETER_MM / 2))
+    ents = []
+    for seg in filleted(L.outline(), L.FILLET):
+        if seg[0] == "line":
+            ents.append(line(edge, *seg[1], *seg[2]))
+        else:
+            _, c, p1, p2, ccw = seg
+            a1, a2 = angle(c, p1), angle(c, p2)
+            ents.append(arc(edge, c[0], c[1], L.FILLET, a1, a2) if ccw else arc(edge, c[0], c[1], L.FILLET, a2, a1))
+    for _, x, y in L.HOLES:
+        ents.append(circle("MOUNTING_HOLES", x, y, L.HOLE_D / 2))
 
     dxf = (
         group(0, "SECTION")
@@ -84,18 +105,37 @@ def main():
         + group(0, "EOF")
     )
     OUT.write_text(dxf, newline="\r\n")
-    print(f"Wrote {OUT} ({w} x {h} mm, R{r} corners, 4x {HOLE_DIAMETER_MM} mm holes)")
+    print(
+        f"Wrote {OUT} ({L.WIDTH:g} x {L.HEIGHT:g} mm, {L.NOTCH:g} mm corner notches, "
+        f"{len(L.HOLES)}x {L.HOLE_D:g} mm holes)"
+    )
     write_svg()
 
 
+def outline_path(P, S):
+    """SVG path of the filleted outline; P maps board mm to px."""
+    segs = filleted(L.outline(), L.FILLET)
+    start = P(*segs[0][2])
+    d = [f"M{start[0]:.1f},{start[1]:.1f}"]
+    for seg in segs:
+        if seg[0] == "line":
+            x, y = P(*seg[2])
+            d.append(f"L{x:.1f},{y:.1f}")
+        else:
+            x, y = P(*seg[3])
+            # y is flipped on screen, so a counter-clockwise board arc is clockwise on screen (sweep 0)
+            d.append(f"A{L.FILLET * S:.1f},{L.FILLET * S:.1f} 0 0 {0 if seg[4] else 1} {x:.1f},{y:.1f}")
+    return " ".join(d) + " Z"
+
+
 def write_svg():
-    """Dimensioned picture of the outline with the proposed placement."""
+    """Dimensioned picture of the outline with the placement from board_layout.py."""
     from svgkit import MUTED, Svg
 
-    w, h, r, i = WIDTH_MM, HEIGHT_MM, CORNER_RADIUS_MM, HOLE_INSET_MM
+    w, h = L.WIDTH, L.HEIGHT
     S, ox, oy = 10, 110, 110  # px per mm, board origin offset
     bw, bh = w * S, h * S
-    s = Svg(int(ox + bw + 70), int(oy + bh + 125))
+    s = Svg(int(ox + bw + 70), int(oy + bh + 140))
     s.defs.append(
         '<marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" '
         'markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" '
@@ -105,86 +145,67 @@ def write_svg():
     def P(x, y):  # board mm (origin bottom-left) -> svg px
         return ox + x * S, oy + (h - y) * S
 
-    s.text(30, 40, "Darko MP3 Board: board outline (proposed)", size=20, weight="bold")
+    s.text(30, 40, "Darko MP3 Board: board outline and placement", size=20, weight="bold")
     s.text(
         30,
         62,
-        f"{w:g} × {h:g} mm · 1.6 mm FR-4, 2-layer · R{r:g} corners · dashed boxes = proposed placement "
-        "(connectors at the edges, mating side out)",
+        f"{w:g} × {h:g} mm · 1.6 mm FR-4, 2-layer · {L.NOTCH:g} mm corner notches for the enclosure's lid screws · "
+        f"R{L.FILLET:g} on every corner · dashed boxes = placement (tools/board_layout.py)",
         size=13,
         color=MUTED,
     )
+    s.raw(f'<path d="{outline_path(P, S)}" fill="#1f6f43" stroke="#0f3d24" stroke-width="2"/>')
 
-    s.rect(ox, oy, bw, bh, fill="#1f6f43", stroke="#0f3d24", width=2, rx=r * S)
-
-    def zone(x0, y0, x1, y1, label, sub=None, size=12):
+    def zone(x0, y0, x1, y1, label, sub=None, size=12, fill="#ffffff", opacity=0.12):
         px, py = P(x0, y1)
         s.rect(
-            px, py, (x1 - x0) * S, (y1 - y0) * S, fill="#ffffff", opacity=0.12, stroke="#ffffff", width=1.5, dash="5 4"
+            px, py, (x1 - x0) * S, (y1 - y0) * S, fill=fill, opacity=opacity, stroke="#ffffff", width=1.5, dash="5 4"
         )
         cx, cy = P((x0 + x1) / 2, (y0 + y1) / 2)
         s.text(cx, cy + (0 if sub else 4), label, size=size, anchor="middle", weight="bold", color="#ffffff")
         if sub:
             s.text(cx, cy + 15, sub, size=10, anchor="middle", color="#d1fae5")
 
-    # U1 with antenna keep-out at the top edge, BOOT/RESET beside it
-    ux0 = 62.0
-    zone(ux0, h - 25.5, ux0 + 18, h - 6, "U1 ESP32-S3", "WROOM-1 module")
-    px, py = P(ux0, h)
-    s.rect(px, py, 18 * S, 6 * S, fill="#ef4444", opacity=0.45, stroke="#ffffff", width=1.5, dash="5 4")
-    s.text(px + 9 * S, py + 34, "antenna keep-out", size=11, anchor="middle", weight="bold", color="#ffffff")
-    zone(84, h - 15, 89.2, h - 9.8, "SW2", size=10)
-    zone(84, h - 23, 89.2, h - 17.8, "SW3", size=10)
+    zone(L.U1.x0, L.U1.y0, L.U1.x1, L.U1.y1, "U1 ESP32-S3", "WROOM-1 module")
+    a = L.ANTENNA
+    zone(a.x0, a.y0, a.x1, a.y1, "antenna keep-out", size=11, fill="#ef4444", opacity=0.45)
+    for c in L.CONNECTORS:
+        x0, y0, x1, y1 = c.rect()
+        small = c.width < 8 or c.depth < 8
+        sub = c.label if c.ref not in ("J5",) else "LINE 3.5"
+        zone(x0, y0, x1, y1, c.ref, sub, size=10 if small else 11)
+    for p in L.OTHER_PARTS[1:] + [L.SW_BOOT, L.SW_RESET]:
+        zone(p.x0, p.y0, p.x1, p.y1, p.ref, size=8 if p.x1 - p.x0 < 4 else 10)
+    for p, color in [(L.LED_POWER, "#ef4444"), (L.LED_STATUS, "#22c55e")]:
+        px, py = P(p.x0, p.y1)
+        s.rect(px, py, (p.x1 - p.x0) * S, (p.y1 - p.y0) * S, fill=color, stroke="#ffffff", width=1)
+        tx, ty = P(p.x1 + 0.8, (p.y0 + p.y1) / 2)
+        s.text(tx, ty + 4, f"{p.ref} {p.note.split(',')[0]}", size=10, weight="bold", color="#ffffff")
 
-    # Left edge (service side): USB-C and microSD
-    zone(0, 15.5, 7.5, 24.5, "J1", "USB-C")
-    zone(9, 21.5, 12.5, 24.5, "U4", size=9)
-    zone(9, 15.5, 12.5, 18.5, "U3", size=9)
-    zone(0, 34, 14, 49, "J2", "microSD")
-
-    # Top edge, left of U1: audio. Analog line out (J5 jack, J6 header) from U6;
-    # digital speakers (J3, J4) from U2 and U5.
-    zone(12, h - 12, 18, h, "J5", "LINE")
-    zone(21, h - 5.75, 30.9, h, "J6", "LINE")
-    zone(22.5, h - 16.5, 29, h - 12, "U6", size=9)
-    zone(35, h - 4.5, 41, h, "J3", "SPK1", size=11)
-    zone(45, h - 4.5, 51, h, "J4", "SPK2", size=11)
-    zone(36.5, h - 10, 39.5, h - 7, "U2", size=9)
-    zone(46.5, h - 10, 49.5, h - 7, "U5", size=9)
-    cx, cy = P(31.5, h - 21)
-    s.text(cx, cy, "audio: 2 digital (SPK1/2) + 2 analog (LINE L/R)", size=11, anchor="middle", color="#d1fae5")
-
-    # LED button ports: p1-p6 (J7-J12) along the bottom, p7-p10 (J13-J16) up the right edge,
-    # each with its MOSFET just inside.
-    for k in range(6):
-        x0 = 11.5 + 15 * k
-        zone(x0, 0, x0 + 12.4, 5.75, f"J{7 + k}", f"p{1 + k}", size=11)
-        zone(x0 + 4.7, 7.5, x0 + 7.7, 10.5, f"Q{1 + k}", size=8)
-    for k, yc in enumerate([16.5, 31.0, 45.5, 60.0]):
-        zone(w - 5.75, yc - 6.2, w, yc + 6.2, f"J{13 + k}", f"p{7 + k}", size=11)
-        zone(w - 10.5, yc - 1.5, w - 7.5, yc + 1.5, f"Q{7 + k}", size=8)
-
-    cx, cy = P(48, 32)
+    cx, cy = P(46, 36)
     s.text(cx, cy, "DARKO MP3", size=22, anchor="middle", weight="bold", color="#ffffff", opacity=0.85)
-    cx, cy = P(48, 27)
-    s.text(cx, cy, "10 LED button ports · 4 audio outputs", size=12, anchor="middle", color="#d1fae5")
-
-    for hx, hy in [(i, i), (w - i, i), (w - i, h - i), (i, h - i)]:
-        cx, cy = P(hx, hy)
-        s.circle(cx, cy, 3.0 * S, fill="#d4a017")
-        s.circle(cx, cy, HOLE_DIAMETER_MM / 2 * S, fill="#ffffff")
-
-    # Hole callout
-    hx, hy = P(w - i, h - i)
-    s.line(hx, hy - 3.0 * S, hx, oy - 22, color="#334155", width=1.2)
+    cx, cy = P(46, 31)
     s.text(
-        hx - 6,
+        cx, cy, "10 LED button ports · 4 audio outputs · PWR + STATUS LEDs", size=12, anchor="middle", color="#d1fae5"
+    )
+
+    for ref, hx, hy in L.HOLES:
+        cx, cy = P(hx, hy)
+        s.circle(cx, cy, L.HOLE_PAD_D / 2 * S, fill="#d4a017")
+        s.circle(cx, cy, L.HOLE_D / 2 * S, fill="#ffffff")
+        s.text(cx, cy - L.HOLE_PAD_D / 2 * S - 4, ref, size=10, anchor="middle", weight="bold", color="#ffffff")
+
+    # Hole callout and notch callout
+    s.text(
+        30,
         oy - 26,
-        f"4× Ø{HOLE_DIAMETER_MM:g} mm (M3), {i:g} mm from edges",
+        "Holes (M3, Ø" + f"{L.HOLE_D:g} mm): " + ", ".join(f"{r} ({x:g}, {y:g})" for r, x, y in L.HOLES),
         size=12,
-        anchor="end",
         color="#334155",
     )
+    nx, ny = P(L.WIDTH - L.NOTCH / 2, L.HEIGHT - L.NOTCH / 2)
+    s.text(nx, ny - 4, "notch", size=10, anchor="middle", color="#334155")
+    s.text(nx, ny + 9, f"{L.NOTCH:g}×{L.NOTCH:g}", size=10, anchor="middle", color="#334155")
 
     # Width dimension
     yd = oy + bh + 45
@@ -202,8 +223,8 @@ def write_svg():
     s.text(
         30,
         oy + bh + 108,
-        "Origin (0, 0) is the bottom-left corner. Generated by "
-        "tools/make_board_outline.py; edit the parameters there and re-run.",
+        "Origin (0, 0) is the bottom-left corner. Connectors face out through the enclosure walls (side-entry JST "
+        "headers). Generated by tools/make_board_outline.py from tools/board_layout.py.",
         size=12,
         color=MUTED,
     )

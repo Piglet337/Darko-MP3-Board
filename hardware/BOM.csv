@@ -7,18 +7,20 @@ U3,1,LDO 3.3 V 600 mA,Diodes Inc.,AP2112K-3.3TRG1,SOT-23-5,
 U4,1,"USB ESD protection, 2 lines",STMicroelectronics,USBLC6-2SC6,SOT-23-6,On D+/D- right at J1
 J1,1,"USB-C receptacle, USB 2.0 (power + programming)",GCT,USB4105-GF-A,USB-C 16-pin SMT w/ THT shell,
 J2,1,"microSD socket, push-push",Molex,1040310811,SMT,Fits 16 GB microSDHC; check datasheet for a card-detect pin
-J3,1,"Speaker connector SPK1, 2-pin 2.0 mm (digital 1: left / mono)",JST,B2B-PH-K-S(LF)(SN),PH 2-pin THT vertical,Driven by U2
-J4,1,"Speaker connector SPK2, 2-pin 2.0 mm (digital 2: right / mono)",JST,B2B-PH-K-S(LF)(SN),PH 2-pin THT vertical,Driven by U5
+J3,1,"Speaker connector SPK1, 2-pin 2.0 mm (digital 1: left / mono)",JST,S2B-PH-K-S(LF)(SN),PH 2-pin THT side entry,Driven by U2; faces out through the enclosure wall
+J4,1,"Speaker connector SPK2, 2-pin 2.0 mm (digital 2: right / mono)",JST,S2B-PH-K-S(LF)(SN),PH 2-pin THT side entry,Driven by U5; faces out through the enclosure wall
 J5,1,"Line out LINE1, 3.5 mm stereo jack (analog 1 + 2)",CUI Devices,SJ-3523-SMT-TR,3.5 mm TRS SMT right-angle,"Tip = left, ring = right, sleeve = GND; for powered speakers or an external amp"
-J6,1,"Line out LINE2, 3-pin 2.50 mm header (L, GND, R)",JST,B3B-XH-A(LF)(SN),XH 3-pin THT vertical 2.50 mm,Same signals as J5
+J6,1,"Line out LINE2, 3-pin 2.50 mm header (L, GND, R)",JST,S3B-XH-A(LF)(SN),XH 3-pin THT side entry 2.50 mm,Same signals as J5
 SW2,1,Tactile switch - BOOT,C&K,PTS526 SM15 SMTR2 LFS,5.2 x 5.2 mm SMD,GPIO0 to GND
 SW3,1,Tactile switch - RESET,C&K,PTS526 SM15 SMTR2 LFS,5.2 x 5.2 mm SMD,EN to GND
-D1,1,"LED green, power indicator",Generic,-,0603,
+D1,1,"LED red, PWR indicator (3V3 present)",Generic,-,0603,Seen through the enclosure light pipe / lid window
+D2,1,"LED green, STATUS indicator (firmware running)",Generic,-,0603,"GPIO46 via R35; seen through the enclosure light pipe / lid window"
 R1 R2,2,5.1 k 1% - USB-C CC1/CC2 pull-down,Generic,-,0603,Required for 5 V from C-to-C cables
 R3,1,10 k - EN pull-up,Generic,-,0603,
 R4 R5 R6 R7 R8,5,"10 k - microSD pull-ups (CMD, DAT0, DAT1, DAT2, DAT3/CS)",Generic,-,0603,Unused DAT1/DAT2 must still be pulled up
 R9,1,1 M - MAX98357A SD_MODE to VBUS,Generic,-,0603,"Mono build: selects (L+R)/2. Stereo build: change U2 to left and give U5 a right-channel value; pick both from the datasheet SD_MODE table"
-R10,1,1 k - LED current limit,Generic,-,0603,
+R10,1,1 k - D1 PWR LED current limit,Generic,-,0603,
+R35,1,1 k - D2 STATUS LED current limit,Generic,-,0603,GPIO46 to D2
 C1,1,10 uF 10 V X5R - VBUS input,Generic,-,0805,
 C2,1,10 uF 10 V X5R - LDO output,Generic,-,0805,
 C3,1,22 uF 6.3 V X5R - ESP32 3V3 bulk,Generic,-,0805,Espressif recommendation
@@ -29,7 +31,7 @@ C7,1,100 nF - MAX98357A VDD decoupling,Generic,-,0402,At U2 pin
 C8,1,10 uF - microSD bulk,Generic,-,0805,
 C9,1,100 nF - microSD decoupling,Generic,-,0402,At J2 pin
 H1 H2 H3 H4,4,"Mounting hole M3, plated, 3.2 mm",-,-,MH 3.2 mm / 6 mm pad,Positions in board_outline.dxf
-J7 J8 J9 J10 J11 J12 J13 J14 J15 J16,10,"LED button port p1-p10, 4-pin (SW, GND, LED+, LED-)",JST,B4B-XH-A(LF)(SN),XH 4-pin THT vertical 2.50 mm,"JST XH, 2.50 mm pitch (chosen). Button leads mate with XHP-4 housing + SXH-001T-P0.6 crimps"
+J7 J8 J9 J10 J11 J12 J13 J14 J15 J16,10,"LED button port p1-p10, 4-pin (SW, GND, LED+, LED-)",JST,S4B-XH-A(LF)(SN),XH 4-pin THT side entry 2.50 mm,"JST XH, 2.50 mm pitch (chosen); side entry so the plug goes in through the enclosure wall. Button leads mate with XHP-4 housing + SXH-001T-P0.6 crimps"
 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10,10,"N-MOSFET, logic-level, LED low-side switch",Alpha & Omega,AO3400A,SOT-23,Drain to LED-; source to GND
 R11 R12 R13 R14 R15 R16 R17 R18 R19 R20,10,100 R - MOSFET gate series,Generic,-,0603,
 R21 R22 R23 R24 R25 R26 R27 R28 R29 R30,10,100 k - MOSFET gate pull-down,Generic,-,0603,Keeps LEDs off during boot
@@ -48,3 +50,11 @@ LS1 LS2,2,"Speaker 4-8 ohm, >= 2 W, JST-PH lead",Generic,-,Off-board,Mate with J
 "P1-P10 (cable side)",10,"Connector housing, 4-pin, for button leads",JST,XHP-4,Crimp housing 2.50 mm,Mates with J7-J16
 "P1-P10 contacts",40,"Crimp contact, 22-28 AWG",JST,SXH-001T-P0.6,Crimp,4 per button lead
 BTN1-BTN10,10,"LED push button, 5 V LED with built-in resistor, 4-wire lead to JST XH 4-pin",Generic,-,Off-board,Mates with J7-J16; 12 V LED buttons need a 12 V LED supply instead of VBUS
+ENC1,1,"Enclosure bottom tray, PLA (hardware/enclosure/darko_enclosure_bottom.stl)",Printed,-,122 x 81 x 19.5 mm,See hardware/enclosure/README.md
+ENC2,1,"Enclosure top, PLA (hardware/enclosure/darko_enclosure_top.stl)",Printed,-,122 x 81 x 6 mm,Printed lid-down
+OVL1,1,"Silkscreened lid overlay, 0.25 mm polycarbonate, black with white legends, clear PWR/STATUS windows",Custom,-,117.8 x 76.8 mm R1.9,Artwork: hardware/enclosure/silkscreen_overlay.svg
+LP1 LP2,2,"Light pipe 3 mm, about 12.5 mm long (or clear acrylic rod)",Bivar,PLP2 series (verify),Through-lid,Optional; over D1 and D2
+INS1-INS8,8,"Heat-set insert M3 x 4 mm, OD 4.2-4.6 mm",Generic,-,Brass,4 in the standoffs and 4 in the top
+SCR1-SCR4,4,"Screw M3 x 6 pan head (ISO 7045)",Generic,-,Steel,PCB to standoffs
+SCR5-SCR8,4,"Screw M3 x 18 socket head (ISO 4762)",Generic,-,Steel,Bottom tray to top from underneath
+FT1-FT4,4,"Rubber foot, adhesive, up to 9 mm diameter",3M,SJ5302 (or similar),Adhesive,Optional; or velcro in the marked area

@@ -11,6 +11,8 @@ Diagrams are generated: `python tools/make_design_diagrams.py` (design) and `pyt
 - **Settings:** volume, speed and skip amount, each with a min, max, step and default. `tracks.ini` can override them per track.
 - **Audio outputs:** 2 digital (two MAX98357A speaker amps) and 2 analog (PCM5102A line out, 3.5 mm jack and header), all mono or stereo.
 - **LED buttons (p1–p10, the most without resistor-ID expansion):** debounced press, hold and release. Each button has a press action and a hold action. The LEDs can be on, off, max or min, or run a pattern (wave or flicker, synced or free-running), with adjustable brightness.
+- **Status LEDs:** red PWR (on whenever 3.3 V is up) and green STATUS (on while the firmware runs, blinking for 3 s after an error).
+- **Enclosure:** two-part PLA box, 122 × 81 × 24 mm, with every connector reachable through the walls, BOOT/RESET pinholes, LED windows, a silkscreened overlay, rubber feet, a velcro area and keyhole slots ([hardware/enclosure/README.md](../hardware/enclosure/README.md)).
 - **Serial console:** playback, playlist, track, LED, pattern, button and error commands (see the README).
 - **Errors:** numbered error codes (E1xx SD card, E2xx audio, E3xx settings, E4xx LEDs, E5xx update). Errors are kept in a log of recent errors, printed on the console and listed by `errors`.
 - **Firmware update from the card:** put `firmware.bin` in the card root. It's written to the spare OTA slot and the file is renamed `.applied` or `.failed`.
@@ -98,7 +100,7 @@ Diagrams are generated: `python tools/make_design_diagrams.py` (design) and `pyt
 
 *Original: [sequence_button_next.svg](images/design/sequence_button_next.svg), drawn by [make_design_diagrams.py](../tools/make_design_diagrams.py)*
 
-## Wiring and board outline
+## Wiring, board outline and enclosure
 [![Schematic wiring](images/schematic_wiring.svg)](images/schematic_wiring.svg)
 
 *Original: [schematic_wiring.svg](images/schematic_wiring.svg), drawn by [make_wiring_diagrams.py](../tools/make_wiring_diagrams.py)*
@@ -110,3 +112,7 @@ Diagrams are generated: `python tools/make_design_diagrams.py` (design) and `pyt
 [![Board outline](images/board_outline.svg)](images/board_outline.svg)
 
 *Original: [board_outline.svg](images/board_outline.svg), drawn by [make_board_outline.py](../tools/make_board_outline.py)*
+
+[![Enclosure: top and walls](images/enclosure/enclosure_views.svg)](images/enclosure/enclosure_views.svg)
+
+*Original: [enclosure_views.svg](images/enclosure/enclosure_views.svg), drawn by [make_enclosure.py](../tools/make_enclosure.py)*

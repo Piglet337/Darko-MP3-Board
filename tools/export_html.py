@@ -78,6 +78,7 @@ IMAGES = ROOT / "docs" / "images"
 GENERATORS = [
     ("design/", "tools/make_design_diagrams.py"),
     ("board_outline", "tools/make_board_outline.py"),
+    ("enclosure/", "tools/make_enclosure.py"),
     ("", "tools/make_wiring_diagrams.py"),
 ]
 PROOF_CSS = """

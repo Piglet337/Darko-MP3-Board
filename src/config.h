@@ -215,6 +215,14 @@ constexpr Gpio SD_SCK_GPIO = GPIO_12;
 constexpr Gpio SD_MISO_GPIO = GPIO_13;
 constexpr uint32_t SD_SPI_HZ = 20000000; // Hz
 
+/* Status LEDs. D1 (red, PWR) runs from 3V3 and needs no GPIO. D2 (green,
+ * STATUS) is on while the firmware runs and blinks for a while after an error
+ * is logged. GPIO46 is a strapping pin; an LED to GND only pulls it low, which
+ * is its normal boot level. */
+constexpr Gpio STATUS_LED_GPIO = GPIO_46;
+constexpr uint32_t STATUS_BLINK_MS = 250;  // ms, half period of the error blink
+constexpr uint32_t STATUS_ERROR_MS = 3000; // ms, how long it blinks after an error
+
 /* LED buttons, one 4-pin JST XH (2.50 mm) port each: switch, GND, LED+, LED-.
  * Switch pins use the internal pull-up (switch closes to GND). LED pins drive
  * each LED through a low-side MOSFET (see hardware/): LEDC PWM for the first 8,

@@ -71,7 +71,22 @@ darko::CommandProcessor console(player, hardwareRandom, &panel, &library);
 darko::ErrorLog errorLog;
 uint32_t loggedFailures = 0; // player failures already in errorLog
 
+bool errorSeen = false;       // an error has been logged since boot
+uint32_t lastErrorMs = 0;     // when the last one was logged
+bool firmwareRunning = false; // setup() finished: STATUS LED on
+
 void report(const darko::Error& e) { errorLog.record(e, millis()); }
+
+// STATUS LED: off until setup() finishes, then on; blinks for STATUS_ERROR_MS after an error.
+void refreshStatusLed() {
+    const uint32_t now = millis();
+    bool on = firmwareRunning;
+
+    if (on && errorSeen && now - lastErrorMs < cfg::STATUS_ERROR_MS)
+        on = (now / cfg::STATUS_BLINK_MS) % 2 == 0;
+
+    digitalWrite(cfg::STATUS_LED_GPIO, on ? HIGH : LOW);
+}
 
 // How each button's LED is driven: LEDC PWM (first 8), sigma-delta (next 8) or not at all.
 enum class LedDrive { None, Ledc, SigmaDelta };
@@ -337,11 +352,15 @@ void handleConsole() {
 } // namespace
 
 void setup() {
+    pinMode(cfg::STATUS_LED_GPIO, OUTPUT);
+    digitalWrite(cfg::STATUS_LED_GPIO, LOW);
     Serial.begin(cfg::SERIAL_BAUD);
     delay(200);
     Serial.printf("\nDarko MP3 Board firmware %s (type 'help')\n", FW_VERSION);
     errorLog.setHandler([](const darko::LoggedError& e) {
         Serial.printf("[error] %s (%s)\n", e.error.describe().c_str(), darko::errorAreaName(e.error.area()));
+        errorSeen = true;
+        lastErrorMs = millis();
     });
     console.setErrorLog(&errorLog);
 
@@ -367,6 +386,9 @@ void setup() {
 
     if (cfg::AUTOPLAY_ON_BOOT)
         player.start();
+
+    firmwareRunning = true;
+    refreshStatusLed();
 }
 
 // Tracks the player couldn't open (from buttons, the console or end-of-track) go to the error log.
@@ -384,5 +406,6 @@ void loop() {
     logPlayerFailures();
     pollButtons();
     refreshLeds();
+    refreshStatusLed();
     handleConsole();
 }

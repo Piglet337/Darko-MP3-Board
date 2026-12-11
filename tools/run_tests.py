@@ -4,6 +4,7 @@
     python tools/run_tests.py --quick  format check + unit tests only, both styles
 
 1. `format_code.py --check`: the committed (standard) formatting is enforced.
+   `make_enclosure.py --check`: the board placement still fits the enclosure.
 2. Standard style: the project as it is.
 3. House style: a copy of the project, formatted with `format_code.py --style house`,
    to prove the optional style changes layout only, never behaviour.
@@ -64,6 +65,10 @@ def main():
 
     results["format check"] = run(
         "format check (standard)", [sys.executable, "tools/format_code.py", "--check"], ROOT, env
+    )
+
+    results["enclosure fit"] = run(
+        "enclosure fit check", [sys.executable, "tools/make_enclosure.py", "--check"], ROOT, env
     )
 
     print("\n## standard style")
