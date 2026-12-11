@@ -8,6 +8,7 @@ An ESP32-S3 audio player. It plays the `.wav` files on a microSD card through a 
 | Unit tests | `test/` (run on the PC: `pio test -e native`) |
 | Schematic / layout (Altium AD25) | [hardware/README.md](hardware/README.md), [hardware/BOM.csv](hardware/BOM.csv) |
 | Engineering package (BOMs, connections, specifications, interconnect) | [hardware/engineering/README.md](hardware/engineering/README.md) |
+| PCB: KiCad schematic, routed board, Gerbers, assembly files | [hardware/pcb/README.md](hardware/pcb/README.md) |
 | Board outline | `hardware/board_outline.dxf` (from `tools/make_board_outline.py`; placement in `tools/board_layout.py`) |
 | Enclosure (STEP, STL, OpenSCAD, drawings, overlay) | [hardware/enclosure/README.md](hardware/enclosure/README.md) (from `tools/make_enclosure.py`; needs `pip install cadquery`) |
 | Design (features, use cases, state machines, class diagrams) | [docs/DESIGN.md](docs/DESIGN.md) (diagrams from `tools/make_design_diagrams.py`) |

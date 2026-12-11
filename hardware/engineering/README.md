@@ -22,7 +22,9 @@ python tools/export_html.py          # HTML copies and docs/diagrams.html
 | Mechanical BOM | [BOM.md](BOM.md#mechanical-bom), [mechanical_bom.csv](mechanical_bom.csv) |
 | Connections: every pin, cables, mating parts, buses | [CONNECTIONS.md](CONNECTIONS.md), [connections.csv](connections.csv) |
 | System interconnect diagram | [interconnect.svg](../../docs/images/interconnect.svg) |
-| Schematic (pin and net map) | [schematic_wiring.svg](../../docs/images/schematic_wiring.svg) |
+| Schematic (KiCad, every part and net) | [darko_mp3_schematic.pdf](../pcb/fab/darko_mp3_schematic.pdf), [darko_mp3.kicad_sch](../pcb/darko_mp3.kicad_sch) |
+| PCB: routed board, Gerbers, assembly BOM and pick-and-place | [hardware/pcb/](../pcb/README.md) |
+| Pin and net map (overview drawing) | [schematic_wiring.svg](../../docs/images/schematic_wiring.svg) |
 | Breadboard prototype wiring (DevKitC-1) | [breadboard_wiring.svg](../../docs/images/breadboard_wiring.svg) |
 | Schematic and layout setup for Altium, placement guide | [hardware/README.md](../README.md) |
 | Board outline and placement drawing | [board_outline.svg](../../docs/images/board_outline.svg) |
@@ -34,7 +36,8 @@ python tools/export_html.py          # HTML copies and docs/diagrams.html
 | Every diagram on one page | [docs/diagrams.html](../../docs/diagrams.html) |
 
 ## Status
-- Revision A (preliminary): placement, enclosure and overlay are proposals; the PCB isn't routed yet.
+- Revision A (preliminary): first prototype. The PCB is routed and DRC-clean (see hardware/pcb/README.md for the review
+  checklist); the enclosure and overlay are untested prints.
 - Open items: part number and manufacture date on the overlay, the official Darko logo SVG
   (`hardware/enclosure/artwork/darko_logo.svg`), connector dimensions marked "verify", first-article print fit,
   board bring-up and audio measurements, compliance assessment.

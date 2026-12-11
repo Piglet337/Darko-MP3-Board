@@ -57,16 +57,16 @@
 <rect x="908.0" y="618.75" width="124.00000000000006" height="57.5" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="970.0" y="647.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">J16</text>
 <text x="970.0" y="662.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#d1fae5">10</text>
-<rect x="576.0000000000001" y="265.0" width="65.0" height="45.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="608.5000000000001" y="291.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">U6</text>
+<rect x="632.5000000000001" y="317.5" width="65.0" height="45.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="665.0000000000001" y="344.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">U6</text>
 <rect x="808.5000000000001" y="230.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="823.5000000000001" y="249.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">U2</text>
 <rect x="953.5000000000001" y="230.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="968.5000000000001" y="249.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">U5</text>
-<rect x="200.0" y="420.0" width="35.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="217.5" y="439.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">U3</text>
-<rect x="200.0" y="360.0" width="35.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="217.5" y="379.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">U4</text>
+<rect x="200.0" y="445.0" width="35.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="217.5" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">U3</text>
+<rect x="200.0" y="355.0" width="35.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="217.5" y="374.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">U4</text>
 <rect x="315.0" y="495.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="330.0" y="514.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle" font-weight="bold" fill="#ffffff">Q1</text>
 <rect x="475.0" y="495.0" width="30.0" height="30.0" rx="0" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
@@ -103,13 +103,13 @@
 <circle cx="970.0" cy="800.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
 <circle cx="970.0" cy="800.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="970.0" y="766.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">H2</text>
-<circle cx="1075.0" cy="225.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
-<circle cx="1075.0" cy="225.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<text x="1075.0" y="191.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">H3</text>
+<circle cx="1075.0" cy="230.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
+<circle cx="1075.0" cy="230.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1075.0" y="196.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">H3</text>
 <circle cx="170.0" cy="240.0" r="30.0" fill="#d4a017" stroke="none" stroke-width="1"/>
 <circle cx="170.0" cy="240.0" r="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="170.0" y="206.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffffff">H4</text>
-<text x="30" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#334155">Holes (M3, Ø3.2 mm): H1 (14, 6), H2 (86, 6), H3 (96.5, 63.5), H4 (6, 62)</text>
+<text x="30" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#334155">Holes (M3, Ø3.2 mm): H1 (14, 6), H2 (86, 6), H3 (96.5, 63), H4 (6, 62)</text>
 <text x="1067.5" y="148.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#334155">notch</text>
 <text x="1067.5" y="161.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#334155">8.5×8.5</text>
 <line x1="110" y1="866.0" x2="110" y2="911.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>

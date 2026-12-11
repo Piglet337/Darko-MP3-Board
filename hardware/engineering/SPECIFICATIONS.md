@@ -60,7 +60,7 @@ Everything else follows from the design files. Verify on the first built boards.
 | Parameter | Value |
 |---|---|
 | PCB | 100 × 75 × 1.6 mm FR-4, 2-layer, 8.5 mm corner notches, R1 corners |
-| PCB mounting | 4 × M3 (Ø3.2 mm plated, Ø6 mm keep-out) at H1 (14, 6), H2 (86, 6), H3 (96.5, 63.5), H4 (6, 62) |
+| PCB mounting | 4 × M3 (Ø3.2 mm plated, Ø6 mm keep-out) at H1 (14, 6), H2 (86, 6), H3 (96.5, 63), H4 (6, 62) |
 | Tallest part under the lid | 7.5 mm above the PCB (side-entry XH header); button headers 9.8 mm |
 | Enclosure, outside | 106 × 81 × 24 mm, R4 vertical corners |
 | Construction | Two PLA parts: bottom tray and top with a solid button connector block, joined by 4 × M3 × 18 from below into heat-set inserts |

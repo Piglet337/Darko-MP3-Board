@@ -23,8 +23,8 @@ package and rating given; check MPNs marked "verify" against the datasheet befor
 | 11 | J4 | 1 | Speaker connector SPK2, 2-pin 2.0 mm (digital 2: right / mono) | JST | S2B-PH-K-S(LF)(SN) | PH 2-pin THT side entry |
 | 12 | J5 | 1 | Line out LINE1, 3.5 mm stereo jack (analog 1 + 2) | CUI Devices | SJ-3523-SMT-TR | 3.5 mm TRS SMT right-angle |
 | 13 | J6 | 1 | Line out LINE2, 3-pin 2.50 mm header (L, GND, R) | JST | S3B-XH-A(LF)(SN) | XH 3-pin THT side entry 2.50 mm |
-| 14 | SW2 | 1 | Tactile switch - BOOT | C&K | PTS526 SM15 SMTR2 LFS | 5.2 x 5.2 mm SMD |
-| 15 | SW3 | 1 | Tactile switch - RESET | C&K | PTS526 SM15 SMTR2 LFS | 5.2 x 5.2 mm SMD |
+| 14 | SW2 | 1 | Tactile switch - BOOT | XKB | TS-1187A-B-A-B | 5.1 x 5.1 mm SMD |
+| 15 | SW3 | 1 | Tactile switch - RESET | XKB | TS-1187A-B-A-B | 5.1 x 5.1 mm SMD |
 | 16 | D1 | 1 | LED red, PWR indicator (3V3 present) | Generic | - | 0603 |
 | 17 | D2 | 1 | LED green, STATUS indicator (firmware running) | Generic | - | 0603 |
 | 18 | R1 R2 | 2 | 5.1 k 1% - USB-C CC1/CC2 pull-down | Generic | - | 0603 |

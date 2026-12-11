@@ -17,3 +17,15 @@ __pycache__/
 # HTML copies of the .md files (python tools/export_html.py)
 README.html
 *.html
+
+# KiCad scratch files (python tools/make_pcb.py)
+hardware/pcb/*.kicad_prl
+hardware/pcb/*-backups/
+hardware/pcb/fp-info-cache
+hardware/pcb/*.dsn
+hardware/pcb/*.ses
+hardware/pcb/*.lck
+hardware/pcb/fab/gerbers/
+hardware/pcb/fab/*.json
+hardware/pcb/drc.json
+hardware/pcb/place.svg

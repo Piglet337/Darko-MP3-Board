@@ -30,7 +30,7 @@ module bottom() {
       translate([2.49, 70, 2.49]) cube([4.76, 8.51, 15.51]);
       translate([17, 9, 2.49]) cylinder(h = 5.01, r1 = 3.5, r2 = 3.5);
       translate([89, 9, 2.49]) cylinder(h = 5.01, r1 = 3.5, r2 = 3.5);
-      translate([99.5, 66.5, 2.49]) cylinder(h = 5.01, r1 = 3.5, r2 = 3.5);
+      translate([99.5, 66, 2.49]) cylinder(h = 5.01, r1 = 3.5, r2 = 3.5);
       translate([9, 65, 2.49]) cylinder(h = 5.01, r1 = 3.5, r2 = 3.5);
       translate([21.75, 36.75, 2.4]) linear_extrude(3.9) offset(r = 2) offset(delta = -2) square([12.5, 22.5]);
       translate([76.75, 36.75, 2.4]) linear_extrude(3.9) offset(r = 2) offset(delta = -2) square([12.5, 22.5]);
@@ -52,7 +52,7 @@ module bottom() {
     translate([7.25, 73.75, -1]) cylinder(h = 4.5, r1 = 3.1, r2 = 3.1);
     translate([17, 9, 3]) cylinder(h = 5.5, r1 = 2, r2 = 2);
     translate([89, 9, 3]) cylinder(h = 5.5, r1 = 2, r2 = 2);
-    translate([99.5, 66.5, 3]) cylinder(h = 5.5, r1 = 2, r2 = 2);
+    translate([99.5, 66, 3]) cylinder(h = 5.5, r1 = 2, r2 = 2);
     translate([9, 65, 3]) cylinder(h = 5.5, r1 = 2, r2 = 2);
     translate([15, 15, -1]) cylinder(h = 1.5, r1 = 4.75, r2 = 4.75);
     translate([91, 15, -1]) cylinder(h = 1.5, r1 = 4.75, r2 = 4.75);

@@ -22,7 +22,7 @@ HOLE_D = 3.2  # M3 clearance
 HOLE_PAD_D = 6.0  # keep copper and parts out of this circle
 
 # PCB mounting holes: M3 screws into the enclosure's bottom standoffs.
-HOLES = [("H1", 14.0, 6.0), ("H2", 86.0, 6.0), ("H3", 96.5, 63.5), ("H4", 6.0, 62.0)]
+HOLES = [("H1", 14.0, 6.0), ("H2", 86.0, 6.0), ("H3", 96.5, 63.0), ("H4", 6.0, 62.0)]
 
 
 @dataclass
@@ -231,7 +231,7 @@ def _centred(ref, x, y, w, h, height, note):
 # Left to right: POWER, STATUS, BOOT, RESET
 LED_POWER = _centred("D1", FEATURE_X[0], FEATURE_Y, 1.6, 0.8, 0.8, "PWR, red (3V3)")
 LED_STATUS = _centred("D2", FEATURE_X[1], FEATURE_Y, 1.6, 0.8, 0.8, "STATUS, green (GPIO46)")
-SW_BOOT = _centred("SW2", FEATURE_X[2], FEATURE_Y, 5.2, 5.2, 1.5, "BOOT (PTS526, 5.2 x 5.2 mm)")
+SW_BOOT = _centred("SW2", FEATURE_X[2], FEATURE_Y, 5.2, 5.2, 1.5, "BOOT (TS-1187A, 5.1 x 5.1 mm)")
 SW_RESET = _centred("SW3", FEATURE_X[3], FEATURE_Y, 5.2, 5.2, 1.5, "RESET")
 
 # Other parts (for the outline drawing and the clearance checks)
@@ -239,11 +239,11 @@ U1 = Part("U1", U1_X0, HEIGHT - 25.5, U1_X0 + 18.0, HEIGHT - 6.0, 3.1, "ESP32-S3
 ANTENNA = Part("ANT", U1_X0, HEIGHT - 6.0, U1_X0 + 18.0, HEIGHT, 3.1, "antenna keep-out")
 OTHER_PARTS = [
     U1,
-    Part("U6", (AUDIO_X[0] + AUDIO_X[1]) / 2 - 3.25, 55.0, (AUDIO_X[0] + AUDIO_X[1]) / 2 + 3.25, 59.5, 1.2),
+    Part("U6", AUDIO_X[1] - 1.35 - 3.25, 49.75, AUDIO_X[1] - 1.35 + 3.25, 54.25, 1.2),  # clear of J5's 17 mm body
     Part("U2", AUDIO_X[2] - 1.5, 60.0, AUDIO_X[2] + 1.5, 63.0, 0.8),  # right behind J3
     Part("U5", AUDIO_X[3] - 1.5, 60.0, AUDIO_X[3] + 1.5, 63.0, 0.8),  # right behind J4
-    Part("U3", 9.0, 41.0, 12.5, 44.0, 1.1),  # LDO beside J1, between it and U1
-    Part("U4", 9.0, 47.0, 12.5, 50.0, 1.1),  # USB ESD right at J1
+    Part("U3", 9.0, 38.5, 12.5, 41.5, 1.1),  # LDO beside J1, between it and U1
+    Part("U4", 9.0, 47.5, 12.5, 50.5, 1.1),  # USB ESD right at J1
 ]
 for _c in BUTTON_PORTS:  # each port's MOSFET just outside its header: behind the back row, in front of the front row
     _s = 1 if _c.cy == ROW_BUTTONS_1_5 else -1

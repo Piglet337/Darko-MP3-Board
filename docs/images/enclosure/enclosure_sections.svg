@@ -458,6 +458,8 @@
 <polygon points="313.0,864.8 359.0,943.2 359.0,864.8" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0.4"/>
 <polygon points="297.0,864.8 251.0,943.2 297.0,943.2" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0.4"/>
 <polygon points="251.0,864.8 251.0,943.2 297.0,864.8" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0.4"/>
+<polygon points="502.0,933.6 502.0,943.2 538.0,943.2" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0.4"/>
+<polygon points="502.0,933.6 538.0,943.2 538.0,933.6" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0.4"/>
 <polyline points="612.0,883.2 658.0,883.2 704.0,883.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="704.0,883.2 704.0,913.2 704.0,943.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="612.0,943.2 658.0,943.2 704.0,943.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -470,6 +472,10 @@
 <polyline points="297.0,864.8 297.0,904.0 297.0,943.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="251.0,943.2 274.0,943.2 297.0,943.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="251.0,864.8 251.0,904.0 251.0,943.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="502.0,933.6 520.0,933.6 538.0,933.6" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="538.0,933.6 538.0,938.4 538.0,943.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="502.0,943.2 520.0,943.2 538.0,943.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="502.0,933.6 502.0,938.4 502.0,943.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="736.0" y1="1016.0" x2="746.0" y2="1016.0" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
 <text x="750.0" y="1020.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" font-weight="normal" fill="#334155">base 0</text>
 <line x1="736.0" y1="996.0" x2="746.0" y2="996.0" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
