@@ -54,7 +54,6 @@ BOSS_D = 7.5  # corner bosses for the 4 case screws, in the board's corner notch
 CASE_CLEAR_D = 3.4  # M3 clearance
 CASE_HEAD_D = 6.2  # counterbore for an M3 socket head (5.5 mm)
 CASE_HEAD_DEPTH = 3.5
-CASE_SCREW = "M3 x 18 socket head (ISO 4762), 4x, from underneath into heat-set inserts in the top"
 
 PIN_D = 1.6  # BOOT/RESET pinhole: fits a paper clip (0.8-1.2 mm wire)
 PIN_FUNNEL_D = 3.2  # countersink at the top so the clip finds the hole
@@ -76,7 +75,11 @@ KEYHOLE_SLOT_W = 4.2  # shank (up to #8 / M4)
 KEYHOLE_SLOT_L = 10.0  # head entry centre to slot end (box hangs on this end)
 KEYHOLE_POCKET = 2.8  # head room behind the floor
 KEYHOLE_ROOF = 1.0
-KEYHOLES = [(30.0, 38.0), (86.0, 38.0)]  # board coordinates of the head entries; slots run towards the top edge
+KEYHOLES = [(25.0, 40.0), (80.0, 40.0)]  # board coordinates of the head entries; slots run towards the top edge
+
+OPEN_CLEAR = L.OPEN_CLEAR  # connector block: lid opening = header outline + this all round
+BLOCK_MARGIN = 2.0  # solid block reaches this far past the outermost openings
+BLOCK_ABOVE_HEADER = 0.3  # block underside above the shortest header in it
 
 FOOT_D = 9.5  # locating recess for 3M Bumpon SJ5302-type feet (7.9-9 mm)
 FOOT_DEPTH = 0.5
@@ -91,15 +94,21 @@ PCB_BOT = FLOOR + STANDOFF
 PCB_TOP = PCB_BOT + L.THICKNESS
 
 
+WALL_CONNECTORS = [c for c in L.CONNECTORS if c.edge != "up"]
+
+
 def opening_z(c):
     """Bottom and top of a connector's wall opening, enclosure z."""
     zc = PCB_TOP + c.axis
     return zc - c.opening[1] / 2, zc + c.opening[1] / 2
 
 
-SPLIT = round(max(opening_z(c)[1] for c in L.CONNECTORS) + SPLIT_ABOVE_OPENINGS, 1)
+SPLIT = round(max(opening_z(c)[1] for c in WALL_CONNECTORS) + SPLIT_ABOVE_OPENINGS, 1)
 CEIL = max(SPLIT + INSERT_DEPTH - LID + 1.5, round(PCB_TOP + L.tallest() + HEADROOM, 1))
 OZ = CEIL + LID
+# Case screw: the longest standard M3 that stops 0.5 mm short of the bottom of the insert hole
+CASE_SCREW_L = max(n for n in (10, 12, 14, 16, 18, 20, 25) if n <= SPLIT + INSERT_DEPTH - 0.5 - CASE_HEAD_DEPTH)
+CASE_SCREW = f"M3 x {CASE_SCREW_L} socket head (ISO 4762), 4x, from underneath into heat-set inserts in the top"
 NOTCH_C = [  # corner screw axes (centre of each board notch)
     (BX + L.NOTCH / 2, BY + L.NOTCH / 2),
     (BX + L.WIDTH - L.NOTCH / 2, BY + L.NOTCH / 2),
@@ -118,6 +127,28 @@ def ey(y):
 
 def label(ref):
     return next(c for c in L.CONNECTORS if c.ref == ref)
+
+
+def block_opening(c):
+    """Lid opening for a top-entry connector: (x0, y0, x1, y1) in enclosure coordinates."""
+    x0, y0, x1, y1 = c.rect()
+    k = OPEN_CLEAR
+    return ex(x0) - k, ey(y0) - k, ex(x1) + k, ey(y1) + k
+
+
+def block_rect():
+    """The solid connector block under the lid: (x0, y0, x1, y1), enclosure coordinates."""
+    ops = [block_opening(c) for c in L.BLOCK_CONNECTORS]
+    m = BLOCK_MARGIN
+    return (
+        min(o[0] for o in ops) - m,
+        min(o[1] for o in ops) - m,
+        max(o[2] for o in ops) + m,
+        max(o[3] for o in ops) + m,
+    )
+
+
+BLOCK_BOTTOM = round(PCB_TOP + min(c.height for c in L.BLOCK_CONNECTORS) + BLOCK_ABOVE_HEADER, 2)
 
 
 # ---- CSG description -----------------------------------------------------------------
@@ -222,7 +253,7 @@ def bottom_model():
     standoffs = [cyl("z", ex(x), ey(y), FLOOR - 0.01, PCB_BOT, STANDOFF_D / 2) for _, x, y in L.HOLES]
     housings, key_cuts = keyhole_cuts()
     cuts = []
-    for c in L.CONNECTORS:
+    for c in WALL_CONNECTORS:
         cuts += wall_cut(c)
     for cx, cy in NOTCH_C:
         cuts += [
@@ -250,7 +281,7 @@ def pin_positions():
 
 def light_positions():
     out = []
-    for p, name in [(L.LED_POWER, "PWR"), (L.LED_STATUS, "STATUS")]:
+    for p, name in [(L.LED_POWER, "POWER"), (L.LED_STATUS, "STATUS")]:
         out.append((name, ex((p.x0 + p.x1) / 2), ey((p.y0 + p.y1) / 2), PCB_TOP + p.height))
     return out
 
@@ -268,6 +299,8 @@ def top_model():
         adds.append(cyl("z", x, y, ztop + GUIDE_GAP, CEIL + 0.01, GUIDE_OD / 2))
     for _, x, y, ztop in light_positions():
         adds.append(cyl("z", x, y, ztop + LIGHT_GAP, CEIL + 0.01, LIGHT_OD / 2))
+    bx0, by0, bx1, by1 = block_rect()
+    adds.append(box(bx0, by0, BLOCK_BOTTOM, bx1, by1, CEIL + 0.01))  # the solid connector block
     cuts = [ring(WALL / 2 - FIT / 2, WALL + FIT, SPLIT - 1, SPLIT + TONGUE_H + FIT)]  # rebate for the tongue
     for cx, cy in NOTCH_C:
         cuts.append(cyl("z", cx, cy, SPLIT - 1, SPLIT + INSERT_DEPTH, INSERT_D / 2))
@@ -276,6 +309,9 @@ def top_model():
         cuts.append(cyl("z", x, y, OZ - (PIN_FUNNEL_D - PIN_D) / 2 - 0.01, OZ + 0.01, PIN_D / 2, PIN_FUNNEL_D / 2))
     for _, x, y, ztop in light_positions():
         cuts.append(cyl("z", x, y, ztop, OZ + 1, LIGHT_D / 2))
+    for c in L.BLOCK_CONNECTORS:
+        x0, y0, x1, y1 = block_opening(c)
+        cuts.append(box(x0, y0, BLOCK_BOTTOM - 1, x1, y1, OZ + 1))
     i = OVERLAY_INSET
     cuts.append(rbox(i, i, OW - i, OH - i, OZ - OVERLAY_DEPTH, OZ + 1, OVERLAY_R))
     return diff(union(shell, *adds), *cuts)
@@ -357,38 +393,29 @@ def board_solid(board):
 
 
 def plug_envelopes():
-    """The mating plug for each connector: opening size less clearance, from the connector face outward."""
+    """The mating plug for each connector. Wall connectors: the opening less clearance, from the connector
+    face outward. Block connectors: the header outline, from the header top up out of the lid."""
     out = []
-    for c in L.CONNECTORS:
+    for c in L.BLOCK_CONNECTORS:
+        x0, y0, x1, y1 = c.rect()
+        out.append((c.ref, box(ex(x0), ey(y0), PCB_TOP + c.height, ex(x1), ey(y1), OZ + 10)))
+    for c in WALL_CONNECTORS:
         z0, z1 = opening_z(c)
         w, h = c.opening[0] - 2 * FIT, (z1 - z0) - 2 * FIT
         zc = (z0 + z1) / 2
         if c.edge in ("left", "right"):
             y = ey(c.center)
             xa, xb = (-10, BX) if c.edge == "left" else (BX + L.WIDTH, OW + 10)
-            out.append(
-                (
-                    c.ref,
-                    (
-                        cyl("x", y, zc, xa, xb, w / 2)
-                        if c.round
-                        else box(xa, y - w / 2, zc - h / 2, xb, y + w / 2, zc + h / 2)
-                    ),
-                )
+            env = (
+                cyl("x", y, zc, xa, xb, w / 2) if c.round else box(xa, y - w / 2, zc - h / 2, xb, y + w / 2, zc + h / 2)
             )
         else:
             x = ex(c.center)
             ya, yb = (-10, BY) if c.edge == "bottom" else (BY + L.HEIGHT, OH + 10)
-            out.append(
-                (
-                    c.ref,
-                    (
-                        cyl("y", x, zc, ya, yb, w / 2)
-                        if c.round
-                        else box(x - w / 2, ya, zc - h / 2, x + w / 2, yb, zc + h / 2)
-                    ),
-                )
+            env = (
+                cyl("y", x, zc, ya, yb, w / 2) if c.round else box(x - w / 2, ya, zc - h / 2, x + w / 2, yb, zc + h / 2)
             )
+        out.append((c.ref, env))
     return out
 
 
@@ -402,7 +429,7 @@ def fit_checks():
     """Geometric checks that need no CAD kernel. Returns a list of problems."""
     bad = []
     edges = {"bottom": [], "top": [], "left": [], "right": []}
-    for c in L.CONNECTORS:
+    for c in WALL_CONNECTORS:
         z0, z1 = opening_z(c)
         if z0 < FLOOR + 0.8:
             bad.append(f"{c.ref}: opening bottom {z0:.2f} is within 0.8 mm of the floor")
@@ -424,6 +451,7 @@ def fit_checks():
         for (a0, a1, r1), (b0, b1, r2) in zip(spans, spans[1:]):
             if b0 - a1 < MIN_WEB:
                 bad.append(f"{r1}/{r2}: only {b0 - a1:.2f} mm of wall between the openings")
+    bad += block_checks()
     if PCB_TOP + L.tallest() > CEIL - 1.0:
         bad.append(f"tallest part {L.tallest()} mm leaves under 1 mm to the lid")
     for name, x, y, ztop in pin_positions():
@@ -436,13 +464,17 @@ def fit_checks():
         for ref, hx, hy in L.HOLES:
             if kx0 - STANDOFF_D / 2 < hx < kx1 + STANDOFF_D / 2 and ky0 - STANDOFF_D / 2 < hy < ky1 + STANDOFF_D / 2:
                 bad.append(f"keyhole at ({kx}, {ky}) hits standoff {ref}")
-        for c in L.CONNECTORS:
+        for c in [c for c in L.CONNECTORS if c.tht]:
             x0, y0, x1, y1 = c.rect()
             if x0 < kx1 and kx0 < x1 and y0 < ky1 and ky0 < y1:
                 bad.append(f"keyhole at ({kx}, {ky}) is under through-hole connector {c.ref}")
         if FLOOR + KEYHOLE_POCKET + KEYHOLE_ROOF > PCB_BOT - 1.0:
             bad.append("keyhole housing is under 1 mm from the PCB (through-hole pins)")
     a = L.ANTENNA
+    for c in L.CONNECTORS:
+        x0, y0, x1, y1 = c.rect()
+        if x0 < a.x1 and a.x0 < x1 and y0 < a.y1 and a.y0 < y1:
+            bad.append(f"{c.ref} is inside the antenna keep-out")
     metal = [(f"case screw {i + 1}", x - BX, y - BY) for i, (x, y) in enumerate(NOTCH_C)]
     metal += [(f"PCB screw {r}", x, y) for r, x, y in L.HOLES]
     for name, x, y in metal:
@@ -454,6 +486,36 @@ def fit_checks():
         for cx, cy in NOTCH_C:
             if math.hypot(fx - cx, fy - cy) < FOOT_D / 2 + CASE_HEAD_D / 2 + 1:
                 bad.append(f"foot at ({fx}, {fy}) overlaps a case-screw counterbore")
+    return bad
+
+
+def block_checks():
+    """The connector block: openings inside the lid with enough plastic between them, headers that fit
+    under the lid, and nothing else on the board tall enough to hit the block's underside."""
+    bad = []
+    ops = [(c.ref, block_opening(c)) for c in L.BLOCK_CONNECTORS]
+    lo, hi_x, hi_y = WALL + 1.0, OW - WALL - 1.0, OH - WALL - 1.0
+    for ref, (x0, y0, x1, y1) in ops:
+        if x0 < lo or y0 < lo or x1 > hi_x or y1 > hi_y:
+            bad.append(f"{ref}: lid opening runs into the wall")
+    for i, (r1, a) in enumerate(ops):
+        for r2, b in ops[i + 1 :]:
+            gx = max(b[0] - a[2], a[0] - b[2])
+            gy = max(b[1] - a[3], a[1] - b[3])
+            if max(gx, gy) < MIN_WEB:
+                bad.append(f"{r1}/{r2}: only {max(gx, gy):.2f} mm of lid between the openings")
+    for c in L.BLOCK_CONNECTORS:
+        if PCB_TOP + c.height > OZ - 0.5:
+            bad.append(f"{c.ref}: header top reaches the lid surface")
+    bx0, by0, bx1, by1 = block_rect()
+    others = [(c.ref, c.rect(), c.height) for c in WALL_CONNECTORS]
+    others += [(p.ref, (p.x0, p.y0, p.x1, p.y1), p.height) for p in L.ALL_PARTS]
+    for ref, (x0, y0, x1, y1), h in others:
+        if ex(x0) < bx1 and bx0 < ex(x1) and ey(y0) < by1 and by0 < ey(y1) and PCB_TOP + h > BLOCK_BOTTOM - 1.0:
+            bad.append(f"{ref} ({h} mm) is under 1 mm below the connector block")
+    for _, hx, hy in L.HOLES:  # PCB screw heads (2.4 mm pan head)
+        if bx0 < ex(hx) < bx1 and by0 < ey(hy) < by1 and PCB_TOP + 2.4 > BLOCK_BOTTOM - 1.0:
+            bad.append("a PCB screw head is under 1 mm below the connector block")
     return bad
 
 
@@ -544,7 +606,11 @@ def main():
     ap.add_argument("--check", action="store_true", help="fit checks only")
     args = ap.parse_args()
 
+    import enclosure_drawings as D
+
     bad = fit_checks()
+    for labels in ({n: str(n) for n in range(1, 11)}, D.FUNCTION_LABELS):
+        bad += D.overlay_problems(sys.modules[__name__], labels)
     if bad:
         sys.exit("Fit check failed:\n  " + "\n  ".join(bad))
     watts, total, rise = heat_estimate()
@@ -554,8 +620,6 @@ def main():
     )
     if args.check:
         return
-
-    import enclosure_drawings as D
 
     bottom, top = bottom_model(), top_model()
     export_scad(bottom, top)

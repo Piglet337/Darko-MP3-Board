@@ -7,6 +7,7 @@ An ESP32-S3 audio player. It plays the `.wav` files on a microSD card through a 
 | Firmware (PlatformIO) | `platformio.ini`, `src/` (ESP32 glue), `lib/DarkoCore/` (player logic, unit-tested) |
 | Unit tests | `test/` (run on the PC: `pio test -e native`) |
 | Schematic / layout (Altium AD25) | [hardware/README.md](hardware/README.md), [hardware/BOM.csv](hardware/BOM.csv) |
+| Engineering package (BOMs, connections, specifications, interconnect) | [hardware/engineering/README.md](hardware/engineering/README.md) |
 | Board outline | `hardware/board_outline.dxf` (from `tools/make_board_outline.py`; placement in `tools/board_layout.py`) |
 | Enclosure (STEP, STL, OpenSCAD, drawings, overlay) | [hardware/enclosure/README.md](hardware/enclosure/README.md) (from `tools/make_enclosure.py`; needs `pip install cadquery`) |
 | Design (features, use cases, state machines, class diagrams) | [docs/DESIGN.md](docs/DESIGN.md) (diagrams from `tools/make_design_diagrams.py`) |
@@ -14,7 +15,7 @@ An ESP32-S3 audio player. It plays the `.wav` files on a microSD card through a 
 | HTML copies of the docs | `python tools/export_html.py` writes a `.html` next to every `.md`, and `docs/diagrams.html` with every diagram on one page for proofing (git-ignored; needs `pip install markdown`) |
 
 ## Board outline (proposed)
-[![Board outline: 116 x 75 mm with corner notches, four M3 holes, proposed placement of all connectors](docs/images/board_outline.svg)](docs/images/board_outline.svg)
+[![Board outline: 100 x 75 mm with corner notches, four M3 holes, proposed placement of all connectors](docs/images/board_outline.svg)](docs/images/board_outline.svg)
 
 *Original: [board_outline.svg](docs/images/board_outline.svg), drawn by [make_board_outline.py](tools/make_board_outline.py)*
 
@@ -23,7 +24,7 @@ An ESP32-S3 audio player. It plays the `.wav` files on a microSD card through a 
 
 *Original: [enclosure_3d.svg](docs/images/enclosure/enclosure_3d.svg), drawn by [make_enclosure.py](tools/make_enclosure.py)*
 
-A two-part PLA box, 122 × 81 × 24 mm, with every connector reachable through its walls, pinholes for BOOT and RESET, windows for the PWR and STATUS LEDs, and a silkscreened overlay. Drawings, print and assembly notes: [hardware/enclosure/README.md](hardware/enclosure/README.md).
+A two-part PLA box, 106 × 81 × 24 mm. The ten button plugs go in from above through a solid connector block in the lid; the audio outputs, USB-C and microSD are reached through the walls. It has pinholes for BOOT and RESET, windows for the PWR and STATUS LEDs, and a silkscreened overlay. Drawings, print and assembly notes: [hardware/enclosure/README.md](hardware/enclosure/README.md).
 
 ## Schematic wiring (custom PCB)
 [![Schematic wiring for the custom PCB](docs/images/schematic_wiring.svg)](docs/images/schematic_wiring.svg)

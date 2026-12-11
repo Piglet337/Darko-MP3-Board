@@ -12,7 +12,7 @@ Diagrams are generated: `python tools/make_design_diagrams.py` (design) and `pyt
 - **Audio outputs:** 2 digital (two MAX98357A speaker amps) and 2 analog (PCM5102A line out, 3.5 mm jack and header), all mono or stereo.
 - **LED buttons (p1–p10, the most without resistor-ID expansion):** debounced press, hold and release. Each button has a press action and a hold action. The LEDs can be on, off, max or min, or run a pattern (wave or flicker, synced or free-running), with adjustable brightness.
 - **Status LEDs:** red PWR (on whenever 3.3 V is up) and green STATUS (on while the firmware runs, blinking for 3 s after an error).
-- **Enclosure:** two-part PLA box, 122 × 81 × 24 mm, with every connector reachable through the walls, BOOT/RESET pinholes, LED windows, a silkscreened overlay, rubber feet, a velcro area and keyhole slots ([hardware/enclosure/README.md](../hardware/enclosure/README.md)).
+- **Enclosure:** two-part PLA box, 106 × 81 × 24 mm, with the button plugs going in from above through a solid connector block in the lid, the audio outputs, USB-C and microSD through the walls, BOOT/RESET pinholes, LED windows, a silkscreened overlay, rubber feet, a velcro area and keyhole slots ([hardware/enclosure/README.md](../hardware/enclosure/README.md)).
 - **Serial console:** playback, playlist, track, LED, pattern, button and error commands (see the README).
 - **Errors:** numbered error codes (E1xx SD card, E2xx audio, E3xx settings, E4xx LEDs, E5xx update). Errors are kept in a log of recent errors, printed on the console and listed by `errors`.
 - **Firmware update from the card:** put `firmware.bin` in the card root. It's written to the spare OTA slot and the file is renamed `.applied` or `.failed`.

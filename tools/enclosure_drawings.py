@@ -10,6 +10,7 @@ hardware/enclosure/silkscreen_overlay.svg   the same artwork at 1:1 in mm, for t
 """
 
 import re
+from pathlib import Path
 from html import escape
 
 import board_layout as L
@@ -31,18 +32,20 @@ DIM = "#334155"
 CUT = "#dc2626"
 
 # Default button legends; --labels functions uses the default actions (hardware/README.md port table).
-FUNCTION_LABELS = {
-    1: "RESTART",
-    2: "PLAY",
+FUNCTION_LABELS = {  # the firmware's default assignments (src/config.h), 5 characters at most
+    1: "PLAY",
+    2: "PAUSE",
     3: "NEXT",
     4: "PREV",
     5: "FWD",
     6: "BACK",
-    7: "VOL +",
-    8: "VOL −",
-    9: "RANDOM",
+    7: "VOL+",
+    8: "VOL−",
+    9: "RAND",
     10: "STOP",
 }
+# Every button label box must hold any of these (and anything else up to 5 characters of similar width)
+LABEL_FIT_TEST = ["VOL+", "VOL−", "NEXT", "PREV", "START", "STOP", "PAUSE", "PLAY", "RESET", "MUTE", "SHUFF"]
 
 
 def dim_h(s, x0, x1, y, text, ext=None, size=12):
@@ -89,8 +92,8 @@ def table(s, x, y, head, rows, widths, size=11):
 # ---- Views ----------------------------------------------------------------------------------
 
 WALLS = [  # edge, title, seen from, u(x, y) along the wall as seen from outside, wall length
-    ("bottom", "Front wall: button ports 1–6", "seen from the front", lambda E, x, y: x, "OW"),
-    ("right", "Right wall: button ports 7–10", "seen from the right", lambda E, x, y: y, "OH"),
+    ("bottom", "Front wall: no openings", "seen from the front", lambda E, x, y: x, "OW"),
+    ("right", "Right wall: no openings", "seen from the right", lambda E, x, y: y, "OH"),
     ("top", "Back wall: line out and speakers", "seen from the back", lambda E, x, y: E.OW - x, "OW"),
     ("left", "Left wall: 5 V DC (USB-C) and microSD", "seen from the left", lambda E, x, y: E.OH - y, "OH"),
 ]
@@ -133,7 +136,7 @@ def write_views(E):
     )
     s.text(
         ox + E.OW * S / 2,
-        oy + (E.OH / 2 + 8) * S,
+        oy + (E.OH - 4.6) * S,
         f"overlay recess {E.OVERLAY_DEPTH:g} deep, {i:g} from the edge",
         size=11,
         anchor="middle",
@@ -143,10 +146,23 @@ def write_views(E):
     pts = [P(E.ex(x), E.ey(y)) for x, y in L.outline()]
     s.polygon(pts, fill="none", stroke="#64748b", width=1)
     s.items[-1] = s.items[-1].replace("/>", ' stroke-dasharray="4 3"/>')
-    for c in L.CONNECTORS:
+    for c in E.WALL_CONNECTORS:
         x0, y0, x1, y1 = c.rect()
         a, b = P(E.ex(x0), E.ey(y1))
         s.rect(a, b, (x1 - x0) * S, (y1 - y0) * S, stroke="#64748b", width=1, dash="3 3")
+    bx0, by0, bx1, by1 = E.block_rect()
+    a, b = P(bx0, by1)
+    s.rect(a, b, (bx1 - bx0) * S, (by1 - by0) * S, stroke="#94a3b8", width=1.2, dash="6 3")
+    s.text(a + 4, b - 5, "connector block (under the lid)", size=10, color="#cbd5e1")
+    block_rows = []
+    for c in L.BLOCK_CONNECTORS:
+        x0, y0, x1, y1 = E.block_opening(c)
+        a, b = P(x0, y1)
+        s.rect(a, b, (x1 - x0) * S, (y1 - y0) * S, fill="#ffffff", stroke=INK, width=1.2)
+        s.text(a + (x1 - x0) * S / 2, b + (y1 - y0) * S / 2 + 4, c.ref, size=10, anchor="middle", weight="bold")
+        block_rows.append(
+            (c.ref, c.label, f"{(x0 + x1) / 2:.2f}, {(y0 + y1) / 2:.2f}", f"{x1 - x0:.2f} × {y1 - y0:.2f}", c.part)
+        )
     for cx, cy in E.NOTCH_C:
         x, y = P(cx, cy)
         s.circle(x, y, E.CASE_CLEAR_D / 2 * S, fill="none", stroke="#94a3b8", width=1)
@@ -158,7 +174,7 @@ def write_views(E):
     for name, x, y, _ in E.light_positions():
         px, py = P(x, y)
         s.circle(px, py, E.LIGHT_D / 2 * S, fill="#fef3c7", stroke=INK, width=1.2)
-        s.text(px + 12, py + 4, name, size=11, weight="bold", color="#f8fafc")
+        s.text(px - 14, py + 4, name, size=11, anchor="end", weight="bold", color="#f8fafc")
     dim_h(s, ox, ox + E.OW * S, oy + E.OH * S + 34, f"{E.OW:g}", ext=oy + E.OH * S)
     dim_v(s, oy, oy + E.OH * S, ox - 30, f"{E.OH:g}", ext=ox)
 
@@ -180,8 +196,20 @@ def write_views(E):
     for k, (cx, cy) in enumerate(E.NOTCH_C):
         rows.append((f"case screw {k + 1}", f"{cx:.2f}, {cy:.2f}", "M3 insert in the top", "screw from underneath"))
     y = table(s, tx, oy, ["Feature", "x, y", "Hole", "Note"], rows, [92, 92, 200, 150])
+    s.text(tx, y + 28, "Connector block openings (centre x, y; size)", size=13, weight="bold")
+    y = table(
+        s,
+        tx,
+        y + 38,
+        ["Ref", "Label", "Centre x, y", "Opening", "Header (verify)"],
+        block_rows,
+        [44, 74, 110, 100, 120],
+        size=10,
+    )
     notes = [
-        "Dashed: PCB outline and connector bodies under the lid.",
+        "Dashed: PCB outline and the wall connectors under the lid.",
+        f"Block openings go through the lid and a solid block {E.CEIL - E.BLOCK_BOTTOM + E.LID:g} mm deep;",
+        f"  the headers' tops sit {E.OZ - E.PCB_TOP - 9.8:.1f} mm below the lid surface (XH).",
         "Light pipes: Bivar PLP2-series or a Ø3 clear acrylic rod, glued;",
         "  or leave the windows open under the overlay's clear windows.",
         f"Pinholes take a straightened paper clip (0.8–1.2 mm wire).",
@@ -232,15 +260,16 @@ def write_views(E):
         sx = ox + length * S + 22
         dim_v(s, base - E.SPLIT * S, base, sx + 8, f"{E.SPLIT:g}", ext=ox + length * S)
         rows.sort(key=lambda r: float(r[2]))
-        table(
-            s,
-            ox + max(length, E.OH) * S + 70 if lname == "OH" else tx,
-            y0 - 4,
-            ["Ref", "Label", "u", "z", "Opening", "Part (verify)"],
-            rows,
-            [40, 96, 52, 46, 74, 170],
-            size=10,
-        )
+        if rows:
+            table(
+                s,
+                ox + max(length, E.OH) * S + 70 if lname == "OH" else tx,
+                y0 - 4,
+                ["Ref", "Label", "u", "z", "Opening", "Part (verify)"],
+                rows,
+                [40, 96, 52, 46, 74, 170],
+                size=10,
+            )
         y0 = base + 105
     s.text(
         ox,
@@ -324,59 +353,81 @@ def insert(s, x, z0, z1, d, S, base):
     s.rect(x - d / 2 * S, base - z1 * S, d * S, (z1 - z0) * S, fill="#d4a017", stroke="#7c5c00", width=1, opacity=0.9)
 
 
+def z_levels(s, E, x, base, S):
+    last = 1e9
+    for z, txt in sorted(
+        [
+            (0, "base 0"),
+            (E.FLOOR, f"floor {E.FLOOR:g}"),
+            (E.PCB_BOT, f"PCB {E.PCB_BOT:g}"),
+            (E.PCB_TOP, f"PCB top {E.PCB_TOP:g}"),
+            (E.BLOCK_BOTTOM, f"block {E.BLOCK_BOTTOM:g}"),
+            (E.SPLIT, f"parting {E.SPLIT:g}"),
+            (E.CEIL, f"lid under {E.CEIL:g}"),
+            (E.OZ, f"top {E.OZ:g}"),
+        ]
+    ):
+        y = base - z * S
+        s.line(x - 10, y, x, y, color=DIM, width=1)
+        ty = min(y + 4, last - 12)  # keep labels of close levels apart
+        s.text(x + 4, ty, txt, size=10, color=DIM)
+        last = ty
+
+
+def callouts(s, items, ox, base, S):
+    """Labels under a section, each with a leader up to its u position."""
+    for k, (text, u, anchor) in enumerate(items):
+        s.line(ox + u * S, base + 4, ox + u * S, base + 14 + 15 * k, color=DIM, width=1)
+        s.text(ox + u * S + (-6 if anchor == "end" else 6), base + 18 + 15 * k, text, size=11, anchor=anchor, color=DIM)
+
+
 def write_sections(E, shapes):
     S = 8.0
     ox = 80
+    gap = E.OZ * S + 150
     s = new_svg(
-        1200,
-        900,
+        1120,
+        int(110 + 3 * gap + 60),
         "Darko MP3 Board enclosure: sections",
         "True sections through the solid model (hatched: bottom tray /// and top \\\\\\; green: PCB; grey: parts) · "
         "screws and heat-set inserts drawn in · mm",
     )
-    # A-A: across the board through the BOOT pinhole, D1, and button port 10
-    name, px, py, _ = E.pin_positions()[0]
-    base_a = 100 + E.OZ * S + 50
+    lx = ox + E.OW * S + 18
+
+    # A-A: across the connector block through button ports 1-5
+    j7 = next(c for c in L.BUTTON_PORTS if c.label == "1")
+    ya = E.ey(j7.cy)
+    base_a = 100 + E.OZ * S + 40
     draw_section(
         s,
         E,
         shapes,
         "y",
-        py,
+        ya,
         ox,
         base_a,
         S,
-        f"Section A–A at y = {py:.1f}",
-        "through BOOT, the PWR window and button port 10 · seen from the front",
+        f"Section A–A at y = {ya:.1f}",
+        "through button ports 1–5 in the connector block · seen from the front",
     )
-    # z levels
-    lx = ox + E.OW * S + 18
-    for z, txt in [
-        (0, "base 0"),
-        (E.FLOOR, f"floor {E.FLOOR:g}"),
-        (E.PCB_BOT, f"PCB {E.PCB_BOT:g}"),
-        (E.PCB_TOP, f"PCB top {E.PCB_TOP:g}"),
-        (E.SPLIT, f"parting {E.SPLIT:g}"),
-        (E.CEIL, f"lid under {E.CEIL:g}"),
-        (E.OZ, f"top {E.OZ:g}"),
-    ]:
-        y = base_a - z * S
-        s.line(lx - 10, y, lx, y, color=DIM, width=1)
-        s.text(lx + 4, y + 4, txt, size=10, color=DIM)
+    z_levels(s, E, lx, base_a, S)
+    bx0, _, bx1, _ = E.block_rect()
+    callouts(
+        s,
+        [
+            ("lid opening = header + 0.25 all round", E.ex(j7.center) + j7.width / 2 + 0.25, "start"),
+            ("J7 (port 1): plug goes in from above", E.ex(j7.center), "start"),
+            ("solid connector block (part of the top)", bx0 + 1.0, "start"),
+        ],
+        ox,
+        base_a,
+        S,
+    )
 
-    # B-B: front to back through the left-hand case screws and standoffs H1/H4
+    # B-B: front to back through the left-hand case screws
     cx = E.NOTCH_C[0][0]
-    labels_a = [
-        ("BOOT pinhole + guide tube", px, "end"),
-        ("PWR light pipe", E.light_positions()[0][1], "start"),
-        ("J16 (port 10) opening", E.OW - E.WALL / 2, "end"),
-    ]
-    for k, (label_, u, anchor) in enumerate(labels_a):
-        s.text(
-            ox + u * S + (-6 if anchor == "end" else 6), base_a + 18 + 15 * k, label_, size=11, anchor=anchor, color=DIM
-        )
-        s.line(ox + u * S, base_a + 4, ox + u * S, base_a + 14 + 15 * k, color=DIM, width=1)
-    base_b = base_a + E.OZ * S + 130
+    base_b = base_a + gap
+    near = [ref for ref, hx, hy in L.HOLES if abs(E.ex(hx) - cx) < E.STANDOFF_D / 2]
     draw_section(
         s,
         E,
@@ -387,25 +438,59 @@ def write_sections(E, shapes):
         base_b,
         S,
         f"Section B–B at x = {cx:.2f}",
-        "through the left case screws and standoffs H1 / H4 · seen from the right (front at the left)",
+        "through the left case screws"
+        + (f" and standoff {', '.join(near)}" if near else "")
+        + " · seen from the right (front at the left)",
     )
+    z_levels(s, E, ox + E.OH * S + 18, base_b, S)
     for _, cy in [E.NOTCH_C[0], E.NOTCH_C[3]]:
         x = ox + cy * S
-        screw(s, x, E.CASE_HEAD_DEPTH, 5.5, 3.0, 3.0, 18.0, S, base_b)
+        screw(s, x, E.CASE_HEAD_DEPTH, 5.5, 3.0, 3.0, E.CASE_SCREW_L, S, base_b)
         insert(s, x, E.SPLIT, E.SPLIT + 4.0, 4.2, S, base_b)
     for ref, hx, hy in L.HOLES:
-        if abs(E.ex(hx) - cx) < E.STANDOFF_D / 2:
+        if ref in near:
             x = ox + E.ey(hy) * S
             insert(s, x, E.PCB_BOT - 4.0, E.PCB_BOT, 4.2, S, base_b)
             screw(s, x, E.PCB_TOP, 5.5, 2.4, 3.0, 6.0, S, base_b, up=False)
+
+    # C-C: front to back through J6 (back wall) and button ports 1 and 6 (connector block)
+    j6 = next(c for c in L.CONNECTORS if c.ref == "J6")
+    j7 = next(c for c in L.BUTTON_PORTS if c.label == "1")
+    j12 = next(c for c in L.BUTTON_PORTS if c.label == "6")
+    xc = E.ex(j6.center)
+    base_c = base_b + gap
+    draw_section(
+        s,
+        E,
+        shapes,
+        "x",
+        xc,
+        ox,
+        base_c,
+        S,
+        f"Section C–C at x = {xc:.1f}",
+        "through J6 (line out, back wall) and button ports 6 and 1 in the connector block · seen from the right",
+    )
+    z_levels(s, E, ox + E.OH * S + 18, base_c, S)
+    callouts(
+        s,
+        [
+            ("J6: side entry through the back wall", E.OH - E.WALL / 2, "end"),
+            ("port 1", E.ey(j7.cy), "start"),
+            ("port 6", E.ey(j12.cy), "end"),
+        ],
+        ox,
+        base_c,
+        S,
+    )
     notes = [
         f"Case: 4× {E.CASE_SCREW}; the top takes M3 × 4 heat-set inserts (hole Ø{E.INSERT_D:g} × {E.INSERT_DEPTH:g}).",
         f"PCB: {E.PCB_SCREW} (hole Ø{E.INSERT_D:g} × {E.INSERT_DEPTH:g}).",
         f"The {E.TONGUE_H:g} mm tongue on the tray rim (inner half of the wall) locates the top; {E.FIT:g} mm clearance.",
-        "Every wall opening sits below the parting line, so the top is a plain lid with no cut-outs in its skirt.",
+        "The button headers are vertical; each stands in its own fitted opening in the solid block, which guides the plug.",
     ]
     for k, n in enumerate(notes):
-        s.text(ox, base_b + 50 + k * 18, n, size=12, color=MUTED)
+        s.text(ox, base_c + 90 + k * 18, n, size=12, color=MUTED)
     s.save(E.IMG / "enclosure_sections.svg")
 
 
@@ -495,7 +580,7 @@ def write_bottom(E):
         f"  {kx[1] - kx[0]:g} mm apart, level. Leave the heads standing",
         f"  {E.KEYHOLE_POCKET - 0.6:.1f} mm proud; slide the box down onto them",
         "  (arrows: where the screw ends up). It hangs back wall up,",
-        "  line out and speakers on top, ports 1–6 facing down.",
+        "  audio outputs on top, button plugs standing out from the lid.",
         "Use rubber feet on a desk, or velcro (feet off) to fix it",
         "  in place; the keyholes are for wall mounting.",
         "Hold-down: velcro strips go between the keyholes so the",
@@ -573,7 +658,7 @@ def write_3d(E, shapes):
     pcb_up, top_up = 26, 86
     screws = []
     for cx, cy in E.NOTCH_C:
-        screws.append(cq.Solid.makeCylinder(1.5, 18, cq.Vector(cx, cy, -28)))
+        screws.append(cq.Solid.makeCylinder(1.5, E.CASE_SCREW_L, cq.Vector(cx, cy, -28)))
         screws.append(cq.Solid.makeCylinder(2.75, 3, cq.Vector(cx, cy, -31)))
     for _, hx, hy in L.HOLES:
         z = E.PCB_TOP + pcb_up + 6
@@ -589,7 +674,7 @@ def write_3d(E, shapes):
         ]
     )
     panels = [
-        (closed, (1, -1.3, 1.1), "Closed, from the front-right: button ports 1–6 and 7–10, lid features"),
+        (closed, (1, -1.3, 1.1), "Closed, from the front-right: button connector block and lid features"),
         (closed, (-1, 1.3, 1.1), "Closed, from the back-left: line out, speakers, 5 V DC, microSD"),
         (tray, (-1.1, -1.5, 1.6), "Bottom tray with the PCB in place (top removed)"),
         (closed, (0.9, -1.2, -1.4), "Underside: case screws, keyholes, feet recesses"),
@@ -605,7 +690,8 @@ def write_3d(E, shapes):
         900,
         1000,
         "Darko MP3 Board enclosure: exploded assembly",
-        "Bottom tray · PCB on 4 standoffs (M3 × 6 into inserts) · top (M3 inserts) · 4 × M3 × 18 from below",
+        f"Bottom tray · PCB on 4 standoffs (M3 × 6 into inserts) · top with the connector block (M3 inserts) · "
+        f"4 × M3 × {E.CASE_SCREW_L} from below",
     )
     s2.raw(iso_panel(exploded, 20, 80, 860, 900, (1, -1.4, 0.9), stroke=0.8))
     s2.save(E.IMG / "enclosure_exploded.svg")
@@ -614,107 +700,348 @@ def write_3d(E, shapes):
 # ---- Silkscreen overlay -------------------------------------------------------------------------
 
 
-def overlay_svg(E, labels, preview):
-    """Overlay artwork in mm. preview=True adds a light frame and a key for the docs."""
-    i = E.OVERLAY_INSET + E.FIT / 2  # sheet edge, just inside the recess
+# Label badges: from the edge (or opening) inward, a white cell with the I/O triangle(s), then a black cell
+# with a white outline and white text, square where it meets the edge and rounded at the inner end.
+TRI_CELL = 3.2  # depth of the white triangle cell
+TRI_SIDE = 2.2  # equilateral triangle side
+TRI_GAP = 0.9  # between the two triangles of a bidirectional port
+BADGE_PAD = 1.0  # text cell padding at each end
+BADGE_R = 0.9  # rounded inner corners
+BADGE_LINE = 0.3  # white outline
+SQRT3 = 3**0.5
+
+
+def text_width(s, f):
+    """Approximate width of bold Arial capitals at font size f (mm)."""
+    narrow = sum(1 for ch in s if ch in " .-1I")
+    wide = sum(1 for ch in s if ch in "MW")
+    return f * (0.68 * (len(s) - narrow - wide) + 0.32 * narrow + 0.92 * wide)
+
+
+def triangle(cx, cy, d, s=TRI_SIDE, axis="y"):
+    """Equilateral triangle centred on (cx, cy) pointing +axis (d = 1) or -axis (d = -1)."""
+    h = s * SQRT3 / 2
+    if axis == "y":
+        pts = [(cx - s / 2, cy - d * h / 2), (cx + s / 2, cy - d * h / 2), (cx, cy + d * h / 2)]
+    else:
+        pts = [(cx - d * h / 2, cy - s / 2), (cx - d * h / 2, cy + s / 2), (cx + d * h / 2, cy)]
+    return '<polygon points="' + " ".join(f"{x:.3f},{y:.3f}" for x, y in pts) + '" fill="#000000"/>'
+
+
+def rounded_end(x0, x1, y0, y1, r, end):
+    """Path of a rectangle with rounded corners at one end only (end: 'y1' or 'x0')."""
+    if end == "y1":
+        return (
+            f"M{x0:.3f},{y0:.3f} H{x1:.3f} V{y1 - r:.3f} A{r},{r} 0 0 1 {x1 - r:.3f},{y1:.3f} "
+            f"H{x0 + r:.3f} A{r},{r} 0 0 1 {x0:.3f},{y1 - r:.3f} Z"
+        )
+    return (
+        f"M{x1:.3f},{y0:.3f} V{y1:.3f} H{x0 + r:.3f} A{r},{r} 0 0 1 {x0:.3f},{y1 - r:.3f} "
+        f"V{y0 + r:.3f} A{r},{r} 0 0 1 {x0 + r:.3f},{y0:.3f} Z"
+    )
+
+
+def io_dirs(io, in_sign):
+    """Triangle directions for a port: in, out or both (both = the two side by side)."""
+    return {"in": [in_sign], "out": [-in_sign], "both": [in_sign, -in_sign]}[io]
+
+
+def badge_length(text, f, dirs):
+    """Natural length of a badge along its edge."""
+    trw = len(dirs) * TRI_SIDE + (len(dirs) - 1) * TRI_GAP
+    return max(text_width(text, f), trw) + 2 * BADGE_PAD
+
+
+def badge(ax, ay, rot, text, f, dirs, flip, min_len=0.0, length=None):
+    """Badge whose square end sits on a line through (ax, ay); local +y (rotated by rot) points away from
+    that line. flip turns the text so its bottom faces the line. length sets the badge's exact length
+    along the line. Returns (svg, bbox)."""
+    import math
+
+    trw = len(dirs) * TRI_SIDE + (len(dirs) - 1) * TRI_GAP
+    hl = max(text_width(text, f), trw, min_len) / 2 + BADGE_PAD if length is None else length / 2
+    cell = 1.25 * f + 0.9
+    depth = TRI_CELL + cell
+    parts = [
+        f'<path d="{rounded_end(-hl, hl, 0, depth, BADGE_R, "y1")}" fill="#ffffff"/>',
+        f'<path d="{rounded_end(-hl + BADGE_LINE / 2, hl - BADGE_LINE / 2, TRI_CELL, depth - BADGE_LINE / 2, BADGE_R, "y1")}" '
+        f'fill="#000000" stroke="#ffffff" stroke-width="{BADGE_LINE}"/>',
+    ]
+    for k, d in enumerate(dirs):
+        parts.append(triangle(-trw / 2 + TRI_SIDE / 2 + k * (TRI_SIDE + TRI_GAP), TRI_CELL / 2, d))
+    ty = TRI_CELL + cell / 2
+    tr = f' transform="rotate(180 0 {ty:.3f})"' if flip else ""
+    parts.append(
+        f'<text x="0" y="{ty + 0.36 * f:.3f}" font-size="{f}" font-weight="bold" text-anchor="middle" '
+        f'fill="#ffffff"{tr}>{escape(text)}</text>'
+    )
+    c, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    pts = [(ax + x * c - y * s_, ay + x * s_ + y * c) for x in (-hl, hl) for y in (0, depth)]
+    bbox = (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+    svg = f'<g transform="translate({ax:.3f} {ay:.3f}) rotate({rot})">' + "".join(parts) + "</g>"
+    return svg, bbox
+
+
+PILL_TEXT_F = 2.4
+PILL_NAMES = ["POWER", "STATUS", "BOOT", "RESET"]
+
+
+def pill_badge(px, py, ring_r, text, f=PILL_TEXT_F):
+    """Label with its hole inside, like ( LABEL O ): black with a white outline and white text. The left end
+    has rounded-rectangle corners; the right end is the white ring round the hole (centre px, py), which
+    sits on the outline. Every pill is L.PILL_LEN long (outer edge to outer edge); text is left-justified.
+    Returns (svg, bbox)."""
+    R, r = ring_r, BADGE_R
+    pad = 1.0
+    k = BADGE_LINE / 2
+    x0 = px + R + k - L.PILL_LEN + k  # outline centre line at the left end
+    y0, y1 = py - R, py + R
+    path = (
+        f"M{x0 + r:.3f},{y0:.3f} H{px:.3f} A{R:.3f},{R:.3f} 0 0 1 {px:.3f},{y1:.3f} H{x0 + r:.3f} "
+        f"A{r},{r} 0 0 1 {x0:.3f},{y1 - r:.3f} V{y0 + r:.3f} A{r},{r} 0 0 1 {x0 + r:.3f},{y0:.3f} Z"
+    )
+    parts = [
+        f'<path d="{path}" fill="#000000" stroke="#ffffff" stroke-width="{BADGE_LINE}"/>',
+        f'<circle cx="{px:.3f}" cy="{py:.3f}" r="{R:.3f}" fill="none" stroke="#ffffff" stroke-width="{BADGE_LINE}"/>',
+        f'<text x="{x0 + pad:.3f}" y="{py + 0.36 * f:.3f}" font-size="{f}" font-weight="bold" fill="#ffffff">'
+        f"{escape(text)}</text>",
+    ]
+    return "".join(parts), (x0 - k, y0 - k, px + R + k, y1 + k)
+
+
+# Logo block. The wordmark and dots are artwork: drop Darko's logo SVG at LOGO_FILE and it is scaled into
+# the LOGO_W x LOGO_H box; without it the overlay shows a marked placeholder of the same size.
+LOGO_FILE = Path(__file__).resolve().parent.parent / "hardware" / "enclosure" / "artwork" / "darko_logo.svg"
+LOGO_W, LOGO_H = 26.0, 9.5
+BOARD_NAME = "MP3 Board"
+PART_NUMBER = "20-3000-####_V#_#"  # placeholder until the part number is assigned
+MFG_DATE = "MFGDT: MM-YYYY"  # placeholder; printed per batch
+NAME_F, INFO_F = 3.4, 2.6
+
+
+def logo_artwork(x, y):
+    """The logo SVG scaled into the logo box at (x, y), or a marked placeholder."""
+    if LOGO_FILE.exists():
+        src = LOGO_FILE.read_text(encoding="utf-8")
+        m = re.search(r'viewBox="([^"]+)"', src)
+        inner = re.sub(r"^.*?<svg[^>]*>|</svg>\s*$", "", src, flags=re.S)
+        vb = m.group(1) if m else f"0 0 {LOGO_W} {LOGO_H}"
+        return (
+            f'<svg x="{x:.3f}" y="{y:.3f}" width="{LOGO_W}" height="{LOGO_H}" viewBox="{vb}" '
+            f'preserveAspectRatio="xMinYMid meet">{inner}</svg>'
+        )
+    return (
+        f'<rect x="{x + 0.15:.3f}" y="{y + 0.15:.3f}" width="{LOGO_W - 0.3}" height="{LOGO_H - 0.3}" fill="none" '
+        f'stroke="#ffffff" stroke-width="0.3" stroke-dasharray="1 0.6"/>'
+        f'<text x="{x + LOGO_W / 2:.3f}" y="{y + LOGO_H / 2 - 0.3:.3f}" font-size="2.4" font-weight="bold" '
+        f'text-anchor="middle" fill="#ffffff">DARKO LOGO</text>'
+        f'<text x="{x + LOGO_W / 2:.3f}" y="{y + LOGO_H / 2 + 2.4:.3f}" font-size="1.6" text-anchor="middle" '
+        f'fill="#ffffff">artwork/darko_logo.svg</text>'
+    )
+
+
+def logo_block(x, y):
+    """Logo artwork, board name, part number and date, left-aligned at x, top at y. Returns (svg, (w, h))."""
+    y_name = y + LOGO_H + 1.4 + 0.72 * NAME_F
+    y_pn = y_name + 1.2 + 0.72 * INFO_F
+    y_date = y_pn + 1.2 + 0.72 * INFO_F
+    svg = (
+        f'<g id="logo-area">{logo_artwork(x, y)}</g><g id="product-info" fill="#ffffff">'
+        f'<text x="{x:.3f}" y="{y_name:.3f}" font-size="{NAME_F}" font-weight="bold">{escape(BOARD_NAME)}</text>'
+        f'<text x="{x:.3f}" y="{y_pn:.3f}" font-size="{INFO_F}">{escape(PART_NUMBER)}</text>'
+        f'<text x="{x:.3f}" y="{y_date:.3f}" font-size="{INFO_F}">{escape(MFG_DATE)}</text></g>'
+    )
+    w = max(LOGO_W, text_width(BOARD_NAME, NAME_F), text_width(PART_NUMBER, INFO_F), text_width(MFG_DATE, INFO_F))
+    return svg, (w, y_date + 0.6 - y)
+
+
+NUMBER_F, WORD_F = 3.0, 2.6  # button labels: numbers, function names
+BACK_F, SIDE_F = 2.2, 2.6  # wall-port tabs on the back edge, on the left edge
+RING_R = (
+    L.PILL_H - BADGE_LINE
+) / 2  # ring round a pinhole or LED window (hole radius 1.8 + clearance); sets the pill height
+LABEL_MAX_CHARS = 5
+NUMBER_BOX_H = L.LABEL_BOX_H  # button label boxes: all the same size, sharp corners
+NUMBER_BOX_GAP = L.OVERLAY_GAP  # box to its opening
+
+
+def number_box(x0, x1, y0, text, f):
+    """Button label: a black box with a white outline and white text, sharp corners. The outline's outer edge
+    is the box x0..x1 (the opening's edges) and y0..y0 + NUMBER_BOX_H."""
+    h, k = NUMBER_BOX_H, BADGE_LINE / 2
+    svg = (
+        f'<rect x="{x0 + k:.3f}" y="{y0 + k:.3f}" width="{x1 - x0 - 2 * k:.3f}" height="{h - 2 * k:.3f}" '
+        f'fill="#000000" stroke="#ffffff" stroke-width="{BADGE_LINE}"/>'
+        f'<text x="{(x0 + x1) / 2:.3f}" y="{y0 + h / 2 + 0.36 * f:.3f}" font-size="{f}" font-weight="bold" '
+        f'text-anchor="middle" fill="#ffffff">{escape(text)}</text>'
+    )
+    return svg, (x0, y0, x1, y0 + h)
+
+
+def overlay_layout(E, labels):
+    """Everything on the overlay, in sheet mm (origin at the sheet's top-left corner).
+
+    Returns (sheet, ink, cuts, windows, boxes): ink = label and logo SVG, cuts = die-cut holes, windows =
+    clear windows, boxes = (name, bbox) of everything that must not overlap."""
+    i = E.OVERLAY_INSET + E.FIT / 2
     w, h = E.OW - 2 * i, E.OH - 2 * i
     r = max(E.OVERLAY_R - E.FIT / 2, 0.5)
 
-    def P(x, y):  # enclosure coords -> sheet mm (origin top-left of the sheet)
+    def P(x, y):  # enclosure coordinates -> sheet mm
         return x - i, (E.OH - i) - y
 
+    ink, cuts, windows, boxes = [], [], [], []
+    rows = {"back": {}, "front": {}}  # sheet y of each button row's opening and label edges
+    centres = {}  # wall port: (opening centre along the edge, label centre along the edge)
+
+    # Connector block: an opening per button header; numbers 1-5 above the back row, 6-10 below the front row
+    back_row = max(c.cy for c in E.L.BLOCK_CONNECTORS)
+    for c in E.L.BLOCK_CONNECTORS:
+        x0, y0, x1, y1 = E.block_opening(c)
+        (sx0, sy1), (sx1, sy0) = P(x0, y0), P(x1, y1)
+        cuts.append(f'<rect x="{sx0:.3f}" y="{sy0:.3f}" width="{sx1 - sx0:.3f}" height="{sy1 - sy0:.3f}" rx="0.3"/>')
+        boxes.append((f"{c.ref} opening", (sx0, sy0, sx1, sy1)))
+        text = labels.get(int(c.label), c.label)
+        f = NUMBER_F if len(text) <= 2 else WORD_F
+        row = "back" if c.cy == back_row else "front"
+        by = sy0 - NUMBER_BOX_GAP - NUMBER_BOX_H if row == "back" else sy1 + NUMBER_BOX_GAP
+        rows[row].update(open_top=sy0, open_bottom=sy1, label_bottom=by + NUMBER_BOX_H)
+        svg, bb = number_box(sx0, sx1, by, text, f)
+        ink.append(svg)
+        boxes.append((f"{c.ref} label", bb))
+
+    # Wall ports: a tab on the sheet edge centred over each opening, I/O triangles at the edge. Left edge:
+    # text bottom towards the edge; back edge: text upright, all tabs the same length.
+    rot = {"left": -90, "top": 0, "right": 90, "bottom": 180}
+    back = [c for c in E.WALL_CONNECTORS if c.edge == "top"]
+    back_len = L.AUDIO_TAB_LEN  # all the same length; the layout lines the group up with button column 5
+    for c in E.WALL_CONNECTORS:
+        f = BACK_F if c.edge in ("top", "bottom") else SIDE_F
+        dirs = io_dirs(c.io, 1)
+        length = back_len if c.edge == "top" else None
+        if c.edge in ("left", "right"):
+            ax, ay = (0.0 if c.edge == "left" else w), P(0, E.ey(c.center))[1]
+        else:
+            ax, ay = P(E.ex(c.center), 0)[0], (0.0 if c.edge == "top" else h)
+        svg, bb = badge(ax, ay, rot[c.edge], c.label, f, dirs, flip=c.edge != "top", length=length)
+        ink.append(svg)
+        boxes.append((f"{c.ref} label", bb))
+        if c.edge in ("left", "right"):
+            centres[c.ref] = (P(0, E.ey(c.center))[1], ay)
+
+    # Lid features: ( LABEL O ) with the pinhole or the LED window inside the label
+    for name, x, y, _ in E.pin_positions():
+        px, py = P(x, y)
+        rr = E.PIN_FUNNEL_D / 2 + 0.2
+        cuts.append(f'<circle cx="{px:.3f}" cy="{py:.3f}" r="{rr:g}"/>')
+        svg, bb = pill_badge(px, py, RING_R, name)
+        ink.append(svg)
+        boxes.append((f"{name} label", bb))
+    for name, x, y, _ in E.light_positions():
+        px, py = P(x, y)
+        rr = E.LIGHT_D / 2 + 0.3
+        windows.append(f'<circle cx="{px:.3f}" cy="{py:.3f}" r="{rr:g}"/>')
+        svg, bb = pill_badge(px, py, RING_R, name)
+        ink.append(svg)
+        boxes.append((f"{name} label", bb))
+
+    # Logo block, left-aligned with button column 1 and centred between the audio labels and the
+    # LED/switch labels: the Darko logo artwork (wordmark and three dots), then the board name, part number
+    # and manufacture date, as on Darko's other boards
+    bx = dict(boxes)
+    band0 = max(bx[f"{c.ref} label"][3] for c in back)
+    band1 = min(bx[f"{n} label"][1] for n in PILL_NAMES)
+    lx = P(E.ex(L.BLOCK_COLUMNS[0] - L.LABEL_BOX_W / 2), 0)[0]
+    svg, (bw, bh) = logo_block(lx, 0.0)
+    ly = (band0 + band1) / 2 - bh / 2
+    svg, _ = logo_block(lx, ly)
+    ink.append(svg)
+    boxes.append(("logo", (lx, ly, lx + bw, ly + bh)))
+    overlay_layout.centres = centres
+    return (w, h, r), ink, cuts, windows, boxes
+
+
+def overlay_problems(E, labels):
+    """Labels, openings and the logo must not overlap, and must stay on the sheet."""
+    (w, h, _), _, _, _, boxes = overlay_layout(E, labels)
+    bad = []
+    eps = 0.05
+    for name, (x0, y0, x1, y1) in boxes:
+        if x0 < -eps or y0 < -eps or x1 > w + eps or y1 > h + eps:
+            bad.append(f"overlay: {name} runs off the sheet")
+    for n, text in labels.items():
+        if len(text) > LABEL_MAX_CHARS:
+            bad.append(f"overlay: button {n} label {text!r} is over {LABEL_MAX_CHARS} characters")
+    box_w = min(E.block_opening(c)[2] - E.block_opening(c)[0] for c in E.L.BUTTON_PORTS)
+    for text in LABEL_FIT_TEST + list(labels.values()):
+        f = NUMBER_F if len(text) <= 2 else WORD_F
+        if text_width(text, f) + 2 * 0.8 > box_w:
+            bad.append(f"overlay: {text!r} doesn't fit a {box_w:.1f} mm button label box")
+    for ref, (oc, lc) in overlay_layout.centres.items():
+        if abs(oc - lc) > 2.0:
+            bad.append(f"overlay: {ref} label is {abs(oc - lc):.1f} mm off its opening; move {ref} in board_layout.py")
+    # One gap everywhere, and edges that line up
+    bx = dict(boxes)
+    g0 = E.L.OVERLAY_GAP
+    vertical = [(f"{n} label", "J7 label") for n in ("POWER",)] + [("J11 label", "J11 opening")]
+    vertical += [("J11 opening", "J16 opening"), ("J16 opening", "J16 label")]
+    horizontal = list(zip([f"{n} label" for n in PILL_NAMES], [f"{n} label" for n in PILL_NAMES[1:]]))
+    gaps = {f"{a} / {b}": bx[b][1] - bx[a][3] for a, b in vertical}
+    gaps.update({f"{a} / {b}": bx[b][0] - bx[a][2] for a, b in horizontal})
+    for name, g in gaps.items():
+        if abs(g - g0) > 0.02:
+            bad.append(f"overlay: gap {name} is {g:.2f} mm, not {g0:g}")
+    edges = [("POWER label", 0, "J7 label", 0), ("RESET label", 2, "J11 label", 2), ("J4 label", 2, "J11 label", 2)]
+    edges += [("logo", 0, "J7 label", 0)]
+    for c in E.WALL_CONNECTORS:
+        if c.edge == "top" and badge_length(c.label, BACK_F, io_dirs(c.io, 1)) > E.L.AUDIO_TAB_LEN + 0.01:
+            bad.append(f"overlay: {c.label} doesn't fit a {E.L.AUDIO_TAB_LEN:g} mm audio label")
+    edges += [(f"{n} label", 1, "POWER label", 1) for n in PILL_NAMES[1:]]
+    for a, i, b, j in edges:
+        if abs(bx[a][i] - bx[b][j]) > 0.02:
+            bad.append(f"overlay: {a} doesn't line up with {b} ({bx[a][i] - bx[b][j]:+.2f} mm)")
+    room = E.L.PILL_LEN - E.L.PILL_H - 1.5
+    for n in PILL_NAMES:
+        if text_width(n, PILL_TEXT_F) > room:
+            bad.append(f"overlay: {n} doesn't fit its label")
+    for k, (n1, a) in enumerate(boxes):
+        for n2, b in boxes[k + 1 :]:
+            if a[0] < b[2] - eps and b[0] < a[2] - eps and a[1] < b[3] - eps and b[1] < a[3] - eps:
+                bad.append(f"overlay: {n1} overlaps {n2}")
+    return bad
+
+
+def overlay_svg(E, labels, preview):
+    """Overlay artwork in mm. preview=True adds a white margin and a key for the docs."""
+    (w, h, r), ink, cuts, windows, _ = overlay_layout(E, labels)
     pad = 8 if preview else 0
-    out = []
-    W, H = w + 2 * pad, h + 2 * pad + (6 if preview else 0)
-    out.append(
+    W, H = w + 2 * pad, h + 2 * pad + (3 if preview else 0)
+    out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:g}mm" height="{H:g}mm" viewBox="{-pad} {-pad} {W:g} {H:g}" '
         'font-family="Arial, Helvetica, sans-serif">'
-    )
+    ]
     if preview:
         out.append(f'<rect x="{-pad}" y="{-pad}" width="{W:g}" height="{H:g}" fill="#ffffff"/>')
     out.append(
         f'<g id="background-black"><rect x="0" y="0" width="{w:g}" height="{h:g}" rx="{r:g}" fill="#000000"/></g>'
     )
-
-    ink = []
-
-    def t(x, y, s, size, anchor="middle", weight="bold", rot=None, spacing=None):
-        px, py = P(x, y)
-        tr = f' transform="rotate({rot} {px:.2f} {py:.2f})"' if rot else ""
-        ls = f' letter-spacing="{spacing}"' if spacing else ""
-        ink.append(
-            f'<text x="{px:.2f}" y="{py:.2f}" font-size="{size}" text-anchor="{anchor}" font-weight="{weight}" '
-            f'fill="#ffffff"{tr}{ls}>{escape(s)}</text>'
-        )
-
-    def tick(x0, y0, x1, y1):
-        a, b = P(x0, y0), P(x1, y1)
-        ink.append(
-            f'<line x1="{a[0]:.2f}" y1="{a[1]:.2f}" x2="{b[0]:.2f}" y2="{b[1]:.2f}" stroke="#ffffff" '
-            'stroke-width="0.35" stroke-linecap="round"/>'
-        )
-
-    # Logo and product line (wordmark placeholder: swap in the Darko logo artwork, same position)
-    t(E.ex(58), E.ey(36), "DARKO", 10, spacing=1.4)
-    t(E.ex(58), E.ey(30), "MP3 BOARD", 3.4, weight="normal", spacing=1.1)
-    ink.append('<g id="logo-area"><!-- Darko logo goes here: about 60 x 16 mm, centred on the DARKO wordmark --></g>')
-    # Edge labels: each port's label on the lid next to the wall it is on
-    e = 3.6  # label baseline distance in from the sheet edge
-    for c in L.CONNECTORS:
-        is_button = c.ref in [f"J{n}" for n in range(7, 17)]
-        lbl = labels.get(int(c.label), c.label) if is_button else c.label
-        if c.edge == "bottom":
-            x = E.ex(c.center)
-            tick(x, i + 0.8, x, i + 2.0)
-            t(x, i + e + 2.0, lbl, 3.2 if len(lbl) < 4 else 2.4)
-        elif c.edge == "right":
-            y = E.ey(c.center)
-            tick(E.OW - i - 0.8, y, E.OW - i - 2.0, y)
-            t(E.OW - i - e - 2.2, y - 1.1, lbl, 3.2 if len(lbl) < 4 else 2.4, anchor="end")
-        elif c.edge == "left":
-            y = E.ey(c.center)
-            tick(i + 0.8, y, i + 2.0, y)
-            t(i + 3.0, y - 1.0, lbl, 2.6, anchor="start")
-        else:
-            x = E.ex(c.center)
-            tick(x, E.OH - i - 0.8, x, E.OH - i - 2.0)
-            t(x, E.OH - i - 5.0, lbl, 2.4)
-    # group labels on the back edge
-    j3, j4, j5, j6 = (next(c for c in L.CONNECTORS if c.ref == r) for r in ("J3", "J4", "J5", "J6"))
-    t(E.ex((j3.center + j4.center) / 2), E.OH - i - 8.6, "SPEAKERS", 2.6)
-    t(E.ex((j5.center + j6.center) / 2), E.OH - i - 8.6, "LINE OUT", 2.6)
-    # Lid features
-    clear, cuts = [], []
-    for name, x, y, _ in E.pin_positions():
-        px, py = P(x, y)
-        cuts.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="{E.PIN_FUNNEL_D / 2 + 0.2:g}"/>')
-        t(x - 3.6, y - 1.0, name, 2.4, anchor="end")
-    for name, x, y, _ in E.light_positions():
-        px, py = P(x, y)
-        clear.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="{E.LIGHT_D / 2 + 0.3:g}"/>')
-        ink.append(
-            f'<circle cx="{px:.2f}" cy="{py:.2f}" r="{E.LIGHT_D / 2 + 0.9:g}" fill="none" stroke="#ffffff" '
-            'stroke-width="0.3"/>'
-        )
-        t(x + 3.4, y - 1.0, name, 2.4, anchor="start")
     out.append('<g id="ink-white">' + "".join(ink) + "</g>")
-    # Clear windows: no ink, no black
     out.append(
         '<g id="clear-window" fill="#ffffff" stroke="#0ea5e9" stroke-width="0.2" stroke-dasharray="0.6 0.4">'
-        + "".join(clear)
+        + "".join(windows)
         + "</g>"
     )
-    # Die-cut: sheet outline and the pinholes
     out.append(
-        f'<g id="die-cut" fill="none" stroke="{CUT}" stroke-width="0.1">'
-        f'<rect x="0" y="0" width="{w:g}" height="{h:g}" rx="{r:g}"/>' + "".join(cuts) + "</g>"
+        f'<g id="die-cut" fill="{"#ffffff" if preview else "none"}" stroke="{CUT}" stroke-width="0.1">'
+        f'<rect x="0" y="0" width="{w:g}" height="{h:g}" rx="{r:g}" fill="none"/>' + "".join(cuts) + "</g>"
     )
     if preview:
-        key = (
-            f'<g font-size="2.3" fill="#374151"><text x="0" y="{h + 6:g}">Black: background · white: ink · '
-            f"blue dashed: clear window (no ink) · red: die-cut · sheet {w:g} × {h:g} mm, R{r:g}</text></g>"
+        out.append(
+            f'<g font-size="2.3" fill="#374151"><text x="0" y="{h + 4.5:g}">Black: background · white: ink · '
+            "blue dashed: clear window · red: die-cut</text>"
+            f'<text x="0" y="{h + 7.5:g}">Triangles (edge ports): into the board, out of it, or both · sheet {w:g} × {h:g} mm, '
+            f"R{r:g}</text></g>"
         )
-        out.append(key)
     out.append("</svg>")
     return "\n".join(out)
 

@@ -83,6 +83,20 @@ def breadboard():
     s.polyline([(250, 604), (200, 604)], color=C_GND, width=4)
     s.text(194, 608, "GND", size=12, anchor="end", weight="bold")
 
+    # STATUS LED: GPIO46 -> 1 k -> green LED -> GND (D2 on the custom PCB)
+    c_status = "#22c55e"
+    s.text(190, 296, "STATUS LED (D2 on the PCB)", size=13, anchor="middle", weight="bold")
+    s.text(190, 313, "on while running, blinks after an error", size=11, anchor="middle", color=MUTED)
+    s.line(330, 330, 296, 330, color=c_status, width=4)
+    s.rect(256, 323, 40, 14, fill="#f5f5f4", stroke="#57534e", width=1.5, rx=3)
+    s.text(276, 352, "1 kΩ", size=11, anchor="middle", color=MUTED)
+    s.line(256, 330, 236, 330, color=c_status, width=4)
+    s.polygon([(236, 320), (236, 340), (218, 330)], fill=c_status, stroke="#166534", width=1.5)
+    s.line(216, 320, 216, 340, color="#166534", width=2.5)
+    s.text(226, 352, "green LED", size=11, anchor="middle", color=MUTED)
+    s.line(216, 330, 180, 330, color=C_GND, width=4)
+    s.text(174, 334, "GND", size=12, anchor="end", weight="bold")
+
     # Speaker wires
     s.polyline([(830, 150), (855, 150), (855, 160), (890, 160)], color="#475569", width=4)
     s.polyline([(830, 190), (855, 190), (855, 180), (890, 180)], color="#475569", width=4)
@@ -95,7 +109,7 @@ def breadboard():
         90,
         190,
         470,
-        left=[("GPIO7", 450), ("GND", 490), ("GPIO15", 530)],
+        left=[("GPIO46", 330), ("GPIO7", 450), ("GND", 490), ("GPIO15", 530)],
         right=[
             ("5V", 130),
             ("GND", 162),
@@ -219,7 +233,11 @@ def breadboard():
     s.text(275, 652, "100 Ω gate, 100 kΩ gate–GND", size=11, anchor="middle", color=MUTED)
 
     # Legend
-    legend = [(c, n) for c, n, _, _ in wires if n] + [(c_btn, "Button p1: GPIO7"), (c_led, "LED p1: GPIO15")]
+    legend = [(c, n) for c, n, _, _ in wires if n] + [
+        (c_btn, "Button p1: GPIO7"),
+        (c_led, "LED p1: GPIO15"),
+        (c_status, "STATUS LED: GPIO46"),
+    ]
     for i, (color, name) in enumerate(legend):
         x = 30 + (i % 7) * 195
         y = 690 + (i // 7) * 26
@@ -271,6 +289,8 @@ def breadboard():
         "  `output mono` on the console picks the mix.",
         "• LED+ to 5V suits 5 V LED buttons with a built-in resistor;",
         "  otherwise add a series resistor for the LED.",
+        "• STATUS LED is optional on the breadboard (GPIO46, a strapping pin:",
+        "  the LED to GND keeps it low at boot, which is safe).",
     ]
     for i, n in enumerate(notes):
         s.text(640, 772 + i * 20, n, size=12, color=MUTED)
