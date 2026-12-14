@@ -13,9 +13,9 @@
        Optional: CadQuery (enclosure models), VS Code + the PlatformIO extension, KiCad 10 (only for the frozen rev A
        scripts) and Altium Designer 25 (the PCB; licensed, installed by hand).
     3. Configures the clone: the pre-commit hook, long paths, and the host GCC on PATH.
-    4. Downloads the PlatformIO toolchains and libraries for every environment in platformio.ini.
+    4. Downloads the PlatformIO toolchains and libraries for every environment in firmware\platformio.ini.
     5. Writes the HTML copies of the docs (git-ignored), then runs the full test run: format check, enclosure fit,
-       unit tests and both ESP32 firmware builds (release\firmware.bin), in standard and house style.
+       unit tests and both ESP32 firmware builds (firmware\bin\firmware.bin), in standard and house style.
 
     Every path in the project is relative to the clone, so nothing is rewritten. The Altium files keep a few paths
     of the machine they were last saved on (sheet templates, DRC report); step 3 lists them, and Altium replaces
@@ -114,7 +114,7 @@ function Find-WinLibsBin {
 }
 
 function Find-ClangFormat {
-    # Same search order as tools/format_code.py
+    # Same search order as software/tools/format_code.py
     $candidates = @()
     if ($env:CLANG_FORMAT) { $candidates += $env:CLANG_FORMAT }
     $onPath = Get-Command clang-format -ErrorAction SilentlyContinue
@@ -145,8 +145,8 @@ if ($Root -match '[^\x20-\x7E]') {
 } else {
     Write-Ok 'Path is short and plain ASCII'
 }
-if (-not (Test-Path (Join-Path $Root 'platformio.ini'))) {
-    throw 'platformio.ini not found: run setup.ps1 from the project folder it came with.'
+if (-not (Test-Path (Join-Path $Root 'firmware\platformio.ini'))) {
+    throw 'firmware\platformio.ini not found: run setup.ps1 from the project folder it came with.'
 }
 
 # ---- 2. Requirements --------------------------------------------------------------------------------------------
@@ -173,7 +173,7 @@ if ($py -and $py.Version -ge [version]'3.10') {
 # Python packages
 $required = [ordered]@{
     'platformio' = 'PlatformIO: builds the firmware and runs the unit tests'
-    'black'      = 'Black: formats tools/*.py'
+    'black'      = 'Black: formats software/tools/*.py'
     'markdown'   = 'Markdown: HTML copies of the docs'
 }
 $optional = [ordered]@{
@@ -260,7 +260,7 @@ if (-not (Test-Path $kicad)) { $kicad = Join-Path $env:ProgramFiles 'KiCad\10.0\
 if (Test-Path $kicad) {
     Write-Ok "KiCad 10 ($kicad)"
 } else {
-    Write-Info '[info]    KiCad 10 not found: only needed to rerun the frozen rev A scripts (tools/make_pcb.py, make_altium_import.py)'
+    Write-Info '[info]    KiCad 10 not found: only needed to rerun the frozen rev A scripts (software/tools/make_pcb.py, make_altium_import.py)'
 }
 $altium = Get-Item (Join-Path $env:ProgramFiles 'Altium\AD*\X2.EXE') -ErrorAction SilentlyContinue | Select-Object -Last 1
 if ($altium) {
@@ -281,14 +281,28 @@ if ($CheckOnly) {
 
 Write-Step 'Configure the clone'
 if (Get-Command git -ErrorAction SilentlyContinue) {
-    & git config core.hooksPath .githooks
-    Write-Ok 'Pre-commit format hook enabled (core.hooksPath = .githooks)'
+    & git config core.hooksPath software/githooks
+    Write-Ok 'Pre-commit format hook enabled (core.hooksPath = software/githooks)'
     & git config core.longpaths true
     Write-Ok 'Long paths enabled for this repository (core.longpaths = true)'
 }
 
+# The dotfiles that git and editors need at the top (.gitignore, .gitattributes, .editorconfig, .vscode): hidden in
+# Explorer (hidden attribute) and in VS Code (files.exclude in the git-ignored .vscode\settings.json).
+foreach ($name in '.gitignore', '.gitattributes', '.editorconfig', '.vscode') {
+    $item = Get-Item -LiteralPath (Join-Path $Root $name) -Force -ErrorAction SilentlyContinue
+    if ($item) { $item.Attributes = $item.Attributes -bor [IO.FileAttributes]::Hidden }
+}
+$vsSettings = Join-Path $Root '.vscode\settings.json'
+if (-not (Test-Path $vsSettings)) {
+    New-Item -ItemType Directory -Force (Split-Path $vsSettings) | Out-Null
+    $hide = '{ "files.exclude": { "**/.git": true, ".gitignore": true, ".gitattributes": true, ".editorconfig": true, "**/.clang-format": true, "**/.pio": true } }'
+    [IO.File]::WriteAllText($vsSettings, $hide + "`n")
+}
+Write-Ok 'Root dotfiles hidden in Explorer and VS Code (show them with: View > Show > Hidden items)'
+
 if (-not (Get-Command gcc -ErrorAction SilentlyContinue) -and $winlibs) {
-    # tools/run_tests.py finds WinLibs on its own; PATH is for running "pio test" directly.
+    # software/tools/run_tests.py finds WinLibs on its own; PATH is for running "pio test" directly.
     if (Confirm-Action "Add WinLibs GCC to your user PATH ($winlibs)?") {
         $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
         $newPath = (@($userPath, $winlibs) | Where-Object { $_ }) -join ';'
@@ -319,7 +333,7 @@ if ($stale.Count -gt 0) {
 
 if ($py -and (Get-PipPackageVersion $py.Exe 'platformio')) {
     Write-Step 'PlatformIO toolchains and libraries (first run downloads a few hundred MB)'
-    & $py.Exe -m platformio pkg install -e esp32s3 -e darko_pcb -e native
+    & $py.Exe -m platformio pkg install -d (Join-Path $Root 'firmware') -e esp32s3 -e darko_pcb -e native
     if ($LASTEXITCODE -eq 0) { Write-Ok 'All environments installed' }
     else { $script:Problems.Add('PlatformIO could not install the environments (see above).') }
 }
@@ -328,18 +342,18 @@ if ($py -and (Get-PipPackageVersion $py.Exe 'platformio')) {
 
 if ($py -and (Get-PipPackageVersion $py.Exe 'markdown')) {
     Write-Step 'HTML copies of the docs'
-    & $py.Exe tools/export_html.py | Select-Object -Last 2
+    & $py.Exe software/tools/export_html.py | Select-Object -Last 2
 }
 
 if ($SkipTests) {
-    $script:Notes.Add('Tests skipped (-SkipTests). Run them with: python tools/run_tests.py')
+    $script:Notes.Add('Tests skipped (-SkipTests). Run them with: python software/tools/run_tests.py')
 } elseif ($py -and $script:Problems.Count -eq 0) {
-    $testArgs = @('tools/run_tests.py')
+    $testArgs = @('software/tools/run_tests.py')
     if ($Quick) { $testArgs += '--quick' }
     Write-Step "Tests and builds: python $($testArgs -join ' ') (several minutes)"
     & $py.Exe @testArgs
     if ($LASTEXITCODE -ne 0) { $script:Problems.Add('The test run failed (see above).') }
-    elseif (-not $Quick) { Write-Ok 'Firmware image: release\firmware.bin' }
+    elseif (-not $Quick) { Write-Ok 'Firmware: firmware\bin\firmware.bin (SD card), firmware\bin\<env>\ (flash set)' }
 } else {
     $script:Notes.Add('Tests not run because requirements are missing. Fix the items below and run setup.ps1 again.')
 }
@@ -353,5 +367,5 @@ if ($script:Problems.Count -gt 0) {
     Write-Host '   Setup is not complete.' -ForegroundColor Yellow
     exit 1
 }
-Write-Host '   Setup complete. Open the folder in VS Code (PlatformIO), and hardware\pcb\darko_mp3.PrjPcb in Altium.' -ForegroundColor Green
+Write-Host '   Setup complete. Open firmware\ in VS Code (PlatformIO), and hardware\pcb\design\darko_mp3.PrjPcb in Altium.' -ForegroundColor Green
 exit 0

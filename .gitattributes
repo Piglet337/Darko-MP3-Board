@@ -2,7 +2,7 @@
 * text=auto eol=lf
 
 # Must stay LF on checkout or sh can't run them
-.githooks/* text eol=lf
+software/githooks/* text eol=lf
 *.sh text eol=lf
 
 # Windows-only scripts

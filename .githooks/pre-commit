@@ -1,7 +1,0 @@
-#!/bin/sh
-# Blocks a commit whose C/C++ (src/, lib/DarkoMP3Board/src/, test/) or tools/*.py isn't in the standard format.
-# Fix with: python tools/format_code.py   (enable once per clone: git config core.hooksPath .githooks)
-python tools/format_code.py --check || {
-	echo "pre-commit: run 'python tools/format_code.py' to format, then stage the changes" >&2
-	exit 1
-}
