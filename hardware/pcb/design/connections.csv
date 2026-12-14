@@ -1,0 +1,66 @@
+Ref,Connector,Pin,Signal,Net,Direction,Connects to,Notes
+J1,USB-C,"A4, A9, B4, B9",VBUS,VBUS,power in,"U3 LDO in, U2/U5 VDD, button LED+",5 V from the USB-C supply
+J1,USB-C,"A1, A12, B1, B12, shell",GND,GND,-,GND plane,
+J1,USB-C,A5,CC1,CC1,-,R1 5.1 k to GND,Sink (Rd): the source turns on 5 V
+J1,USB-C,B5,CC2,CC2,-,R2 5.1 k to GND,
+J1,USB-C,"A6, B6",D+,USB_DP,bidir,U4 ESD → U1 GPIO20,"USB 2.0 full speed: console, upload"
+J1,USB-C,"A7, B7",D−,USB_DN,bidir,U4 ESD → U1 GPIO19,"90 Ω differential, short"
+J1,USB-C,"A8, B8","SBU1, SBU2",-,-,not connected,
+J2,microSD,1,DAT2,SD_DAT2,-,R6 10 k to 3V3,"unused, pulled up"
+J2,microSD,2,CD/DAT3,SD_CS,in,"U1 GPIO10, R8 10 k to 3V3",SPI chip select
+J2,microSD,3,CMD,SD_MOSI,in,"U1 GPIO11, R4 10 k to 3V3",SPI data in
+J2,microSD,4,VDD,3V3,power,"3V3, C8 10 µF + C9 100 nF",
+J2,microSD,5,CLK,SD_SCK,in,U1 GPIO12,SPI clock
+J2,microSD,6,VSS,GND,-,GND,
+J2,microSD,7,DAT0,SD_MISO,out,"U1 GPIO13, R5 10 k to 3V3",SPI data out
+J2,microSD,8,DAT1,SD_DAT1,-,R7 10 k to 3V3,"unused, pulled up"
+J3,SPK L,1,SPK+,J3_P,out,U2 OUTP,left / mono
+J3,SPK L,2,SPK−,J3_N,out,U2 OUTN,BTL: not GND
+J4,SPK R,1,SPK+,J4_P,out,U5 OUTP,right / mono
+J4,SPK R,2,SPK−,J4_N,out,U5 OUTN,BTL: not GND
+J5,LINE OUT (3.5 mm),Tip,L,LINE_L,out,U6 OUTL via R32 470 Ω / C19 2.2 nF,line level
+J5,LINE OUT (3.5 mm),Ring,R,LINE_R,out,U6 OUTR via R33 470 Ω / C20 2.2 nF,line level
+J5,LINE OUT (3.5 mm),Sleeve,GND,GND,-,GND,line level
+J6,L G R,1,L,LINE_L,out,same as J5 tip,line level
+J6,L G R,2,GND,GND,-,GND,line level
+J6,L G R,3,R,LINE_R,out,same as J5 ring,line level
+J7,button 1,1,SW,BTN1,in,U1 GPIO7 (internal pull-up),switch closes to GND
+J7,button 1,2,GND,GND,-,GND,
+J7,button 1,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J7,button 1,4,LED−,LED1_K,out,Q1 drain (gate: U1 GPIO15),low-side switched
+J8,button 2,1,SW,BTN2,in,U1 GPIO16 (internal pull-up),switch closes to GND
+J8,button 2,2,GND,GND,-,GND,
+J8,button 2,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J8,button 2,4,LED−,LED2_K,out,Q2 drain (gate: U1 GPIO17),low-side switched
+J9,button 3,1,SW,BTN3,in,U1 GPIO18 (internal pull-up),switch closes to GND
+J9,button 3,2,GND,GND,-,GND,
+J9,button 3,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J9,button 3,4,LED−,LED3_K,out,Q3 drain (gate: U1 GPIO8),low-side switched
+J10,button 4,1,SW,BTN4,in,U1 GPIO9 (internal pull-up),switch closes to GND
+J10,button 4,2,GND,GND,-,GND,
+J10,button 4,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J10,button 4,4,LED−,LED4_K,out,Q4 drain (gate: U1 GPIO14),low-side switched
+J11,button 5,1,SW,BTN5,in,U1 GPIO21 (internal pull-up),switch closes to GND
+J11,button 5,2,GND,GND,-,GND,
+J11,button 5,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J11,button 5,4,LED−,LED5_K,out,Q5 drain (gate: U1 GPIO47),low-side switched
+J12,button 6,1,SW,BTN6,in,U1 GPIO39 (internal pull-up),switch closes to GND
+J12,button 6,2,GND,GND,-,GND,
+J12,button 6,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J12,button 6,4,LED−,LED6_K,out,Q6 drain (gate: U1 GPIO40),low-side switched
+J13,button 7,1,SW,BTN7,in,U1 GPIO41 (internal pull-up),switch closes to GND
+J13,button 7,2,GND,GND,-,GND,
+J13,button 7,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J13,button 7,4,LED−,LED7_K,out,Q7 drain (gate: U1 GPIO42),low-side switched
+J14,button 8,1,SW,BTN8,in,U1 GPIO1 (internal pull-up),switch closes to GND
+J14,button 8,2,GND,GND,-,GND,
+J14,button 8,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J14,button 8,4,LED−,LED8_K,out,Q8 drain (gate: U1 GPIO2),low-side switched
+J15,button 9,1,SW,BTN9,in,U1 GPIO38 (internal pull-up),switch closes to GND
+J15,button 9,2,GND,GND,-,GND,
+J15,button 9,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J15,button 9,4,LED−,LED9_K,out,Q9 drain (gate: U1 GPIO48),low-side switched
+J16,button 10,1,SW,BTN10,in,U1 GPIO44 (internal pull-up),switch closes to GND
+J16,button 10,2,GND,GND,-,GND,
+J16,button 10,3,LED+,VBUS,power,VBUS (5 V),LED supply
+J16,button 10,4,LED−,LED10_K,out,Q10 drain (gate: U1 GPIO43),low-side switched

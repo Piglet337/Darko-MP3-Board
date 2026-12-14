@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700">
+<rect x="0" y="0" width="1180" height="700" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Architecture</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Hardware, ESP32 glue (src/) and the hardware-independent player logic (lib/DarkoMP3Board, unit-tested on the PC)</text>
+<rect x="16" y="74" width="1148" height="132" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="30" y="94" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#6b7280">Hardware</text>
+<rect x="40" y="104" width="200" height="86" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<text x="140.0" y="126" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Audio outputs (I2S)</text>
+<text x="140.0" y="144" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">2× MAX98357A speaker amps</text>
+<text x="140.0" y="159" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">PCM5102A line out L/R</text>
+<rect x="262" y="104" width="200" height="86" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<text x="362.0" y="126" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">microSD card</text>
+<text x="362.0" y="144" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">SPI, FAT32</text>
+<text x="362.0" y="159" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">*.wav, *.m3u, tracks.ini</text>
+<rect x="484" y="104" width="200" height="86" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<text x="584.0" y="126" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">LED buttons p1–p10</text>
+<text x="584.0" y="144" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">switch GPIO (pull-up)</text>
+<text x="584.0" y="159" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">LED PWM / sigma-delta, MOSFET</text>
+<rect x="706" y="104" width="200" height="86" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<text x="806.0" y="126" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">USB-C</text>
+<text x="806.0" y="144" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">power, serial console</text>
+<text x="806.0" y="159" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">first flash</text>
+<rect x="928" y="104" width="216" height="86" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<text x="1036.0" y="126" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">ESP32-S3 flash</text>
+<text x="1036.0" y="144" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">two OTA app slots</text>
+<text x="1036.0" y="159" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">(firmware.bin updates)</text>
+<rect x="16" y="230" width="1148" height="150" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="30" y="250" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#6b7280">ESP32 glue  (src/, Arduino-ESP32)</text>
+<rect x="40" y="262" width="200" height="100" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="140.0" y="284" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Esp32SdBackend</text>
+<text x="140.0" y="302" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">WAV file → I2S driver</text>
+<text x="140.0" y="317" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">gain, mono, speed</text>
+<rect x="262" y="262" width="422" height="100" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="473.0" y="284" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">main.cpp</text>
+<text x="473.0" y="302" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">setup / loop, card scan (tracks, .m3u, tracks.ini),</text>
+<text x="473.0" y="317" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">button &amp; LED I/O, serial console, error log output</text>
+<rect x="928" y="262" width="216" height="100" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1036.0" y="284" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">sd_update</text>
+<text x="1036.0" y="302" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">firmware.bin → OTA slot</text>
+<text x="1036.0" y="317" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">rename to .applied / .failed</text>
+<rect x="706" y="262" width="200" height="100" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="806.0" y="284" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">config.h</text>
+<text x="806.0" y="302" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">GPIO / PIN / LED_BUTTON</text>
+<text x="806.0" y="317" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">names, button table, ranges</text>
+<rect x="16" y="404" width="1148" height="280" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="30" y="424" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#6b7280">DarkoMP3Board  (lib/DarkoMP3Board/src, plain C++11, no Arduino)</text>
+<rect x="40" y="436" width="230" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="155.0" y="458" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">PlayerController</text>
+<text x="155.0" y="476" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">state, navigation, settings,</text>
+<text x="155.0" y="491" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">end-of-track modes, PlayerInfo</text>
+<rect x="300" y="436" width="230" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="415.0" y="458" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Library · Playlist · Track</text>
+<text x="415.0" y="476" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">playlists, play order,</text>
+<text x="415.0" y="491" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">per-track overrides</text>
+<rect x="560" y="436" width="250" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="685.0" y="458" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">CommandProcessor</text>
+<text x="685.0" y="476" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">serial console commands</text>
+<text x="685.0" y="491" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">→ player, playlists, LEDs, errors</text>
+<rect x="840" y="436" width="304" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="992.0" y="458" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">ButtonPanel</text>
+<text x="992.0" y="476" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">ButtonDetector (press/hold/release),</text>
+<text x="992.0" y="491" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">LedController, PatternLibrary</text>
+<rect x="40" y="562" width="230" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="155.0" y="584" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">AudioBackend «interface»</text>
+<text x="155.0" y="602" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">audio_format (WAV headers)</text>
+<text x="155.0" y="617" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">speaker_layout (mixing)</text>
+<rect x="300" y="562" width="230" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="415.0" y="584" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Adjustable · TrackSettings</text>
+<text x="415.0" y="602" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">ranged settings,</text>
+<text x="415.0" y="617" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">tracks.ini parsing</text>
+<rect x="560" y="562" width="250" height="100" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="685.0" y="584" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Error · ErrorLog</text>
+<text x="685.0" y="602" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">error codes and definitions,</text>
+<text x="685.0" y="617" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">recent errors, handler</text>
+<rect x="840" y="562" width="304" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="992.0" y="584" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">buttons · LedButton · ButtonDef</text>
+<text x="992.0" y="602" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">actions &amp; groups, selectors,</text>
+<text x="992.0" y="617" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">event → action mapping</text>
+<polyline points="140.0,262.0 140.0,190.0" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="140.0,190.0 143.8941834230865,199.21060994002886 136.1058165769135,199.21060994002886" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polygon points="140.0,262.0 136.1058165769135,252.78939005997114 143.8941834230865,252.78939005997114" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polyline points="207.27272727272728,262.0 304.1454545454545,190.0" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="304.1454545454545,190.0 299.07603319314615,198.61980087663048 294.43008801560154,192.36889281957053" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polygon points="207.27272727272728,262.0 212.34214862503566,253.38019912336952 216.98809380258024,259.63110718042947" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polyline points="439.3636363636364,262.0 390.92727272727274,190.0" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="390.92727272727274,190.0 399.29951060512354,195.46860429329826 392.83733043050506,199.8158891380416" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polygon points="439.3636363636364,262.0 430.99139848578557,256.53139570670174 437.45357866040405,252.1841108619584" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polyline points="506.6363636363636,262.0 555.0727272727273,190.0" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="555.0727272727273,190.0 553.1626695694949,199.8158891380416 546.7004893948765,195.46860429329826" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polygon points="506.6363636363636,262.0 508.546421339596,252.18411086195843 515.0086015142144,256.53139570670174" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polyline points="573.9090909090909,262.0 719.2181818181818,190.0" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="719.2181818181818,190.0 712.6940914562346,197.57867039454456 709.2361989221796,190.60001455308813" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polygon points="573.9090909090909,262.0 580.4331812710382,254.42132960545544 583.8910738050931,261.39998544691184" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polyline points="1036.0,262.0 1036.0,190.0" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1036.0,190.0 1039.8941834230866,199.21060994002886 1032.1058165769134,199.21060994002886" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polygon points="1036.0,262.0 1032.1058165769134,252.78939005997114 1039.8941834230866,252.78939005997114" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polyline points="381.62068965517244,362.0 246.3793103448276,436.0" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="246.3793103448276,436.0 252.59017817355263,428.1625820059086 256.3286831669558,434.9950221662661" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polyline points="533.919540229885,362.0 624.080459770115,436.0" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="624.080459770115,436.0 614.4902467257152,433.1666603163363 619.4314074776764,427.1463954921077" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polyline points="641.8,362 800,395 990,395 990.9010989010989,436.0" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="990.9010989010989,436.0 986.8054735329246,426.87717955654244 994.5919600394163,426.7060479849712" fill="#6b7280" stroke="none" stroke-width="1"/>
+<polyline points="40,312.0 28,312 28,612 40,612.0" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="40,612.0 27.71384413353478,618.7119575404588 27.71384413353478,605.2880424595412" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="-5.150000000000006" y="461.0" width="66.30000000000001" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="28" y="474.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#16a34a">implements</text>
+<polyline points="270.0,486.0 300.0,486.0" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="300.0,486.0 290.78939005997114,489.89418342308653 290.78939005997114,482.10581657691347" fill="#2563eb" stroke="none" stroke-width="1"/>
+<polyline points="560.0,486.0 530.0,486.0" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="530.0,486.0 539.2106099400288,482.10581657691347 539.2106099400288,489.89418342308653" fill="#2563eb" stroke="none" stroke-width="1"/>
+<polyline points="155.0,536.0 155.0,562.0" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="155.0,562.0 151.1058165769135,552.7893900599712 158.8941834230865,552.7893900599712" fill="#2563eb" stroke="none" stroke-width="1"/>
+<polyline points="258.17460317460313,536.0 311.82539682539687,562.0" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="311.82539682539687,562.0 301.83853411125074,561.4875811002727 305.2350693859337,554.4788575175936" fill="#2563eb" stroke="none" stroke-width="1"/>
+<polyline points="685.0,536.0 685.0,562.0" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="685.0,562.0 681.1058165769135,552.7893900599712 688.8941834230865,552.7893900599712" fill="#2563eb" stroke="none" stroke-width="1"/>
+<polyline points="992.0,536.0 992.0,562.0" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="992.0,562.0 988.1058165769135,552.7893900599712 995.8941834230865,552.7893900599712" fill="#2563eb" stroke="none" stroke-width="1"/>
+<polyline points="810.0,486.0 840.0,486.0" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="840.0,486.0 830.7893900599712,489.89418342308653 830.7893900599712,482.10581657691347" fill="#2563eb" stroke="none" stroke-width="1"/>
+</svg>

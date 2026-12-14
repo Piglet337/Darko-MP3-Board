@@ -1,19 +1,25 @@
+# Build output: PlatformIO cache, and the firmware images (software/tools/copy_firmware.py)
 .pio/
+firmware/bin/
+__pycache__/
+# Editor: keep only the recommended extensions (setup.ps1 writes the root .vscode/settings.json)
 .vscode/*
-!.vscode/extensions.json
-release/
+**/.vscode/*
+!firmware/.vscode/extensions.json
+# Audio files for testing
 *.mp3
-
-# Altium generated output / history
+# HTML copies of the .md files (python software/tools/export_html.py)
+*.html
+# Altium Designer: local history, previews, logs and outputs
 hardware/**/History/
+hardware/**/__Previews/
 hardware/**/Project Logs for */
 hardware/**/Project Outputs for */
-hardware/**/__Previews/
 hardware/**/*.SchDocPreview
 hardware/**/*.PcbDocPreview
 hardware/**/*.PrjPcbStructure
-__pycache__/
-
-# HTML copies of the .md files (python tools/export_html.py)
-README.html
-*.html
+hardware/**/*.LOG
+# Local notes, the regenerable Altium import package (make_altium_import.py) and the frozen rev A KiCad files
+hardware/pcb/**/PCB_CONTROLS.*
+hardware/pcb/import/
+hardware/pcb/kicad/

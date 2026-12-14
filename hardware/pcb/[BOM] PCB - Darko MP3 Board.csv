@@ -1,0 +1,48 @@
+Designator,Qty,Description,Manufacturer,MPN,Package / Footprint,Notes
+U1,1,"MCU module, ESP32-S3, 8 MB flash, PCB antenna",Espressif,ESP32-S3-WROOM-1-N8,SMD module 18 x 25.5 mm,Antenna end at board edge; keep-out per module datasheet
+U2,1,"I2S Class-D mono amplifier, 3.2 W (digital output 1: left or mono)",Analog Devices,MAX98357AETE+T,TQFN-16-EP 3 x 3 mm,Powered from 5 V VBUS; exposed pad to GND. SD_MODE (R9) selects left or (L+R)/2
+U5,1,"I2S Class-D mono amplifier, 3.2 W (digital output 2: right or mono)",Analog Devices,MAX98357AETE+T,TQFN-16-EP 3 x 3 mm,"Shares BCLK/LRC/DIN with U2; SD_MODE (R31) selects right or (L+R)/2"
+U6,1,"I2S stereo audio DAC, 2.1 V RMS line out (analog outputs 1 and 2: left, right)",Texas Instruments,PCM5102APWR,TSSOP-20,"Shares BCLK/LRC/DIN; SCK, FMT, FLT, DEMP to GND (internal PLL, I2S format); 3V3 via FB1"
+U3,1,LDO 3.3 V 600 mA,Diodes Inc.,AP2112K-3.3TRG1,SOT-23-5,
+U4,1,"USB ESD protection, 2 lines",STMicroelectronics,USBLC6-2SC6,SOT-23-6,On D+/D- right at J1
+J1,1,"USB-C receptacle, USB 2.0 (power + programming)",GCT,USB4105-GF-A,USB-C 16-pin SMT w/ THT shell,
+J2,1,"microSD socket, push-push",Molex,1040310811,SMT,Fits 16 GB microSDHC; check datasheet for a card-detect pin
+J3,1,"Speaker connector SPK1, 2-pin 2.0 mm (digital 1: left / mono)",JST,S2B-PH-K-S(LF)(SN),PH 2-pin THT side entry,Driven by U2; faces out through the back wall
+J4,1,"Speaker connector SPK2, 2-pin 2.0 mm (digital 2: right / mono)",JST,S2B-PH-K-S(LF)(SN),PH 2-pin THT side entry,Driven by U5; faces out through the back wall
+J5,1,"Line out LINE1, 3.5 mm stereo jack (analog 1 + 2)",CUI Devices,SJ-3523-SMT-TR,3.5 mm TRS SMT right-angle,"Tip = left, ring = right, sleeve = GND; for powered speakers or an external amp"
+J6,1,"Line out LINE2, 3-pin 2.50 mm header (L, GND, R)",JST,S3B-XH-A(LF)(SN),XH 3-pin THT side entry 2.50 mm,Same signals as J5; faces out through the back wall
+SW2,1,Tactile switch - BOOT,XKB,TS-1187A-B-A-B,5.1 x 5.1 mm SMD,GPIO0 to GND
+SW3,1,Tactile switch - RESET,XKB,TS-1187A-B-A-B,5.1 x 5.1 mm SMD,EN to GND
+D1,1,"LED red, PWR indicator (3V3 present)",Generic,-,0603,Seen through the enclosure light pipe / lid window
+D2,1,"LED green, STATUS indicator (firmware running)",Generic,-,0603,"GPIO46 via R35; seen through the enclosure light pipe / lid window"
+R1 R2,2,5.1 k 1% - USB-C CC1/CC2 pull-down,Generic,-,0603,Required for 5 V from C-to-C cables
+R3,1,10 k - EN pull-up,Generic,-,0603,
+R4 R5 R6 R7 R8,5,"10 k - microSD pull-ups (CMD, DAT0, DAT1, DAT2, DAT3/CS)",Generic,-,0603,Unused DAT1/DAT2 must still be pulled up
+R9,1,1 M - MAX98357A SD_MODE to VBUS,Generic,-,0603,"Mono build: selects (L+R)/2. Stereo build: change U2 to left and give U5 a right-channel value; pick both from the datasheet SD_MODE table"
+R10,1,1 k - D1 PWR LED current limit,Generic,-,0603,
+R35,1,1 k - D2 STATUS LED current limit,Generic,-,0603,GPIO46 to D2
+C1,1,10 uF 10 V X5R - VBUS input,Generic,-,0805,
+C2,1,10 uF 10 V X5R - LDO output,Generic,-,0805,
+C3,1,22 uF 6.3 V X5R - ESP32 3V3 bulk,Generic,-,0805,Espressif recommendation
+C4,1,100 nF - ESP32 3V3 decoupling,Generic,-,0402,At module pin
+C5,1,1 uF - EN RC delay,Generic,-,0603,
+C6,1,10 uF 10 V X5R - MAX98357A VDD bulk,Generic,-,0805,
+C7,1,100 nF - MAX98357A VDD decoupling,Generic,-,0402,At U2 pin
+C8,1,10 uF - microSD bulk,Generic,-,0805,
+C9,1,100 nF - microSD decoupling,Generic,-,0402,At J2 pin
+H1 H2 H3 H4,4,"Mounting hole M3, plated, 3.2 mm",-,-,MH 3.2 mm / 6 mm pad,Positions in board_outline.dxf
+J7 J8 J9 J10 J11 J12 J13 J14 J15 J16,10,"LED button port p1-p10, 4-pin (SW, GND, LED+, LED-)",JST,B4B-XH-A(LF)(SN),XH 4-pin THT vertical 2.50 mm,"JST XH, 2.50 mm pitch (chosen); vertical, so the plug goes in from above through the lid's connector block. Button leads mate with XHP-4 housing + SXH-001T-P0.6 crimps"
+Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10,10,"N-MOSFET, logic-level, LED low-side switch",Alpha & Omega,AO3400A,SOT-23,Drain to LED-; source to GND
+R11 R12 R13 R14 R15 R16 R17 R18 R19 R20,10,100 R - MOSFET gate series,Generic,-,0603,
+R21 R22 R23 R24 R25 R26 R27 R28 R29 R30,10,100 k - MOSFET gate pull-down,Generic,-,0603,Keeps LEDs off during boot
+R31,1,MAX98357A U5 SD_MODE to VBUS,Generic,-,0603,"Right channel, or (L+R)/2 for two mono speakers; value from the datasheet SD_MODE table"
+R32 R33,2,470 R - line out series (left / right),Generic,-,0603,With C19/C20: output low-pass filter per PCM5102A datasheet
+R34,1,10 k - PCM5102A XSMT pull-up to 3V3,Generic,-,0603,High = not muted
+C10,1,10 uF 10 V X5R - MAX98357A U5 VDD bulk,Generic,-,0805,
+C11,1,100 nF - MAX98357A U5 VDD decoupling,Generic,-,0402,At U5 pin
+C12 C13 C14,3,"100 nF - PCM5102A AVDD, DVDD, CPVDD decoupling",Generic,-,0402,At U6 pins
+C15,1,10 uF 10 V X5R - PCM5102A AVDD bulk,Generic,-,0805,After FB1
+C16,1,1 uF - PCM5102A LDOO,Generic,-,0603,
+C17 C18,2,"2.2 uF X5R - PCM5102A CAPP-CAPM, VNEG",Generic,-,0603,Charge pump
+C19 C20,2,2.2 nF C0G - line out filter (left / right),Generic,-,0603,To GND after R32/R33
+FB1,1,"Ferrite bead 600 R @ 100 MHz, 3V3 to PCM5102A AVDD",Generic,-,0603,Keeps digital noise off the DAC supply

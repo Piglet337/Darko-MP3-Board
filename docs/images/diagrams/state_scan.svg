@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="420" viewBox="0 0 1180 420">
+<rect x="0" y="0" width="1180" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Sub-state machine: scan card</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">scanCard() in src/main.cpp: at boot, on &#x27;rescan&#x27;, or on a button press with an empty library</text>
+<circle cx="40" cy="130" r="8" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="80" y="90" width="160" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="160.0" y="126.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Stop player</text>
+<text x="160.0" y="142.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">remount SD</text>
+<polygon points="300,113.0 317.0,130 300,147.0 283.0,130" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+<text x="300" y="105.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">card?</text>
+<rect x="230" y="230" width="180" height="70" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="320.0" y="261.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Empty library</text>
+<text x="320.0" y="277.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">E101, playlist 0</text>
+<rect x="360" y="90" width="200" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="460.0" y="118.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">List card root</text>
+<text x="460.0" y="134.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">*.wav → tracks</text>
+<text x="460.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">*.m3u → playlists</text>
+<rect x="600" y="90" width="180" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="690.0" y="126.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Library.load</text>
+<text x="690.0" y="142.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">playlist 0 + .m3u</text>
+<rect x="820" y="90" width="190" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="915.0" y="126.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Read tracks.ini</text>
+<text x="915.0" y="142.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">overrides (E3xx)</text>
+<rect x="820" y="230" width="190" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="915.0" y="266.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Read WAV headers</text>
+<text x="915.0" y="282.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">track lengths</text>
+<rect x="520" y="230" width="250" height="80" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="645.0" y="258.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">Choose playlist</text>
+<text x="645.0" y="274.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">boot: playlist.m3u, else 0</text>
+<text x="645.0" y="290.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">rescan: same name, else 0</text>
+<circle cx="645" cy="370" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+<circle cx="645" cy="370" r="6" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="645" y="396" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">player.setPlaylist(...)</text>
+<polyline points="48.0,130.0 80.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="80.0,130.0 70.78939005997115,133.8941834230865 70.78939005997115,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="240.0,130.0 283.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="283.0,130.0 273.78939005997114,133.8941834230865 273.78939005997114,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="302.19354838709677,144.80645161290323 314.81481481481484,230.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="314.81481481481484,230.0 309.6128725351281,221.45952012362258 317.3171519854445,220.31814539024236" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="298.6741816009558" y="178.40322580645162" width="19.66" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="308.5041816009558" y="191.40322580645162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">no</text>
+<polyline points="317.0,130.0 360.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="360.0,130.0 350.78939005997114,133.8941834230865 350.78939005997114,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="325.755" y="121.0" width="25.490000000000002" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="none" stroke-width="0"/>
+<text x="338.5" y="134.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f2937">yes</text>
+<polyline points="560.0,130.0 600.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="600.0,130.0 590.7893900599712,133.8941834230865 590.7893900599712,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="780.0,130.0 820.0,130.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="820.0,130.0 810.7893900599712,133.8941834230865 810.7893900599712,126.1058165769135" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="915.0,170.0 915.0,230.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="915.0,230.0 911.1058165769135,220.78939005997114 918.8941834230865,220.78939005997114" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="820.0,270.0 770.0,270.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="770.0,270.0 779.2106099400288,266.10581657691347 779.2106099400288,273.89418342308653" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="645.0,310.0 645.0,359.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="645.0,359.0 641.1058165769135,349.78939005997114 648.8941834230865,349.78939005997114" fill="#1f2937" stroke="none" stroke-width="1"/>
+<polyline points="320.0,300 320,370 634.0,370.0" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="634.0,370.0 624.7893900599712,373.89418342308653 624.7893900599712,366.10581657691347" fill="#1f2937" stroke="none" stroke-width="1"/>
+</svg>
