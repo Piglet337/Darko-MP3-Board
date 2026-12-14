@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1090" viewBox="0 0 1560 1090">
 <rect x="0" y="0" width="1560" height="1090" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
 <text x="30" y="32" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Darko MP3 Board: schematic wiring (custom PCB)</text>
-<text x="620" y="32" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Reference for the Altium schematic · parts in hardware/BOM.csv · pins = src/config.h · 10 LED button ports, 2 digital + 2 analog audio outputs</text>
+<text x="620" y="32" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Reference for the Altium schematic · parts in hardware/pcb/Darko_MP3_Board_PCB_BOM.csv · pins = src/config.h · 10 LED button ports, 2 digital + 2 analog audio outputs</text>
 <rect x="40" y="150" width="120" height="190" rx="3" fill="#f8fafc" stroke="#1f2937" stroke-width="2"/>
 <text x="40" y="142" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#1f2937">J1</text>
 <text x="62" y="142" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">USB-C</text>

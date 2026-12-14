@@ -4,16 +4,36 @@ An ESP32-S3 audio player. It plays the `.wav` files on a microSD card through a 
 
 | Area | Where |
 |---|---|
-| Firmware (PlatformIO) | `platformio.ini`, `src/` (ESP32 glue), `lib/DarkoCore/` (player logic, unit-tested) |
+| Firmware (PlatformIO) | `platformio.ini`, `src/` (ESP32 glue), `lib/DarkoMP3Board/` (player logic, unit-tested) |
 | Unit tests | `test/` (run on the PC: `pio test -e native`) |
-| Schematic / layout (Altium AD25) | [hardware/README.md](hardware/README.md), [hardware/BOM.csv](hardware/BOM.csv) |
+| Schematic / layout (Altium AD25) | [hardware/README.md](hardware/README.md), [PCB BOM](hardware/pcb/Darko_MP3_Board_PCB_BOM.csv), [combined BOM](hardware/Darko_MP3_Board_Combined_BOM.csv) |
 | Engineering package (BOMs, connections, specifications, interconnect) | [hardware/engineering/README.md](hardware/engineering/README.md) |
-| PCB: KiCad schematic, routed board, Gerbers, assembly files | [hardware/pcb/README.md](hardware/pcb/README.md) |
-| Board outline | `hardware/board_outline.dxf` (from `tools/make_board_outline.py`; placement in `tools/board_layout.py`) |
-| Enclosure (STEP, STL, OpenSCAD, drawings, overlay) | [hardware/enclosure/README.md](hardware/enclosure/README.md) (from `tools/make_enclosure.py`; needs `pip install cadquery`) |
+| Schematic and PCB: Altium project (master copy) | [hardware/pcb/README.md](hardware/pcb/README.md) |
+| Board outline | `hardware/engineering/board_outline.dxf` (from `tools/make_board_outline.py`; placement in `tools/board_layout.py`) |
+| Enclosure (STEP, STL, OpenSCAD, drawings, overlay) | [hardware/engineering/enclosure/README.md](hardware/engineering/enclosure/README.md) (from `tools/make_enclosure.py`; needs `pip install cadquery`) |
 | Design (features, use cases, state machines, class diagrams) | [docs/DESIGN.md](docs/DESIGN.md) (diagrams from `tools/make_design_diagrams.py`) |
 | Diagrams | `docs/images/` (from `tools/make_wiring_diagrams.py`, `tools/make_design_diagrams.py`, `tools/make_board_outline.py` and `tools/make_enclosure.py`) |
 | HTML copies of the docs | `python tools/export_html.py` writes a `.html` next to every `.md`, and `docs/diagrams.html` with every diagram on one page for proofing (git-ignored; needs `pip install markdown`) |
+
+## Setting up a new computer
+
+After cloning, run this once from the project folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+[setup.ps1](setup.ps1) checks every requirement and offers to install what's missing:
+- **Required:** Git, Python 3.10+, PlatformIO, Black, Markdown, WinLibs GCC for the unit tests, clang-format 23.
+- **Optional:** CadQuery, VS Code with the PlatformIO extension, KiCad 10.
+
+It then enables the pre-commit hook and long paths, downloads the PlatformIO toolchains, and runs the full test run, which builds `release\firmware.bin`. Altium Designer 25 is licensed and installed by hand.
+
+Options:
+- `-CheckOnly` reports what's installed and what's missing, and changes nothing.
+- `-Quick` runs the unit tests without the firmware builds.
+- `-SkipTests` sets everything up but doesn't run the tests.
+- `-Yes` installs without asking.
 
 ## Board outline (proposed)
 [![Board outline: 100 x 75 mm with corner notches, four M3 holes, proposed placement of all connectors](docs/images/board_outline.svg)](docs/images/board_outline.svg)
@@ -25,7 +45,7 @@ An ESP32-S3 audio player. It plays the `.wav` files on a microSD card through a 
 
 *Original: [enclosure_3d.svg](docs/images/enclosure/enclosure_3d.svg), drawn by [make_enclosure.py](tools/make_enclosure.py)*
 
-A two-part PLA box, 106 × 81 × 24 mm. The ten button plugs go in from above through a solid connector block in the lid; the audio outputs, USB-C and microSD are reached through the walls. It has pinholes for BOOT and RESET, windows for the PWR and STATUS LEDs, and a silkscreened overlay. Drawings, print and assembly notes: [hardware/enclosure/README.md](hardware/enclosure/README.md).
+A two-part PLA box, 106 × 81 × 24 mm. The ten button plugs go in from above through a solid connector block in the lid; the audio outputs, USB-C and microSD are reached through the walls. It has pinholes for BOOT and RESET, windows for the PWR and STATUS LEDs, and a silkscreened overlay. Drawings, print and assembly notes: [hardware/engineering/enclosure/README.md](hardware/engineering/enclosure/README.md).
 
 ## Schematic wiring (custom PCB)
 [![Schematic wiring for the custom PCB](docs/images/schematic_wiring.svg)](docs/images/schematic_wiring.svg)
@@ -148,7 +168,7 @@ Built-in patterns: `1 pulse` (1 s S-curve up and down), `2 blink` (1 Hz), `3 bou
 
 Button, LED and pattern changes made from the console aren't saved and reset at the next boot.
 
-**Errors:** every problem the board hits is printed on the serial console as `[error] E203 unsupported WAV format: song.wav (audio)`, counted, and kept (the last 16) for the `errors` command. Codes are grouped by area (hundreds digit) and are defined in [error.h](lib/DarkoCore/src/error.h) / [error.cpp](lib/DarkoCore/src/error.cpp):
+**Errors:** every problem the board hits is printed on the serial console as `[error] E203 unsupported WAV format: song.wav (audio)`, counted, and kept (the last 16) for the `errors` command. Codes are grouped by area (hundreds digit) and are defined in [error.h](lib/DarkoMP3Board/src/error.h) / [error.cpp](lib/DarkoMP3Board/src/error.cpp):
 
 | Code | Area | Severity | Meaning |
 |---|---|---|---|
@@ -204,7 +224,7 @@ pio run
 | `native` | Unit tests on the PC | — |
 
 ### Code layout
-- `lib/DarkoCore/`: all player logic as plain C++ with no Arduino dependencies, so it compiles and is tested on the PC: one file per object: `error` (error codes, definitions and the `Error` object), `error_log` (error handling: recent errors, count, handler), `track` (one .wav: name, length, alphabetical index, overrides), `track_settings` (per-track overrides, `tracks.ini`), `playlist` (ID, name, track list, playback method, selection), `library` (all playlists: every track + one per `.m3u`), `adjustable` (volume/speed/skip settings), `player_modes` (play state, loop modes), `player_info` (snapshot of the current track, playlist, settings and loop mode), `player_controller` (playback, navigation, end-of-track modes, track overrides), `opt` (optional values), `audio_format` (WAV headers, sample conversion, timing), `speaker_layout` (mono/stereo output and downmixing), `button_detector` (debounce; press, hold, release, held time), `buttons` (actions, groups, button selection), `led_shape` (fade shapes), `led_pattern` (one pattern: ID, name, timing), `led_pattern_library` (built-in and custom patterns), `led_controller` (per-LED brightness, toggles, patterns, sync) and `commands` (serial console).
+- `lib/DarkoMP3Board/`: all player logic as plain C++ with no Arduino dependencies, so it compiles and is tested on the PC: one file per object: `error` (error codes, definitions and the `Error` object), `error_log` (error handling: recent errors, count, handler), `track` (one .wav: name, length, alphabetical index, overrides), `track_settings` (per-track overrides, `tracks.ini`), `playlist` (ID, name, track list, playback method, selection), `library` (all playlists: every track + one per `.m3u`), `adjustable` (volume/speed/skip settings), `player_modes` (play state, loop modes), `player_info` (snapshot of the current track, playlist, settings and loop mode), `player_controller` (playback, navigation, end-of-track modes, track overrides), `opt` (optional values), `audio_format` (WAV headers, sample conversion, timing), `speaker_layout` (mono/stereo output and downmixing), `button_detector` (debounce; press, hold, release, held time), `buttons` (actions, groups, button selection), `led_shape` (fade shapes), `led_pattern` (one pattern: ID, name, timing), `led_pattern_library` (built-in and custom patterns), `led_controller` (per-LED brightness, toggles, patterns, sync) and `commands` (serial console).
 - `src/`: ESP32 glue: `esp32_backend` (WAV from SD to the I2S driver: volume, speed, mono/stereo, seeking, position), `sd_update` and `main`.
 
 [![Architecture](docs/images/design/architecture.svg)](docs/images/design/architecture.svg)

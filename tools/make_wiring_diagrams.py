@@ -435,7 +435,7 @@ def schematic():
     s.text(
         620,
         32,
-        "Reference for the Altium schematic · parts in hardware/BOM.csv · pins = src/config.h · 10 LED button ports, 2 digital + 2 analog audio outputs",
+        "Reference for the Altium schematic · parts in hardware/pcb/Darko_MP3_Board_PCB_BOM.csv · pins = src/config.h · 10 LED button ports, 2 digital + 2 analog audio outputs",
         size=12,
         color=MUTED,
     )

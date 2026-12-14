@@ -31,7 +31,7 @@ can't express:
          *   indented body (2 spaces per level)
          * Footer */
 
-Enforced on src/, lib/DarkoCore/src/, test/ (C/C++) and tools/*.py (Black,
+Enforced on src/, lib/DarkoMP3Board/src/, test/ (C/C++) and tools/*.py (Black,
 line length 120, from pyproject.toml; pip install black). Other text files
 (Markdown, ini, csv, json) only get the whitespace rules: no trailing
 whitespace and a final newline.
@@ -45,7 +45,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CPP_DIRS = ["src", "lib/DarkoCore/src", "test"]
+CPP_DIRS = ["src", "lib/DarkoMP3Board/src", "test"]
 PY_GLOBS = ["tools/*.py"]  # formatted with Black (both styles)
 TEXT_GLOBS = [
     "*.md",

@@ -1,5 +1,5 @@
 Item,Designator,Qty,Description,Manufacturer,MPN,Package / Footprint,Notes,Placement
-1,PCB1,1,"Bare PCB, 100 x 75 x 1.6 mm, FR-4, 2-layer, 1 oz, ENIG, black solder mask, white silkscreen",PCB fab,20-3000-#### (PCB),hardware/board_outline.dxf,"8.5 mm corner notches, 4x M3 holes H1 (14, 6), H2 (86, 6), H3 (96.5, 63), H4 (6, 62)",On-board
+1,PCB1,1,"Bare PCB, 100 x 75 x 1.6 mm, FR-4, 2-layer, 1 oz, ENIG, black solder mask, white silkscreen",PCB fab,20-3000-#### (PCB),hardware/engineering/board_outline.dxf,"8.5 mm corner notches, 4x M3 holes H1 (14, 6), H2 (86, 6), H3 (96.5, 63), H4 (6, 62)",On-board
 2,U1,1,"MCU module, ESP32-S3, 8 MB flash, PCB antenna",Espressif,ESP32-S3-WROOM-1-N8,SMD module 18 x 25.5 mm,Antenna end at board edge; keep-out per module datasheet,On-board
 3,U2,1,"I2S Class-D mono amplifier, 3.2 W (digital output 1: left or mono)",Analog Devices,MAX98357AETE+T,TQFN-16-EP 3 x 3 mm,Powered from 5 V VBUS; exposed pad to GND. SD_MODE (R9) selects left or (L+R)/2,On-board
 4,U5,1,"I2S Class-D mono amplifier, 3.2 W (digital output 2: right or mono)",Analog Devices,MAX98357AETE+T,TQFN-16-EP 3 x 3 mm,Shares BCLK/LRC/DIN with U2; SD_MODE (R31) selects right or (L+R)/2,On-board

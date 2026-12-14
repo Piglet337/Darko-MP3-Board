@@ -29,3 +29,11 @@ hardware/pcb/fab/gerbers/
 hardware/pcb/fab/*.json
 hardware/pcb/drc.json
 hardware/pcb/place.svg
+
+hardware/pcb/*.LOG
+hardware/pcb/History/
+hardware/pcb/__Previews/
+hardware/pcb/Project Logs for */
+hardware/pcb/Project Outputs for */
+hardware/pcb/import/
+hardware/pcb/PCB_CONTROLS.*

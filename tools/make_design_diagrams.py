@@ -375,7 +375,7 @@ def architecture():
     title(
         s,
         "Architecture",
-        "Hardware, ESP32 glue (src/) and the hardware-independent player logic (lib/DarkoCore, unit-tested on the PC)",
+        "Hardware, ESP32 glue (src/) and the hardware-independent player logic (lib/DarkoMP3Board, unit-tested on the PC)",
     )
 
     s.rect(16, 74, 1148, 132, fill=GREY_BG, stroke="#d1d5db", width=1, rx=10)
@@ -432,7 +432,9 @@ def architecture():
     )
 
     s.rect(16, 404, 1148, 280, fill=GREY_BG, stroke="#d1d5db", width=1, rx=10)
-    s.text(30, 424, "DarkoCore  (lib/DarkoCore/src, plain C++11, no Arduino)", size=13, weight="bold", color=MUTED)
+    s.text(
+        30, 424, "DarkoMP3Board  (lib/DarkoMP3Board/src, plain C++11, no Arduino)", size=13, weight="bold", color=MUTED
+    )
     player = block(
         s, 40, 436, 230, 100, "PlayerController", ["state, navigation, settings,", "end-of-track modes, PlayerInfo"]
     )
@@ -587,7 +589,7 @@ def state_player():
     title(
         s,
         "State machine: player",
-        "PlayerController (lib/DarkoCore/src/player_controller.*). ⧉ = sub-state machine, drawn separately",
+        "PlayerController (lib/DarkoMP3Board/src/player_controller.*). ⧉ = sub-state machine, drawn separately",
     )
     init = start_dot(s, 60, 300)
     idle = state(s, 110, 260, 190, 80, "Idle", ["no track open"])

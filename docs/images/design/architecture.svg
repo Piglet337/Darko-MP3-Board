@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700">
 <rect x="0" y="0" width="1180" height="700" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
 <text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Architecture</text>
-<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Hardware, ESP32 glue (src/) and the hardware-independent player logic (lib/DarkoCore, unit-tested on the PC)</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Hardware, ESP32 glue (src/) and the hardware-independent player logic (lib/DarkoMP3Board, unit-tested on the PC)</text>
 <rect x="16" y="74" width="1148" height="132" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
 <text x="30" y="94" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#6b7280">Hardware</text>
 <rect x="40" y="104" width="200" height="86" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
@@ -43,7 +43,7 @@
 <text x="806.0" y="302" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">GPIO / PIN / LED_BUTTON</text>
 <text x="806.0" y="317" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">names, button table, ranges</text>
 <rect x="16" y="404" width="1148" height="280" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
-<text x="30" y="424" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#6b7280">DarkoCore  (lib/DarkoCore/src, plain C++11, no Arduino)</text>
+<text x="30" y="424" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#6b7280">DarkoMP3Board  (lib/DarkoMP3Board/src, plain C++11, no Arduino)</text>
 <rect x="40" y="436" width="230" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
 <text x="155.0" y="458" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937">PlayerController</text>
 <text x="155.0" y="476" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">state, navigation, settings,</text>

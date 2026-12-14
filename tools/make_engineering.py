@@ -1,7 +1,7 @@
 """Engineering package: electrical and mechanical BOMs, connections table, specifications and the
 interconnect diagram, generated from the design sources so they always agree with them.
 
-Sources: hardware/BOM.csv (parts), tools/board_layout.py (placement), tools/make_enclosure.py (enclosure),
+Sources: the PCB and enclosure BOMs (parts), tools/board_layout.py (placement), tools/make_enclosure.py (enclosure),
 the pin map below (kept in step with hardware/README.md and src/config.h).
 
 Writes hardware/engineering/*.csv, *.md and docs/images/interconnect.svg.
@@ -22,7 +22,9 @@ from svgkit import INK, MUTED, Svg  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "hardware" / "engineering"
 IMG = ROOT / "docs" / "images"
-BOM = ROOT / "hardware" / "BOM.csv"
+PCB_BOM = ROOT / "hardware" / "pcb" / "Darko_MP3_Board_PCB_BOM.csv"  # parts on the board
+ENCLOSURE_BOM = OUT / "Darko_MP3_Board_Enclosure_BOM.csv"  # everything else: cables, buttons, speakers, enclosure
+COMBINED_BOM = ROOT / "hardware" / "Darko_MP3_Board_Combined_BOM.csv"  # generated: the two above in one file
 
 REVISION = "A (preliminary)"
 PART_NUMBER = "20-3000-####"  # placeholder until assigned (see the overlay's PART_NUMBER)
@@ -140,8 +142,11 @@ HARNESS = [
 
 
 def read_bom():
-    with BOM.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+    rows = []
+    for path in (PCB_BOM, ENCLOSURE_BOM):
+        with path.open(encoding="utf-8", newline="") as f:
+            rows += list(csv.DictReader(f))
+    return rows
 
 
 def is_mechanical(row):
@@ -166,7 +171,7 @@ def electrical_bom(rows):
         "black solder mask, white silkscreen",
         "Manufacturer": "PCB fab",
         "MPN": f"{PART_NUMBER} (PCB)",
-        "Package / Footprint": "hardware/board_outline.dxf",
+        "Package / Footprint": "hardware/engineering/board_outline.dxf",
         "Notes": f"8.5 mm corner notches, 4x M3 holes {', '.join(f'{r} ({x:g}, {y:g})' for r, x, y in L.HOLES)}",
     }
     for row in [pcb] + [r for r in rows if not is_mechanical(r)]:
@@ -317,7 +322,9 @@ def write_bom_md(ebom, mbom):
     ]
     text = header("bills of materials") + f"""
 Machine-readable copies: [electrical_bom.csv](electrical_bom.csv), [mechanical_bom.csv](mechanical_bom.csv).
-The single source is [hardware/BOM.csv](../BOM.csv). "Generic" parts can be any vendor's part to the value,
+The sources are the [PCB BOM](../pcb/Darko_MP3_Board_PCB_BOM.csv) and the
+[enclosure BOM](Darko_MP3_Board_Enclosure_BOM.csv); [hardware/Darko_MP3_Board_Combined_BOM.csv](../Darko_MP3_Board_Combined_BOM.csv)
+is both in one file, generated. "Generic" parts can be any vendor's part to the value,
 package and rating given; check MPNs marked "verify" against the datasheet before ordering.
 
 ## Electrical BOM: on the board ({sum(int(r['Qty']) for r in on)} parts, {len(on)} lines)
@@ -478,17 +485,12 @@ def write_index():
             "[CONNECTIONS.md](CONNECTIONS.md), [connections.csv](connections.csv)",
         ],
         ["System interconnect diagram", "[interconnect.svg](../../docs/images/interconnect.svg)"],
-        [
-            "Schematic (KiCad, every part and net)",
-            "[darko_mp3_schematic.pdf](../pcb/fab/darko_mp3_schematic.pdf), "
-            "[darko_mp3.kicad_sch](../pcb/darko_mp3.kicad_sch)",
-        ],
-        ["PCB: routed board, Gerbers, assembly BOM and pick-and-place", "[hardware/pcb/](../pcb/README.md)"],
+        ["Schematic and PCB: Altium project (master copy)", "[hardware/pcb/](../pcb/README.md)"],
         ["Pin and net map (overview drawing)", "[schematic_wiring.svg](../../docs/images/schematic_wiring.svg)"],
         ["Breadboard prototype wiring (DevKitC-1)", "[breadboard_wiring.svg](../../docs/images/breadboard_wiring.svg)"],
         ["Schematic and layout setup for Altium, placement guide", "[hardware/README.md](../README.md)"],
         ["Board outline and placement drawing", "[board_outline.svg](../../docs/images/board_outline.svg)"],
-        ["Board outline for the PCB tool (DXF)", "[board_outline.dxf](../board_outline.dxf)"],
+        ["Board outline for the PCB tool (DXF)", "[board_outline.dxf](board_outline.dxf)"],
         [
             "Enclosure: views, sections, underside, 3D, exploded",
             "[enclosure_views.svg](../../docs/images/enclosure/enclosure_views.svg), "
@@ -497,14 +499,15 @@ def write_index():
             "[enclosure_3d.svg](../../docs/images/enclosure/enclosure_3d.svg), "
             "[enclosure_exploded.svg](../../docs/images/enclosure/enclosure_exploded.svg)",
         ],
-        ["Enclosure models: STEP, STL, OpenSCAD", "[hardware/enclosure/](../enclosure/README.md)"],
-        ["Silkscreen overlay artwork (1:1, mm)", "[silkscreen_overlay.svg](../enclosure/silkscreen_overlay.svg)"],
+        ["Enclosure models: STEP, STL, OpenSCAD", "[enclosure/](enclosure/README.md)"],
+        ["Silkscreen overlay artwork (1:1, mm)", "[silkscreen_overlay.svg](enclosure/silkscreen_overlay.svg)"],
         ["Firmware design: architecture, state machines, classes", "[docs/DESIGN.md](../../docs/DESIGN.md)"],
         ["Every diagram on one page", "[docs/diagrams.html](../../docs/diagrams.html)"],
     ]
     text = header("engineering package") + f"""
 The engineering artifacts for the board, in one place. Everything is generated from the design sources
-([hardware/BOM.csv](../BOM.csv), [tools/board_layout.py](../../tools/board_layout.py),
+([PCB BOM](../pcb/Darko_MP3_Board_PCB_BOM.csv),
+[enclosure BOM](Darko_MP3_Board_Enclosure_BOM.csv), [tools/board_layout.py](../../tools/board_layout.py),
 [tools/make_enclosure.py](../../tools/make_enclosure.py), [src/config.h](../../src/config.h)), so they agree.
 To refresh:
 
@@ -519,10 +522,10 @@ python tools/export_html.py          # HTML copies and docs/diagrams.html
 {md_table(["Artifact", "Files"], rows)}
 
 ## Status
-- Revision {REVISION}: first prototype. The PCB is routed and DRC-clean (see hardware/pcb/README.md for the review
+- Revision {REVISION}: first prototype. The PCB is routed and DRC-clean in Altium (see hardware/pcb/README.md for the review
   checklist); the enclosure and overlay are untested prints.
 - Open items: part number and manufacture date on the overlay, the official Darko logo SVG
-  (`hardware/enclosure/artwork/darko_logo.svg`), connector dimensions marked "verify", first-article print fit,
+  (`hardware/engineering/enclosure/artwork/darko_logo.svg`), connector dimensions marked "verify", first-article print fit,
   board bring-up and audio measurements, compliance assessment.
 """
     (OUT / "README.md").write_text(text, encoding="utf-8")
@@ -531,6 +534,7 @@ python tools/export_html.py          # HTML copies and docs/diagrams.html
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = read_bom()
+    write_csv(COMBINED_BOM, rows)
     ebom, mbom = electrical_bom(rows), mechanical_bom(rows)
     write_csv(OUT / "electrical_bom.csv", ebom)
     write_csv(OUT / "mechanical_bom.csv", mbom)

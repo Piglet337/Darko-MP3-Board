@@ -1,4 +1,4 @@
-"""Generate hardware/board_outline.dxf (DXF R12, millimetres) for Altium import,
+"""Generate hardware/engineering/board_outline.dxf (DXF R12, millimetres) for Altium import,
 and docs/images/board_outline.svg (dimensioned outline with the placement).
 
 Layers in the DXF:
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import board_layout as L
 
-OUT = Path(__file__).resolve().parent.parent / "hardware" / "board_outline.dxf"
+OUT = Path(__file__).resolve().parent.parent / "hardware" / "engineering" / "board_outline.dxf"
 
 
 def group(code, value):
@@ -236,7 +236,7 @@ def write_svg():
         size=12,
         color=MUTED,
     )
-    s.save(OUT.parent.parent / "docs" / "images" / "board_outline.svg")
+    s.save(OUT.parents[2] / "docs" / "images" / "board_outline.svg")
 
 
 if __name__ == "__main__":

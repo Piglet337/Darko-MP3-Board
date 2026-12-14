@@ -7,12 +7,12 @@ silkscreened overlay sheet). Everything is placed from tools/board_layout.py.
 
 The model is one CSG description (boxes, rounded boxes, cylinders, unions,
 differences) written out three ways, so the formats can't disagree:
-  hardware/enclosure/*.step   CadQuery (Fusion 360, SolidWorks, Altium 3D)
-  hardware/enclosure/*.stl    CadQuery (slicer; the top is flipped lid-down for printing)
-  hardware/enclosure/darko_enclosure.scad   OpenSCAD
+  hardware/engineering/enclosure/*.step   CadQuery (Fusion 360, SolidWorks, Altium 3D)
+  hardware/engineering/enclosure/*.stl    CadQuery (slicer; the top is flipped lid-down for printing)
+  hardware/engineering/enclosure/darko_enclosure.scad   OpenSCAD
 
 Drawings: docs/images/enclosure/*.svg. Overlay artwork at 1:1:
-hardware/enclosure/silkscreen_overlay.svg.
+hardware/engineering/enclosure/silkscreen_overlay.svg.
 
 Run:  python tools/make_enclosure.py [--labels numbers|functions] [--check]
       --check runs the fit checks only (no CadQuery export).
@@ -27,7 +27,7 @@ from pathlib import Path
 import board_layout as L
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "hardware" / "enclosure"
+OUT = ROOT / "hardware" / "engineering" / "enclosure"
 IMG = ROOT / "docs" / "images" / "enclosure"
 
 # ---- Parameters (mm) ---------------------------------------------------------------

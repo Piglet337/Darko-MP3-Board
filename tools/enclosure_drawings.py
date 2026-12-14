@@ -6,7 +6,7 @@ docs/images/enclosure/
   enclosure_bottom.svg     underside: case screws, keyhole slots, rubber feet, velcro area
   enclosure_3d.svg         hidden-line 3D views: closed, open with the PCB, underside, exploded
   silkscreen_overlay.svg   preview of the overlay artwork
-hardware/enclosure/silkscreen_overlay.svg   the same artwork at 1:1 in mm, for the printer
+hardware/engineering/enclosure/silkscreen_overlay.svg   the same artwork at 1:1 in mm, for the printer
 """
 
 import re
@@ -651,7 +651,7 @@ def write_3d(E, shapes):
         1240,
         1040,
         "Darko MP3 Board enclosure: 3D views",
-        "Hidden-line views of the solid model (hardware/enclosure/*.step) · PCB and parts as placement boxes",
+        "Hidden-line views of the solid model (hardware/engineering/enclosure/*.step) · PCB and parts as placement boxes",
     )
     closed = bottom.fuse(top)
     tray = cq.Compound.makeCompound([bottom, pcb, parts])
@@ -811,7 +811,9 @@ def pill_badge(px, py, ring_r, text, f=PILL_TEXT_F):
 
 # Logo block. The wordmark and dots are artwork: drop Darko's logo SVG at LOGO_FILE and it is scaled into
 # the LOGO_W x LOGO_H box; without it the overlay shows a marked placeholder of the same size.
-LOGO_FILE = Path(__file__).resolve().parent.parent / "hardware" / "enclosure" / "artwork" / "darko_logo.svg"
+LOGO_FILE = (
+    Path(__file__).resolve().parent.parent / "hardware" / "engineering" / "enclosure" / "artwork" / "darko_logo.svg"
+)
 LOGO_W, LOGO_H = 26.0, 9.5
 BOARD_NAME = "MP3 Board"
 PART_NUMBER = "20-3000-####_V#_#"  # placeholder until the part number is assigned

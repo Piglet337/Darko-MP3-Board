@@ -23,3 +23,11 @@
 *.bin binary
 *.wav binary
 *.pdf binary
+
+# Altium Designer: project files are CRLF text (Altium writes CRLF); documents and libraries are binary
+*.PrjPcb text eol=crlf
+*.SchDoc binary
+*.PcbDoc binary
+*.SchLib binary
+*.PcbLib binary
+*.SCHDOT binary
