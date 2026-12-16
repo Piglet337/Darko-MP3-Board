@@ -17,6 +17,7 @@ python software/tools/make_enclosure.py --check              # fit checks only (
 | [darko_enclosure_bottom.stl](../../hardware/enclosure/manufacturing/darko_enclosure_bottom.stl), [darko_enclosure_top.stl](../../hardware/enclosure/manufacturing/darko_enclosure_top.stl) | Meshes for slicing; the top is already flipped lid-down for printing | PrusaSlicer, Cura, Bambu Studio |
 | [darko_enclosure.scad](../../hardware/enclosure/manufacturing/darko_enclosure.scad) | The same model in OpenSCAD (`part = "bottom"`, `"top"`, `"both"` or `"print"`) | OpenSCAD |
 | [silkscreen_overlay.svg](../../hardware/enclosure/manufacturing/silkscreen_overlay.svg) | Overlay artwork at 1:1 in mm, in layers | Illustrator, Inkscape; send to the overlay printer |
+| [darko_board.stl](../images/models/darko_board.stl), [darko_assembly_exploded.stl](../images/models/darko_assembly_exploded.stl) | The board (placement boxes) and the exploded assembly, for viewing | GitHub's 3D viewer, any STL viewer |
 
 ## 3D views
 [![3D views](../images/renders/enclosure_3d.svg)](../images/renders/enclosure_3d.svg)

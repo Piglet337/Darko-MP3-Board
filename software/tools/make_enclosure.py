@@ -11,7 +11,8 @@ differences) written out three ways, so the formats can't disagree:
   hardware/enclosure/manufacturing/*.stl    CadQuery (slicer; the top is flipped lid-down for printing)
   hardware/enclosure/manufacturing/darko_enclosure.scad   OpenSCAD
 
-Drawings: hardware/enclosure/engineering/drawings/*.svg; 3D and exploded renders: docs/images/renders/.
+Drawings: hardware/enclosure/engineering/drawings/*.svg; 3D and exploded renders: docs/images/renders/;
+STL models of the board and the exploded assembly: docs/images/models/.
 Overlay artwork at 1:1:
 hardware/enclosure/manufacturing/silkscreen_overlay.svg.
 
@@ -31,6 +32,8 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "hardware" / "enclosure" / "manufacturing"  # models and print files for the manufacturer
 IMG = ROOT / "hardware" / "enclosure" / "engineering" / "drawings"  # dimensioned drawings
 RENDERS = ROOT / "docs" / "images" / "renders"  # 3D and exploded views for the docs
+MODELS = ROOT / "docs" / "images" / "models"  # STL models of the board and the assembly, for viewing
+EXPLODE = 30.0  # mm between the parts in the exploded model
 
 # ---- Parameters (mm) ---------------------------------------------------------------
 
@@ -579,6 +582,13 @@ def export_3d(bottom, top):
     parts_c = part_solids[0].fuse(*part_solids[1:])
     asm.add(parts_c, name="components", color=cq.Color(0.8, 0.8, 0.8))
     asm.export(str(OUT / "darko_enclosure_assembly.step"))
+
+    # Models for the docs (GitHub shows STL files in a 3D viewer): the board, and the assembly exploded upward
+    MODELS.mkdir(parents=True, exist_ok=True)
+    board_c = pcb.fuse(parts_c)
+    cq.exporters.export(board_c, str(MODELS / "darko_board.stl"), tolerance=0.05, angularTolerance=0.2)
+    exploded = b.fuse(board_c.translate(cq.Vector(0, 0, EXPLODE))).fuse(t.translate(cq.Vector(0, 0, 2 * EXPLODE)))
+    cq.exporters.export(exploded, str(MODELS / "darko_assembly_exploded.stl"), tolerance=0.05, angularTolerance=0.2)
     return b, t, pcb, parts_c
 
 
@@ -628,7 +638,7 @@ def main():
     shapes = export_3d(bottom, top)
     print("Interference check ok (PCB, parts, mating plugs).")
     D.write_all(sys.modules[__name__], shapes, args.labels)
-    for f in sorted(OUT.iterdir()):
+    for f in sorted(list(OUT.iterdir()) + list(MODELS.iterdir())):
         print(f"Wrote {f.relative_to(ROOT)} ({f.stat().st_size // 1024} KB)")
 
 

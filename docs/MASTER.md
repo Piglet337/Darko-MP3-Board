@@ -55,7 +55,7 @@ software/
 docs/
   MASTER.md               this page
   pages/                  every document
-  images/                 diagrams, schematics, renders, pictures
+  images/                 diagrams, schematics, renders, 3D models (STL)
 ```
 
 Generated files are never edited by hand: [Tools](pages/tools.md) says which script writes each one. The PCB is designed in Altium; connector, LED, button and hole positions come from `software/tools/board_layout.py`, because the enclosure is built from the same numbers.
@@ -73,6 +73,14 @@ Generated files are never edited by hand: [Tools](pages/tools.md) says which scr
 *Original: [enclosure_3d.svg](images/renders/enclosure_3d.svg), drawn by [make_enclosure.py](../software/tools/make_enclosure.py)*
 
 A two-part PLA box, 106 × 81 × 24 mm. The ten button plugs go in from above through a solid connector block in the lid; the audio outputs, USB-C and microSD are reached through the walls. It has pinholes for BOOT and RESET, windows for the PWR and STATUS LEDs, and a silkscreened overlay. Details: [Enclosure](pages/enclosure.md).
+
+### 3D models
+Open these on GitHub to turn them in its 3D viewer:
+- [darko_board.stl](images/models/darko_board.stl): the board, with every connector and part as a placement box
+- [darko_assembly_exploded.stl](images/models/darko_assembly_exploded.stl): the bottom tray, the board and the lid, exploded upward
+- Print files for the two enclosure parts: [darko_enclosure_bottom.stl](../hardware/enclosure/manufacturing/darko_enclosure_bottom.stl), [darko_enclosure_top.stl](../hardware/enclosure/manufacturing/darko_enclosure_top.stl) (the top is flipped lid-down for printing)
+
+All four are drawn by [make_enclosure.py](../software/tools/make_enclosure.py) from the same model as the STEP files.
 
 ### Schematic wiring
 [![Schematic wiring for the custom PCB](images/schematics/schematic_wiring.svg)](images/schematics/schematic_wiring.svg)
