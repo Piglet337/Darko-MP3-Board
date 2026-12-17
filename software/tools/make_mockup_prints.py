@@ -39,6 +39,7 @@ import pcb_design as P
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "hardware" / "mockup"
+DESCRIPTIONS = "darko_mockup_descriptions.md"  # the sheets' words without the artwork
 OVERLAY = E.OUT / "silkscreen_overlay.svg"
 
 # US Letter; the content stays inside 190 x 250 mm, so the sheets print on A4 too
@@ -121,6 +122,7 @@ DEFS = (
 
 class Page:
     def __init__(self, title, notes):
+        self.title, self.notes = title, list(notes)
         self.items = [text(MARGIN, MARGIN + 4.0, title, 5.0, weight="bold")]
         y = MARGIN + 9.5
         for n in notes:
@@ -361,6 +363,12 @@ def line_branches(segs, pads):
     return out
 
 
+BUTTON_LOOPS = (
+    "Button n: switch loop U1 → BTNn (yellow) → pin 1 → button → pin 2 → GND (blue). "
+    "LED loop 5 V (red) → pin 3 → LED → pin 4 → Qn → GND (Qn driven from U1, pale yellow)."
+)
+
+
 def legend(x, y, width):
     """Key to the net colours: (items, height)."""
     out = [text(x, y + 3.0, "Copper colours (traces, vias and pours, by net)", 3.0, weight="bold")]
@@ -368,8 +376,7 @@ def legend(x, y, width):
         text(
             x,
             y + 7.0,
-            "Button n: switch loop U1 → BTNn (yellow) → pin 1 → button → pin 2 → GND (blue). "
-            "LED loop 5 V (red) → pin 3 → LED → pin 4 → Qn → GND (Qn driven from U1, pale yellow).",
+            BUTTON_LOOPS,
             2.4,
             fill="#374151",
         )
@@ -686,6 +693,63 @@ def xray_traces(segs, vias, p):
     return out
 
 
+# Board key rows: (symbol, small part to draw, label, what it means: for the descriptions document)
+KEY_ROWS = [
+    ("part", dict(footprint="R_SMD:R_0603_1608Metric", value=""), "Resistor (0603)", "black chip with silver ends"),
+    ("part", dict(footprint="C_SMD:C_0805_2012Metric", value=""), "Capacitor (0402-0805)", "tan chip with silver ends"),
+    ("part", dict(footprint="L_SMD:L_0603_1608Metric", value=""), "Ferrite bead (FB1)", "grey chip with silver ends"),
+    (
+        "part",
+        dict(footprint="LED_SMD:LED_0603_1608Metric", value="red"),
+        "LED (D1 red, D2 green)",
+        "white chip with a coloured dot",
+    ),
+    (
+        "part",
+        dict(footprint="Package_TO_SOT_SMD:SOT-23", value=""),
+        "Transistor / small IC (SOT-23)",
+        "black body, three legs",
+    ),
+    (
+        "part",
+        dict(footprint="Package_DFN_QFN:TQFN-16", value=""),
+        "IC (QFN, TSSOP)",
+        "black body ringed with pads; the TSSOP DAC U6 is labelled PCM5102A",
+    ),
+    ("pad", None, "Exposed pad (silver)", "copper with no solder mask, where a part is soldered"),
+    ("pin", None, "Through-hole pin", "silver ring with a dark drilled hole; goes through the board"),
+    ("via", None, "Via (net colour)", "solid circle in its net's colour: a trace changing sides"),
+    (
+        "endpad",
+        None,
+        "Trace ends on pad (top)",
+        "a pad a trace ends on is filled in that trace's colour; through-hole pins count from either side",
+    ),
+    (
+        "end",
+        None,
+        "Trace ends (bottom)",
+        "a square in the trace's colour where a bottom trace ends, or where a trace on either side ends on a through-hole pin",
+    ),
+    ("pour", None, "Ground pour (copper fill)", "pale blue fill: the GND copper on both sides"),
+    (
+        "keepout",
+        None,
+        "Keep-out / no fill (bare board)",
+        "plain dark board with no copper, e.g. under the antenna end of U1",
+    ),
+    ("cut", None, "Cut out", "pink: cut these areas out"),
+    ("xray", None, "Top-side part (x-ray)", "bottom only: solid white outline of a tall part on the top side"),
+    (
+        "dash",
+        None,
+        "Top trace under it (x-ray)",
+        "bottom only: dashed line in the net colour, a top trace under that part, followed to its edge",
+    ),
+]
+BOTTOM_ONLY = {"xray", "dash"}
+
+
 def piece_key(x, y, width, bottom=False):
     """Key to the pieces drawn on the board stickers, symbols enlarged KEY_SCALE times: (items, height)."""
     from types import SimpleNamespace as NS
@@ -696,23 +760,10 @@ def piece_key(x, y, width, bottom=False):
         text(x, y + 6.2, "symbols enlarged", 2.0, fill="#6b7280"),
     ]
     rows = [
-        ("part", NS(footprint="R_SMD:R_0603_1608Metric", value=""), "Resistor (0603)"),
-        ("part", NS(footprint="C_SMD:C_0805_2012Metric", value=""), "Capacitor (0402-0805)"),
-        ("part", NS(footprint="L_SMD:L_0603_1608Metric", value=""), "Ferrite bead (FB1)"),
-        ("part", NS(footprint="LED_SMD:LED_0603_1608Metric", value="red"), "LED (D1 red, D2 green)"),
-        ("part", NS(footprint="Package_TO_SOT_SMD:SOT-23", value=""), "Transistor / small IC (SOT-23)"),
-        ("part", NS(footprint="Package_DFN_QFN:TQFN-16", value=""), "IC (QFN, TSSOP)"),
-        ("pad", None, "Exposed pad (silver)"),
-        ("pin", None, "Through-hole pin"),
-        ("via", None, "Via (net colour)"),
-        ("endpad", None, "Trace ends on pad (top)"),
-        ("end", None, "Trace ends (bottom)"),
-        ("pour", None, "Ground pour (copper fill)"),
-        ("keepout", None, "Keep-out / no fill (bare board)"),
-        ("cut", None, "Cut out"),
+        (kind, NS(**part) if part else None, label)
+        for kind, part, label, _ in KEY_ROWS
+        if bottom or kind not in BOTTOM_ONLY
     ]
-    if bottom:
-        rows += [("xray", None, "Top-side part (x-ray)"), ("dash", None, "Top trace under it (x-ray)")]
     tile_w, tile_h, row_h = 9.0, 4.4, 5.4
     yy = y + 9.0
     for kind, part, label in rows:
@@ -930,138 +981,10 @@ def edge_strips(x0, y0):
     return out, y - y0
 
 
-# ---- J2 (microSD) underside detail ----------------------------------------------------------------------------
-
-# Its own colours: on the bottom sticker every microSD line is the same cyan, and they bunch up under J2
-DETAIL_COLOURS = {
-    "SD_CS": "#ffd43b",
-    "SD_SCK": "#ff8787",
-    "SD_MOSI": "#69db7c",
-    "SD_MISO": "#4dabf7",
-    "SD_DAT1": "#da77f2",
-    "SD_DAT2": "#ffa94d",
-    "+3V3": "#ffffff",
-    "GND": "#868e96",
-    "VBUS": "#c92a2a",
-    "BTN1": "#3bc9db",
-    "LED1": "#a9805b",
-}
-DETAIL_MARGIN = 3.0  # mm round J2's footprint
 _clip_ids = iter(range(1, 10_000))
 
 
-def detail_colour(net):
-    return DETAIL_COLOURS.get(net.lstrip("/"), "#adb5bd")
-
-
-def j2_detail(ox, oy, scale, label_size):
-    """The bottom side round J2 as seen from below, its nets each in their own colour and labelled in a column
-    past the board edge: (items, width, height). scale 1 = an overlay card for the bottom sticker."""
-    segs, vias, zones, _ = copper()
-    jx0, jy0, jx1, jy1 = next(c for c in L.CONNECTORS if c.ref == "J2").rect()
-    bx0, bx1 = max(0.0, jx0 - DETAIL_MARGIN), jx1 + DETAIL_MARGIN
-    by0, by1 = jy0 - DETAIL_MARGIN, jy1 + DETAIL_MARGIN
-    u0, v0 = L.WIDTH - bx1, L.HEIGHT - by1  # region corner on the bottom sticker (mirrored)
-    W, H = bx1 - bx0, by1 - by0
-
-    def q(kx, ky):  # KiCad page mm -> region mm, unscaled
-        return L.WIDTH - (kx - KICAD_X0) - u0, (ky - KICAD_Y0) - v0
-
-    # region in KiCad coordinates, for picking label anchors
-    kx0, kx1 = KICAD_X0 + bx0, KICAD_X0 + bx1
-    ky0, ky1 = KICAD_Y0 + L.HEIGHT - by1, KICAD_Y0 + L.HEIGHT - by0
-    cid = f"j2clip{next(_clip_ids)}"
-    inner = [rect(0, 0, W, H, fill=MASK, stroke="none", width=0)]
-    for lay, pts, net in zones:
-        if lay == "B.Cu":
-            pts_s = " ".join(f"{a:.3f},{b:.3f}" for a, b in (q(*xy) for xy in pts))
-            inner.append(f'<polygon points="{pts_s}" fill="{detail_colour(net)}" fill-opacity="0.18"/>')
-    anchors = {}
-    for lay, x1, y1, x2, y2, w, net in sorted(segs, key=lambda sg: sg[0] != "F.Cu"):  # top (dashed) under bottom
-        c = clip(x1, y1, x2, y2, kx0, ky0, kx1, ky1)
-        if not c:
-            continue
-        (a, b), (cc, d) = q(c[0], c[1]), q(c[2], c[3])
-        dash = ' stroke-dasharray="0.7 0.45"' if lay == "F.Cu" else ""
-        inner.append(
-            f'<line x1="{a:.3f}" y1="{b:.3f}" x2="{cc:.3f}" y2="{d:.3f}" stroke="{detail_colour(net)}" '
-            f'stroke-width="{max(w, 0.3):.3f}" stroke-linecap="round"{dash}/>'
-        )
-        length = math.hypot(cc - a, d - b) * (1.0 if lay == "B.Cu" else 0.5)  # prefer bottom runs for the leaders
-        if length > anchors.get(net, (0,))[0]:
-            anchors[net] = (length, (a + cc) / 2, (b + d) / 2)
-    for x, y, size, _, net in vias:
-        if kx0 <= x <= kx1 and ky0 <= y <= ky1:
-            inner.append(circle(*q(x, y), size / 2, fill=detail_colour(net), stroke="#06170d", width=0.05))
-            if net not in anchors:  # a net that only vias through here (GND) still gets a label
-                anchors[net] = (0.0, *q(x, y))
-    # J2 above (x-ray) and the board edge
-    inner.append(rect(*q(KICAD_X0 + jx1, KICAD_Y0 + L.HEIGHT - jy1), jx1 - jx0, jy1 - jy0, stroke=SILK, width=0.18))
-    inner.append(line(W, 0, W, H, "#000", 0.3))
-    out = [
-        f'<g transform="translate({ox:.3f} {oy:.3f}) scale({scale:g})">'
-        f'<clipPath id="{cid}"><rect width="{W:.3f}" height="{H:.3f}"/></clipPath>'
-        f'<g clip-path="url(#{cid})">' + "".join(inner) + "</g></g>"
-    ]
-    # Labels past the board edge, one per net, in the order the nets cross the region from top to bottom
-    nets = sorted(anchors, key=lambda n: anchors[n][2])
-    col_x = ox + W * scale + 1.5 * label_size
-    step = max(label_size * 1.5, H * scale / max(1, len(nets)))
-    y = oy + (H * scale - step * (len(nets) - 1)) / 2
-    for net in nets:
-        _, ax, ay = anchors[net]
-        px, py = ox + ax * scale, oy + ay * scale
-        colour = detail_colour(net)
-        out += [
-            line(px, py, col_x - 0.6 * label_size, y, "#111827", 0.12 * label_size),
-            circle(px, py, 0.35 * label_size, fill=colour, stroke="#111827", width=0.08 * label_size),
-            rect(
-                col_x,
-                y - 0.45 * label_size,
-                1.6 * label_size,
-                0.9 * label_size,
-                fill=colour,
-                stroke="#111827",
-                width=0.06 * label_size,
-            ),
-            text(
-                col_x + 2.0 * label_size,
-                y + 0.36 * label_size,
-                net.lstrip("/").replace("_", " "),
-                label_size,
-                weight="bold",
-            ),
-        ]
-        y += step
-    width = W * scale + 1.5 * label_size + 2.0 * label_size + 6.0 * label_size
-    return out, width, H * scale
-
-
-def j2_page():
-    page = Page(
-        "J2 microSD: underside detail · overlay cards 1:1 · view 4×",
-        [
-            "Under J2 the microSD lines bunch up in one colour. Here each net has its own colour (dashed: on the top side).",
-            "Cut out a 1:1 card along its outline and lay it on the bottom sticker: the white box over J2's outline, the",
-            "black line on the board edge, the label tab hanging past the edge. Lift it off to see the sticker again.",
-        ],
-    )
-    y = page.top + 6
-    x = MARGIN + 2
-    for k in range(2):
-        items, w, h = j2_detail(x, y, 1.0, 1.3)
-        page.add(*items, rect(x - 1.0, y - 1.0, w + 2.0, h + 2.0, stroke="#000", width=CUT, rx="1"))
-        page.add(text(x - 1.0, y - 2.0, f"Overlay card {k + 1} (1:1)", 2.2, weight="bold"))
-        x += w + 12
-    y += h + 12
-    page.add(text(MARGIN, y - 2.5, "Enlarged 4× (reference, not to cut)", 2.6, weight="bold"))
-    items, w, h = j2_detail(MARGIN + 2, y, 4.0, 3.0)
-    page.add(*items)
-    assert y + h < CONTENT_BOTTOM, "J2 page overflows"
-    return page
-
-
-# ---- Numbered detail of a crowded part (U1) ---------------------------------------------------------------------
+# ---- Numbered detail of a crowded part (J2, U1) ---------------------------------------------------------------------
 
 # Rails keep fixed colours; every other net takes the next colour here, and a number in a key says which it is
 DETAIL_FIXED = {"GND": "#868e96", "+3V3": "#ffffff", "VBUS": "#e03131"}
@@ -1264,13 +1187,14 @@ def number_key(x, y, nets, size, cols, col_w):
     return out, rows * row_h
 
 
-def u1_page(side):
+def detail_page(ref, name, side, card_cols, big_cols):
+    """A part's area on one side: two numbered 1:1 overlay cards and a 4× view."""
     seen = "top" if side == "top" else "bottom, seen from below"
     page = Page(
-        f"U1 ESP32-S3: {side}-side detail · overlay cards 1:1 · view 4×",
+        f"{ref} {name}: {side}-side detail · overlay cards 1:1 · view 4×",
         [
-            f"The {seen} round U1: every net in its own colour with a number, and the key says which net.",
-            "White: 3V3, grey: GND. "
+            f"The {seen} round {ref}: every net in its own colour with a number, and the key says which net.",
+            "White: 3V3, grey: GND, red: 5 V. "
             + (
                 "Pads are filled in their net's colour."
                 if side == "top"
@@ -1278,9 +1202,9 @@ def u1_page(side):
             ),
             "Cut out a 1:1 card"
             + (
-                " and its pink U1 window, and drop it over the U1 block"
+                f" and its pink {ref} window, and drop it over the {ref} block"
                 if side == "top"
-                else " and lay it on the bottom sticker over U1's white outline"
+                else f" and lay it on the bottom sticker over {ref}'s white outline"
             )
             + "; lift it off to see the sticker again.",
             "The colours here are only for this card; the numbers are for reading it.",
@@ -1289,19 +1213,19 @@ def u1_page(side):
     y = page.top + 6
     x = MARGIN + 2
     for k in range(2):
-        items, w, h, nets = numbered_detail("U1", side, x, y, 1.0, 0.95)
-        key, kh = number_key(x + w + 1.5, y + 0.8, nets, 0.95, 3, 13.0)
-        cw = w + 1.5 + 3 * 13.0
+        items, w, h, nets = numbered_detail(ref, side, x, y, 1.0, 0.95)
+        key, kh = number_key(x + w + 1.5, y + 0.8, nets, 0.95, card_cols, 13.0)
+        cw = w + 1.5 + card_cols * 13.0
         page.add(*items, *key, rect(x - 1.0, y - 1.0, cw + 2.0, max(h, kh) + 2.0, stroke="#000", width=CUT, rx="1"))
         page.add(text(x - 1.0, y - 2.0, f"Overlay card {k + 1} (1:1)", 2.2, weight="bold"))
         x += cw + 8
     y += max(h, kh) + 12
     page.add(text(MARGIN, y - 2.5, "Enlarged 4× (reference, not to cut)", 2.6, weight="bold"))
-    items, w, h, nets = numbered_detail("U1", side, MARGIN + 2, y, 4.0, 2.2)
-    key, kh = number_key(MARGIN + 2 + w + 5, y + 1.5, nets, 2.4, 2, 40.0)
+    items, w, h, nets = numbered_detail(ref, side, MARGIN + 2, y, 4.0, 2.2)
+    key, kh = number_key(MARGIN + 2 + w + 5, y + 1.5, nets, 2.4, big_cols, 40.0)
     page.add(*items, *key)
-    assert y + max(h, kh) < CONTENT_BOTTOM, "U1 page overflows"
-    assert x - 8 <= PAGE_W - MARGIN + 1, "U1 cards overflow"
+    assert y + max(h, kh) < CONTENT_BOTTOM, f"{ref} page overflows"
+    assert x - 8 <= PAGE_W - MARGIN + 1, f"{ref} cards overflow"
     return page
 
 
@@ -1719,6 +1643,114 @@ def check_pdf(path, n):
                 sys.exit(f"{path.name}: scale bar is {bars[0] if bars else 'missing'} mm, expected {SCALE_BAR:g}")
 
 
+def colour_name(hex_):
+    """A plain colour word for a #rrggbb, for the text document."""
+    import colorsys
+
+    r, g, b = (int(hex_[i : i + 2], 16) / 255 for i in (1, 3, 5))
+    h, light, sat = colorsys.rgb_to_hls(r, g, b)
+    if sat < 0.15 or (light > 0.93 and sat < 0.6):
+        return "white" if light > 0.85 else "light grey" if light > 0.6 else "grey" if light > 0.35 else "black"
+    hue = h * 360
+    if 15 <= hue < 45 and (light < 0.45 or (sat < 0.4 and light < 0.6)):
+        return "brown"
+    names = [
+        (12, "red"),
+        (45, "orange"),
+        (65, "yellow"),
+        (90, "yellow-green"),
+        (150, "green"),
+        (178, "teal"),
+        (200, "cyan"),
+        (240, "blue"),
+        (290, "violet"),
+        (345, "pink"),
+        (360, "red"),
+    ]
+    name = next(n for lim, n in names if hue < lim)
+    return ("pale " if light > 0.85 else "light " if light > 0.72 else "dark " if light < 0.3 else "") + name
+
+
+def readable_nets(pattern):
+    """A net-group pattern as plain words: VBUS, LINE_L/R, BTNn, LEDn[_G/_K] ..."""
+
+    def top_split(p):
+        out, depth, cur = [], 0, ""
+        for ch in p:
+            depth += ch in "(["
+            depth -= ch in ")]"
+            if ch == "|" and depth == 0:
+                out.append(cur)
+                cur = ""
+            else:
+                cur += ch
+        return out + [cur]
+
+    words = []
+    for part in top_split(pattern):
+        part = part.replace("\\+", "+").replace("\\d+", "n").replace("\\d", "n").replace("\\w+", "*")
+        part = re.sub(r"\[\+-\]", "+/-", part)
+        part = re.sub(r"\[([A-Z])([A-Z])\]", r"\1/\2", part)
+        part = re.sub(r"\(([^()]*)\)\?", lambda m: "[" + "/".join(m.group(1).split("|")) + "]", part)
+        m = re.fullmatch(r"(\w*)\(([^()]*)\)(\w*)", part)
+        if m:  # SD_(CS|SCK) -> SD_CS, SD_SCK
+            words += [m.group(1) + alt + m.group(3) for alt in m.group(2).split("|")]
+        else:
+            words.append(part)
+    return ", ".join(words)
+
+
+def descriptions(sheets):
+    """Every page's words, the colour legend and the keys, without the artwork: Markdown text."""
+    md = [
+        "# Darko MP3 Board mock-up: descriptions",
+        "",
+        "The words from the printable mock-up sheets, without the cut-outs. Generated by "
+        "`software/tools/make_mockup_prints.py` with the PDFs; do not edit by hand.",
+        "",
+    ]
+    for name, pages in sheets:
+        md += [f"## {name}", ""]
+        for k, page in enumerate(pages, 1):
+            md += [f"### Page {k}: {page.title}", ""]
+            md += [" ".join(page.notes), ""]
+    md += [
+        "## Copper colours (traces, vias and pours, by net)",
+        "",
+        BUTTON_LOOPS,
+        "",
+        "| Colour | Group | Nets | Runs |",
+        "|---|---|---|---|",
+    ]
+    for name, colour, pattern, what in NET_GROUPS:
+        nets = "the LINE_L/R trunk shared with Line out" if pattern == "(?!)" else readable_nets(pattern)
+        md.append(f"| {colour_name(colour)} ({colour}) | {name} | {nets} | {what} |")
+    md += [
+        "",
+        "Net name tags (small labels on the trace, in its colour) repeat along the longer runs of the "
+        "button switch (`BTNn`), button LED (`LEDn`, `LEDn gate`, `LEDn K`) and microSD (`SD …`) nets.",
+        "",
+    ]
+    md += ["## Board key", "", "| Piece | How it looks |", "|---|---|"]
+    md += [f"| {label} | {what} |" for _, _, label, what in KEY_ROWS] + [""]
+    for ref, name, side in (("J2", "microSD", "bottom"), ("U1", "ESP32-S3", "top"), ("U1", "ESP32-S3", "bottom")):
+        md += [
+            f"## {ref} ({name}) {side}-side card",
+            "",
+            "Numbers and colours on this card only; numbered from the "
+            "top left as printed" + (" (the bottom is seen from below)." if side == "bottom" else "."),
+            "",
+            "| No. | Colour | Net |",
+            "|---|---|---|",
+        ]
+        md += [
+            f"| {k} | {colour_name(c)} ({c}) | {n.lstrip('/')} |"
+            for k, (n, c, _, _) in enumerate(detail_nets(ref, side), 1)
+        ]
+        md.append("")
+    return "\n".join(md)
+
+
 def main():
     import pymupdf
 
@@ -1726,7 +1758,16 @@ def main():
         sys.exit(f"{OVERLAY.relative_to(ROOT)} is missing: run make_enclosure.py first")
     sheets = [
         ("darko_mockup_lid_overlay.pdf", [overlay_page()]),
-        ("darko_mockup_board_sticker.pdf", [board_page(), bottom_page(), j2_page(), u1_page("top"), u1_page("bottom")]),
+        (
+            "darko_mockup_board_sticker.pdf",
+            [
+                board_page(),
+                bottom_page(),
+                detail_page("J2", "microSD", "bottom", 1, 1),
+                detail_page("U1", "ESP32-S3", "top", 3, 2),
+                detail_page("U1", "ESP32-S3", "bottom", 3, 2),
+            ],
+        ),
         ("darko_mockup_part_wraps.pdf", wrap_pages()),
         ("darko_mockup_hardware.pdf", [hardware_page()]),
     ]
@@ -1740,8 +1781,10 @@ def main():
             combined.insert_pdf(doc)
     combined.save(OUT / "darko_mockup_all.pdf", garbage=3, deflate=True)
     combined.close()
+    (OUT / DESCRIPTIONS).write_text(descriptions(sheets), encoding="utf-8", newline="\n")
     for f in sorted(OUT.glob("*.pdf")):
         print(f"Wrote {f.relative_to(ROOT)} ({f.stat().st_size // 1024} KB)")
+    print(f"Wrote {(OUT / DESCRIPTIONS).relative_to(ROOT)}")
     print("Scale checked: every page is Letter and its scale bar measures 50.00 mm.")
 
 
