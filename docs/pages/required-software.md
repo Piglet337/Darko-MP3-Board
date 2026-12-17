@@ -36,6 +36,7 @@ Options:
 | WinLibs GCC (MinGW-w64, UCRT) | latest | compiling the unit tests on the PC | winget `BrechtSanders.WinLibs.POSIX.UCRT` |
 | clang-format | 23 | formatting the C/C++ (config: `firmware/.clang-format`) | bundled with the VS Code C/C++ extension, or winget `LLVM.LLVM` |
 | CadQuery | latest, optional | the enclosure STEP/STL exports and interference check (`make_enclosure.py`) | `pip install cadquery` |
+| PyMuPDF, and Chrome or Edge | latest, optional | the [mock-up](mockup.md) PDFs (`make_mockup_prints.py`) | `pip install pymupdf`; the browser is already there |
 | VS Code + PlatformIO IDE | latest, optional | editing, building and flashing from the IDE (open `firmware/`) | winget `Microsoft.VisualStudioCode` |
 | Altium Designer | 25 | editing the schematic and PCB (`hardware/pcb/design/`) | no: licensed, installed by hand |
 | KiCad | 10, optional | only to rerun the frozen rev A scripts (`make_pcb.py`, `make_altium_import.py`) | no |

@@ -6,3 +6,4 @@ The Darko MP3 Board's PCB and enclosure. The [combined BOM](%5BBOM%5D%20Combined
 
 - [pcb/](pcb/): the Altium project and the files for the board house
 - [enclosure/](enclosure/): the 3D-printed case, its drawings and the files for the printer
+- [mockup/](mockup/): paper sheets at 1:1 for the 3D-printed mock-up

@@ -12,6 +12,7 @@ This page describes the project and the repository, and links every page. Every 
 | **Hardware** | [Hardware](pages/hardware.md) | Schematic setup, pin and net map, power, board layout rules and the placement guide |
 | | [PCB](pages/pcb.md) | The Altium Designer 25 project (master copy): import, DRC, images for the docs, manufacturing files |
 | | [Enclosure](pages/enclosure.md) | The 3D-printed case: models, drawings, printing, hardware, assembly, overlay |
+| | [Printed mock-up](pages/mockup.md) | Paper sheets at 1:1 for the 3D-printed look-alike: overlay, board sticker, part wraps, hardware |
 | | [Bills of materials](pages/bom.md) | Electrical (on and off the board) and mechanical BOMs *(generated)* |
 | | [Connections](pages/connections.md) | Every connector pin, the cables and mating parts, the buses *(generated)* |
 | | [Specifications](pages/specifications.md) | Electrical, audio, mechanical and environmental *(generated)* |
@@ -38,6 +39,7 @@ hardware/
     [BOM] Enclosure ...csv  everything off the PCB: enclosure, cables, buttons, speakers
     engineering/          drawings and artwork (the authored and dimensioned files)
     manufacturing/        STEP, STL, OpenSCAD and the overlay print file, for the printer
+  mockup/                 paper sheets (PDF) at 1:1 for the 3D-printed mock-up
   pcb/
     [BOM] PCB ...csv      parts on the board
     design/               the Altium project: schematic, PCB, libraries, board outline
@@ -76,7 +78,7 @@ A two-part PLA box, 106 × 81 × 24 mm. The ten button plugs go in from above th
 
 ### 3D models
 Open these on GitHub to turn them in its 3D viewer:
-- [darko_board.stl](images/models/darko_board.stl): the board, with every connector and part as a placement box
+- [darko_board.stl](images/models/darko_board.stl): the board, with a block for every part at least 1.5 mm tall (the rest is on the [mock-up](pages/mockup.md)'s board sticker)
 - [darko_assembly_exploded.stl](images/models/darko_assembly_exploded.stl): the bottom tray, the board and the lid, exploded upward
 - Print files for the two enclosure parts: [darko_enclosure_bottom.stl](../hardware/enclosure/manufacturing/darko_enclosure_bottom.stl), [darko_enclosure_top.stl](../hardware/enclosure/manufacturing/darko_enclosure_top.stl) (the top is flipped lid-down for printing)
 

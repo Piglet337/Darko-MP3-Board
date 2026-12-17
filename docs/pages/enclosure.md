@@ -76,6 +76,8 @@ Every audio output (J5 3.5 mm jack, J6 line-out header, J3/J4 speakers) is side-
 | 1 | Silkscreened overlay (below) |
 | - | Hook-and-loop (velcro) strips, up to 38 × 53 mm, optional |
 
+To make a look-alike from the printed case and a printed board model, with paper labels, see [printed mock-up](mockup.md).
+
 ## Assembly
 1. Press the inserts into the standoffs and the top.
 2. Put the PCB on the standoffs, USB-C and microSD to the left wall and the audio connectors to the back wall, and fix it with the 4 × M3 × 6 screws.
