@@ -252,6 +252,15 @@ for _c in BUTTON_PORTS:  # each port's MOSFET just outside its header: behind th
 
 ALL_PARTS = OTHER_PARTS + [SW_BOOT, SW_RESET, LED_POWER, LED_STATUS]
 
+# The 3D-printed mock-up (docs/images/models/darko_board.stl): parts at least this tall are blocks on the
+# board; shorter ones are left off and printed flat on its paper board sticker (make_mockup_prints.py).
+MODEL_MIN_HEIGHT = 1.5
+
+
+def modelled(height):
+    """True if a part this tall is a block on the 3D-printed mock-up board."""
+    return height >= MODEL_MIN_HEIGHT
+
 
 def outline():
     """Board outline as (x, y) vertices, counter-clockwise, before filleting."""

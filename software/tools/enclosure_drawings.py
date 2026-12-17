@@ -517,9 +517,7 @@ def write_bottom(E):
     s.rect(ox, oy, E.OW * S, E.OH * S, fill="#f1f5f9", stroke=INK, width=2, rx=E.R_OUT * S)
     # velcro area between the keyholes
     kx = sorted(E.ex(x) for x, _ in E.KEYHOLES)
-    margin = E.KEYHOLE_HEAD_D / 2 + 4
-    vx0, vx1 = kx[0] + margin, kx[1] - margin
-    vy0, vy1 = 14.0, E.OH - 14.0
+    vx0, vy0, vx1, vy1 = E.velcro_area()
     a, b = P(vx1, vy1)
     s.rect(a, b, (vx1 - vx0) * S, (vy1 - vy0) * S, fill="#e0f2fe", stroke="#0284c7", width=1.5, dash="6 4")
     s.text(

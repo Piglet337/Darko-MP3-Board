@@ -277,6 +277,13 @@ def foot_positions():
     return [(i, i), (OW - i, i), (OW - i, OH - i), (i, OH - i)]
 
 
+def velcro_area():
+    """Flat hold-down area on the underside, between the keyhole slots: (x0, y0, x1, y1), enclosure mm."""
+    kx = sorted(ex(x) for x, _ in KEYHOLES)
+    margin = KEYHOLE_HEAD_D / 2 + 4
+    return kx[0] + margin, 14.0, kx[1] - margin, OH - 14.0
+
+
 def pin_positions():
     out = []
     for p, name in [(L.SW_BOOT, "BOOT"), (L.SW_RESET, "RESET")]:
@@ -373,8 +380,9 @@ def to_cq(n):
     return shapes[0].cut(*shapes[1:]).clean()
 
 
-def pcb_model():
-    """Board plus a box for every part (for the interference check and the assembly STEP)."""
+def pcb_model(mockup=False):
+    """Board plus a box for every part (for the interference check and the assembly STEP).
+    mockup=True: only the parts the 3D-printed mock-up board has (L.modelled)."""
     pts = [(ex(x), ey(y)) for x, y in L.outline()]
     board = ("poly", pts, PCB_BOT, PCB_TOP)
     parts = []
@@ -382,6 +390,8 @@ def pcb_model():
         x0, y0, x1, y1 = c.rect()
         parts.append(box(ex(x0), ey(y0), PCB_TOP, ex(x1), ey(y1), PCB_TOP + c.height))
     for p in L.ALL_PARTS:
+        if mockup and not L.modelled(p.height):
+            continue
         parts.append(box(ex(p.x0), ey(p.y0), PCB_TOP, ex(p.x1), ey(p.y1), PCB_TOP + p.height))
     return board, parts
 
@@ -585,7 +595,7 @@ def export_3d(bottom, top):
 
     # Models for the docs (GitHub shows STL files in a 3D viewer): the board, and the assembly exploded upward
     MODELS.mkdir(parents=True, exist_ok=True)
-    board_c = pcb.fuse(parts_c)
+    board_c = pcb.fuse(*[to_cq(p) for p in pcb_model(mockup=True)[1]])  # what the mock-up prints
     cq.exporters.export(board_c, str(MODELS / "darko_board.stl"), tolerance=0.05, angularTolerance=0.2)
     exploded = b.fuse(board_c.translate(cq.Vector(0, 0, EXPLODE))).fuse(t.translate(cq.Vector(0, 0, 2 * EXPLODE)))
     cq.exporters.export(exploded, str(MODELS / "darko_assembly_exploded.stl"), tolerance=0.05, angularTolerance=0.2)

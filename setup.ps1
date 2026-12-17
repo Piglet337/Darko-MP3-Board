@@ -10,7 +10,7 @@
     1. Checks the clone's location (long or non-ASCII paths break the ESP32 toolchain).
     2. Checks every requirement and offers to install what's missing (winget for programs, pip for Python packages).
        Required: Git, Python 3.10+, PlatformIO, Black, Markdown, a host GCC (WinLibs) and clang-format.
-       Optional: CadQuery (enclosure models), VS Code + the PlatformIO extension, KiCad 10 (only for the frozen rev A
+       Optional: CadQuery (enclosure models), PyMuPDF (mock-up PDFs), VS Code + the PlatformIO extension, KiCad 10 (only for the frozen rev A
        scripts) and Altium Designer 25 (the PCB; licensed, installed by hand).
     3. Configures the clone: the pre-commit hook, long paths, and the host GCC on PATH.
     4. Downloads the PlatformIO toolchains and libraries for every environment in firmware\platformio.ini.
@@ -178,6 +178,7 @@ $required = [ordered]@{
 }
 $optional = [ordered]@{
     'cadquery' = 'CadQuery: enclosure STEP/STL models and the interference check (large download)'
+    'pymupdf'  = 'PyMuPDF: the printable mock-up PDFs (make_mockup_prints.py, with Chrome or Edge)'
 }
 if ($py) {
     foreach ($pair in @(@($required, $true), @($optional, $false))) {
