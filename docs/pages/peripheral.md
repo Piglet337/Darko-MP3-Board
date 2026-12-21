@@ -1,6 +1,6 @@
 # Darko MP3_Board_Peripheral: specification and plan
 
-**Status: proposal, nothing built yet.** This page defines the Peripheral variant of the Darko MP3 Board and lists the work to make it. Review it before anything changes in Altium, the firmware or the enclosure scripts.
+**Status: proposal. The first firmware step is built (`darko_peripheral`, §6); the hardware is not started.** This page defines the Peripheral variant of the Darko MP3 Board and lists the work to make it. Review it before anything changes in Altium, the firmware or the enclosure scripts.
 
 The Peripheral is the [MP3 Button board](../MASTER.md) with its buttons taken out. A BrightSign player controls it over USB serial, and it plays `.wav` files from its own microSD card through the same speaker and line outputs. Its only wireless use is a Wi-Fi access point for firmware updates. The board is made as small as the remaining parts allow.
 
@@ -85,8 +85,8 @@ This choice changes the PCB (option 2), so it must be made before layout.
 | Class | USB CDC-ACM serial, the ESP32-S3's native USB (the `darko_pcb` environment already uses it) |
 | Framing | ASCII lines ending in `\n` (`\r\n` accepted), one command per line; baud rate doesn't apply over USB CDC |
 | Commands | The existing [serial console](user-guide.md#serial-console) commands: playback, navigation, volume, speed, skip, modes, playlists, tracks, `status`, `errors`, `rescan`. The `buttons`, `led`, `pattern` and `patterns` commands are left out |
-| Replies | One reply line per command, starting `ok` or `error E…` so a script can parse it without reading the text |
-| Events | Unsolicited lines start with `[`: `[track] end …`, `[error] E203 …`, `[update] …`. A script can ignore them or watch for them |
+| Replies | Every command answers `ok: …` or `error: …`, so a script only needs the first word. Most replies are one line; `help`, `list`, `playlists` and `errors` add indented lines after it |
+| Events | Unsolicited lines start with `[`: `[error] E203 …`, `[sd] …`, `[update] …` today; a `[track] end …` line is still to add. A script can ignore them or watch for them |
 
 To check on the chosen BrightSign model before writing firmware:
 - that its OS opens a **USB CDC-ACM** device as a serial port (some players only take USB-serial adapters with FTDI or Prolific chips; if so, the fallback is a UART0 header and an adapter, see §4);
@@ -105,16 +105,16 @@ build_flags =
     -DDARKO_PERIPHERAL=1
 ```
 
-| Change | Where |
-|---|---|
-| Empty button and LED-button tables when `DARKO_PERIPHERAL` is set; no button polling, no LEDC channels | [config.h](../../firmware/Darko_MP3_Firmware_Source/config.h), [main.cpp](../../firmware/Darko_MP3_Firmware_Source/main.cpp) |
-| Leave out the `buttons`, `led`, `pattern`, `patterns` console commands; `help` doesn't list them | `commands` in the library, with a unit test that they answer `error` when the board has no buttons |
-| Reply lines start with `ok` / `error E…`; add `version` and `ping` | `commands`, with unit tests |
-| CDC transmit timeout 0 | [main.cpp](../../firmware/Darko_MP3_Firmware_Source/main.cpp) |
-| BLE never started; Wi-Fi off except during an AP update | [main.cpp](../../firmware/Darko_MP3_Firmware_Source/main.cpp) |
-| Update access point (below) | new `ap_update.cpp` next to [sd_update.cpp](../../firmware/Darko_MP3_Firmware_Source/sd_update.cpp) |
-| `AUTOPLAY_ON_BOOT` stays `false`: the BrightSign decides when to play | [config.h](../../firmware/Darko_MP3_Firmware_Source/config.h) |
-| `run_tests.py` builds the new environment too | [run_tests.py](../../software/tools/run_tests.py) |
+| Change | Where | Status |
+|---|---|---|
+| Empty button and LED-button tables when `DARKO_PERIPHERAL` is set; no button polling, no LEDC channels | [config.h](../../firmware/Darko_MP3_Firmware_Source/config.h), [main.cpp](../../firmware/Darko_MP3_Firmware_Source/main.cpp) | Done |
+| Leave out the `buttons`, `led`, `pattern`, `patterns` console commands; `help` doesn't list them | `commands` (the console gets no button panel); they answer `error: this board has no buttons`. Unit-tested | Done |
+| Replies start with `ok` / `error` (already true); add `version` (`ok: version 0.1.0`) and `ping` (`ok: pong`) | `commands`, unit-tested | Done |
+| CDC transmit timeout 0 and a 4 KB transmit buffer, so a whole reply fits and nothing blocks when the port isn't read | [main.cpp](../../firmware/Darko_MP3_Firmware_Source/main.cpp) `setupSerial()` | Done, not yet tried on a board |
+| BLE never started; Wi-Fi off except during an AP update | [main.cpp](../../firmware/Darko_MP3_Firmware_Source/main.cpp) | The firmware never starts the radio; stays so until the AP update is added |
+| Update access point (below) | new `ap_update.cpp` next to [sd_update.cpp](../../firmware/Darko_MP3_Firmware_Source/sd_update.cpp) | To do |
+| `AUTOPLAY_ON_BOOT` stays `false`: the BrightSign decides when to play | [config.h](../../firmware/Darko_MP3_Firmware_Source/config.h) | Done (unchanged) |
+| `run_tests.py` builds the new environment too | [run_tests.py](../../software/tools/run_tests.py) | Done |
 
 ### Firmware update over the access point
 
@@ -157,7 +157,7 @@ Not built on either board yet, so the Peripheral's version can be shared with th
 | Step | Work | Who | Depends on |
 |---|---|---|---|
 | 1 | Answer the open questions 1–4 | Darko | — |
-| 2 | Firmware: `darko_peripheral` env, buttons compiled out, reply format, `version` / `ping`, CDC timeout; tests | Claude | — (can start now; runs on the Button board with its buttons ignored) |
+| 2 | Firmware: `darko_peripheral` env, buttons compiled out, reply format, `version` / `ping`, CDC timeout; tests | Claude | **Done.** Runs on a Button board too (its buttons are ignored) |
 | 3 | Check the USB link and reset behaviour on the BrightSign with a Button board running step 2 | Darko | 1, 2 |
 | 4 | Altium: new Peripheral project without the button ports; place inputs on the left edge, outputs on the right, then U1; shrink the outline, route, DRC | Darko (GUI), Claude (prep, checks) | 1 |
 | 5 | `board_layout_peripheral.py` from the Altium placement; `--board peripheral` in the scripts | Claude | 4 |

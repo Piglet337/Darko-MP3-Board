@@ -82,7 +82,7 @@ Every feature is available from a serial terminal at 115200 baud (`pio device mo
 | Options | `wrap on/off` (in `next` mode, go back to the first track after the last) · `volreset on/off` (reset volume to default when a track ends) |
 | Speaker output | `output` (show) · `output mono` · `output stereo` |
 | Tracks and playlists | `track` or `track 3` (length, alphabetical index, overrides) · `playlists` · `playlist 2` or `playlist party` |
-| Info | `status` · `list` (with lengths) · `errors` / `errors clear` · `rescan` (re-read the card) · `help` |
+| Info | `status` · `list` (with lengths) · `errors` / `errors clear` · `rescan` (re-read the card) · `version` · `ping` · `help` |
 | Buttons | `buttons` (ports, pins, functions, switch state and held time, LED state) |
 | LED on/off | `led <buttons> on` · `led <buttons> off` · `led <buttons> status` |
 | LED toggles | `led <buttons> toggle` (on/off) · `toggle maxoff` (max/off) · `toggle maxmin` (max/min) |

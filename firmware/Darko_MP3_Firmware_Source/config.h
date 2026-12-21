@@ -15,6 +15,13 @@
 #define FW_VERSION "dev"
 #endif
 
+/* DARKO_PERIPHERAL (env darko_peripheral): the MP3_Board_Peripheral, controlled by a BrightSign over
+ * USB serial. It has no button ports: the button table is empty, the console gets no button panel,
+ * and the Wi-Fi/Bluetooth radio is never started. See docs/pages/peripheral.md. */
+#ifndef DARKO_PERIPHERAL
+#define DARKO_PERIPHERAL 0
+#endif
+
 /* Pin choices avoid ESP32-S3 strapping pins (0, 3, 45, 46), USB (19, 20) and
  * the octal-PSRAM pins (35-37) used on N8R8/N16R8 modules. That leaves 27 GPIOs:
  * 3 for I2S, 4 for the microSD card and 20 for 10 LED buttons (switch + LED each),
@@ -231,8 +238,13 @@ constexpr uint32_t STATUS_ERROR_MS = 3000; // ms, how long it blinks after an er
  * console, so p10 is only in the table on the custom PCB (USB console).
  * Fields: LED button, label ("" = press action name),
  *   press action, hold action (None = same as press). */
+constexpr bool HAS_BUTTONS = !DARKO_PERIPHERAL;
+
 inline std::vector<darko::ButtonDef> buttonTable() {
     using darko::Action;
+
+    if (!HAS_BUTTONS)
+        return {};
 
     return {
         {PLAY_LED_BUTTON, "play", Action::Restart, Action::Stop},
@@ -296,5 +308,11 @@ constexpr const char* START_PLAYLIST = "playlist";
 constexpr const char* TRACK_SETTINGS_FILE = "/tracks.ini";
 
 constexpr uint32_t SERIAL_BAUD = 115200; // baud
+
+/* Peripheral: the BrightSign may not read the USB serial port (while it boots, or with no script).
+ * Writes then drop instead of blocking playback, and the buffer holds a whole reply (help is
+ * about 1.3 KB). */
+constexpr bool SERIAL_NEVER_BLOCKS = DARKO_PERIPHERAL;
+constexpr size_t SERIAL_TX_BUFFER = 4096; // bytes
 
 } // namespace cfg

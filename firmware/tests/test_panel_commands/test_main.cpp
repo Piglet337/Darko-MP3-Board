@@ -214,8 +214,17 @@ static void without_a_panel_led_commands_explain_why() {
     TEST_ASSERT_TRUE(err(bare.execute("buttons")));
 }
 
+static void help_with_a_panel_lists_button_commands() {
+    std::string r = cmd->execute("help");
+
+    TEST_ASSERT_TRUE(has(r, "led <buttons> on"));
+    TEST_ASSERT_TRUE(has(r, "patterns"));
+    TEST_ASSERT_TRUE(has(r, "version | ping"));
+}
+
 int main() {
     UNITY_BEGIN();
+    RUN_TEST(help_with_a_panel_lists_button_commands);
     RUN_TEST(buttons_lists_ports_pins_and_functions);
     RUN_TEST(buttons_shows_switch_state_and_held_time);
     RUN_TEST(led_on_off_and_toggles);

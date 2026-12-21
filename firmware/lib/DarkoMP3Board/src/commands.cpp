@@ -13,21 +13,23 @@
 namespace darko {
 namespace {
 
-const char* kHelp =
-    "ok: commands\n"
-    "  play | restart | pause | resume | toggle | stop\n"
-    "  next | prev | select <number|name> | random | list\n"
-    "  order alpha|preset|shuffle\n"
-    "  track [number|name]                track details: length, index, overrides\n"
-    "  playlists | playlist <id|name>     list / switch (0 = every track, 1.. = .m3u files)\n"
-    "  fwd | back                         skip within the track\n"
-    "  vol | speed | skip [up|down|reset|set <v>|min <v>|max <v>|step <v>|default <v>|<v>]\n"
-    "  mode stop | loop | loop <times> | next\n"
-    "  wrap on|off                        playlist wraps in 'next' mode\n"
-    "  volreset on|off                    reset volume when a track ends\n"
-    "  output mono|stereo                 speaker output (one amp, or left + right amps)\n"
-    "  status | errors [clear] | help     errors: recent errors with codes (E101 ...)\n"
-    "Buttons and LEDs (<buttons> = all | p3 | p1-4 | gpio7 | play | playback | navigation |\n"
+const char* kHelp = "ok: commands\n"
+                    "  play | restart | pause | resume | toggle | stop\n"
+                    "  next | prev | select <number|name> | random | list\n"
+                    "  order alpha|preset|shuffle\n"
+                    "  track [number|name]                track details: length, index, overrides\n"
+                    "  playlists | playlist <id|name>     list / switch (0 = every track, 1.. = .m3u files)\n"
+                    "  fwd | back                         skip within the track\n"
+                    "  vol | speed | skip [up|down|reset|set <v>|min <v>|max <v>|step <v>|default <v>|<v>]\n"
+                    "  mode stop | loop | loop <times> | next\n"
+                    "  wrap on|off                        playlist wraps in 'next' mode\n"
+                    "  volreset on|off                    reset volume when a track ends\n"
+                    "  output mono|stereo                 speaker output (one amp, or left + right amps)\n"
+                    "  status | errors [clear] | help     errors: recent errors with codes (E101 ...)\n"
+                    "  version | ping                     firmware version / is the board there";
+
+const char* kHelpButtons =
+    "\nButtons and LEDs (<buttons> = all | p3 | p1-4 | gpio7 | play | playback | navigation |\n"
     "  intertrack | intratrack | adjustment | volume | speed, comma-separated, no spaces):\n"
     "  buttons                            list ports, pins and functions\n"
     "  led <buttons> on | off | status\n"
@@ -489,12 +491,18 @@ std::string CommandProcessor::execute(const std::string& rawLine) {
     }
 
     if (verb == "help" || verb == "?")
-        return kHelp;
+        return panel_ ? std::string(kHelp) + kHelpButtons : kHelp;
+
+    if (verb == "version")
+        return "ok: version " + version_;
+
+    if (verb == "ping")
+        return "ok: pong";
 
     // ---- Buttons and LEDs
     if (verb == "led" || verb == "leds" || verb == "pattern" || verb == "patterns" || verb == "buttons") {
         if (!panel_)
-            return error("no buttons configured");
+            return error("this board has no buttons");
         if (verb == "buttons")
             return buttonsCommand();
 
