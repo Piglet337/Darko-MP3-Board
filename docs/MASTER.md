@@ -18,6 +18,7 @@ This page describes the project and the repository, and links every page. Every 
 | | [Specifications](pages/specifications.md) | Electrical, audio, mechanical and environmental *(generated)* |
 | | [Engineering package](pages/engineering.md) | Index of every engineering file *(generated)* |
 | | [Breadboard prototype](pages/breadboard.md) | The DevKitC-1 prototype and its wiring |
+| | [Peripheral variant](pages/peripheral.md) | MP3_Board_Peripheral: no buttons, BrightSign over USB serial, AP-only Wi-Fi update, smallest board *(proposal)* |
 | **Firmware** | [Firmware](pages/firmware.md) | IDE, environments, code layout and style, flashing, SD-card updates, build outputs |
 | | [Firmware design](pages/firmware-design.md) | Features, architecture, use cases, state machines, class and sequence diagrams |
 | | [Audio sources](pages/audio-sources.md) | With a BrightSign: play it there, upload to the card, or a pre-loaded card *(options, not built yet)* |
