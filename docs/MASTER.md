@@ -20,6 +20,7 @@ This page describes the project and the repository, and links every page. Every 
 | | [Breadboard prototype](pages/breadboard.md) | The DevKitC-1 prototype and its wiring |
 | **Firmware** | [Firmware](pages/firmware.md) | IDE, environments, code layout and style, flashing, SD-card updates, build outputs |
 | | [Firmware design](pages/firmware-design.md) | Features, architecture, use cases, state machines, class and sequence diagrams |
+| | [Audio sources](pages/audio-sources.md) | With a BrightSign: play it there, upload to the card, or a pre-loaded card *(options, not built yet)* |
 | | [DarkoMP3Board library](pages/darko-mp3-board-library.md) | The player logic, module by module |
 | | [Required libraries](pages/required-libraries.md) | What PlatformIO installs for the build |
 | | [Tests](pages/tests.md) | The unit tests and the full test run |

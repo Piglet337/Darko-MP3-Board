@@ -63,6 +63,33 @@ METAL = "#c3c8ce"
 SOCKET_HEAD_D, SOCKET_HEAD_K, SOCKET_HEX = 5.5, 3.0, 2.5
 PAN_HEAD_D, PAN_HEAD_K = 5.6, 2.4
 INSERT_OD, INSERT_L = 4.6, 4.0
+# 3D prints come out a little off size (the models are right), so the sheets are sized to the measured prints.
+# Measure the printed board and case across x and y and put the numbers here.
+PRINTED_BOARD = (99.7, 74.9)  # designed L.WIDTH x L.HEIGHT = 100 x 75; height with a JST header 11.36 (11.4)
+PRINTED_CASE = (105.82, 80.75)  # designed 106 x 81 (board + 2 x (GAP + WALL)); closed height 23.27 (24)
+CASE_SIZE = (L.WIDTH + 2 * (E.GAP + E.WALL), L.HEIGHT + 2 * (E.GAP + E.WALL))
+BOARD_SX, BOARD_SY = PRINTED_BOARD[0] / L.WIDTH, PRINTED_BOARD[1] / L.HEIGHT
+CASE_SX, CASE_SY = PRINTED_CASE[0] / CASE_SIZE[0], PRINTED_CASE[1] / CASE_SIZE[1]
+BOARD_W, BOARD_H = L.WIDTH * BOARD_SX, L.HEIGHT * BOARD_SY  # the board stickers on the sheet
+
+
+def stretched(items, ox, oy, sx=BOARD_SX, sy=BOARD_SY):
+    """Artwork drawn at design size from (ox, oy), stretched to the printed size."""
+    if sx == sy == 1:
+        return list(items)
+    return [
+        f'<g transform="translate({ox:.3f} {oy:.3f}) scale({sx:.5f} {sy:.5f}) translate({-ox:.3f} {-oy:.3f})">'
+        + "".join(items)
+        + "</g>"
+    ]
+
+
+def stretch_note(name, design, printed):
+    if design == printed:
+        return f"{printed[0]:g} × {printed[1]:g} mm"
+    return f"{printed[0]:g} × {printed[1]:g} mm, sized to the printed {name} (designed {design[0]:g} × {design[1]:g})"
+
+
 FOOT_D = 7.9  # 3M Bumpon SJ5302-type; sits in the Ø9.5 recess
 VELCRO_W = 19.0  # 3/4 in strips, narrowed to fit the area
 
@@ -951,7 +978,7 @@ def edge_pieces():
                 else "left" if x0 == x1 == 0 else "right" if x0 == x1 == L.WIDTH else "notch"
             )
         )
-        out.append((name, math.hypot(x1 - x0, y1 - y0)))
+        out.append((name, round(math.hypot((x1 - x0) * BOARD_SX, (y1 - y0) * BOARD_SY), 2)))
     return out
 
 
@@ -977,7 +1004,7 @@ def edge_strips(x0, y0):
         for name, length in row:
             out += edge_strip(x, y, name, length)
             x += length + (8.0 if name != "notch" else 5.0)
-        y += 6.0
+        y += 5.5
     return out, y - y0
 
 
@@ -1098,8 +1125,10 @@ def detail_map(side, bx0, by0, bx1, by1):
     return q
 
 
-def numbered_detail(ref, side, ox, oy, scale, size):
-    """The part's area on one side, each net in its own colour with a numbered marker: (items, w, h, nets)."""
+def numbered_detail(ref, side, ox, oy, scale, size, sy=None):
+    """The part's area on one side, each net in its own colour with a numbered marker: (items, w, h, nets).
+    sy: the y scale, if not scale (1:1 cards are stretched to the printed board)."""
+    sx, sy = scale, scale if sy is None else sy
     segs, vias, zones, pads = copper()
     b, (bx0, by0, bx1, by1) = part_region(ref)
     layer = "F.Cu" if side == "top" else "B.Cu"
@@ -1151,25 +1180,25 @@ def numbered_detail(ref, side, ox, oy, scale, size):
     )
     pu0, pu1 = min(pu0, pu1), max(pu0, pu1)
     if side == "top":
-        inner.append(rect(pu0, pv0, pu1 - pu0, pv1 - pv0, fill=PINK, stroke="#000", width=CUT / scale))
+        inner.append(rect(pu0, pv0, pu1 - pu0, pv1 - pv0, fill=PINK, stroke="#000", width=CUT / min(sx, sy)))
     else:
         inner.append(rect(pu0, pv0, pu1 - pu0, pv1 - pv0, stroke=SILK, width=0.18))
     inner.append(
         text((pu0 + pu1) / 2, (pv0 + pv1) / 2 + 0.6, ref, 2.0, "middle", "bold", "#831843" if side == "top" else SILK)
     )
     out = [
-        f'<g transform="translate({ox:.3f} {oy:.3f}) scale({scale:g})">'
+        f'<g transform="translate({ox:.3f} {oy:.3f}) scale({sx:.5f} {sy:.5f})">'
         f'<clipPath id="{cid}"><rect width="{W:.3f}" height="{H:.3f}"/></clipPath>'
         f'<g clip-path="url(#{cid})">' + "".join(inner) + "</g></g>"
     ]
     r = size * 0.8
     for k, (net, c, u, v) in enumerate(nets, 1):
-        cx, cy = ox + u * scale, oy + v * scale
+        cx, cy = ox + u * sx, oy + v * sy
         out += [
             circle(cx, cy, r, fill=c, stroke="#000", width=size * 0.08),
             text(cx, cy + size * 0.36, str(k), size, "middle", "bold", "#000"),
         ]
-    return out, W * scale, H * scale, nets
+    return out, W * sx, H * sy, nets
 
 
 def number_key(x, y, nets, size, cols, col_w):
@@ -1207,13 +1236,14 @@ def detail_page(ref, name, side, card_cols, big_cols):
                 else f" and lay it on the bottom sticker over {ref}'s white outline"
             )
             + "; lift it off to see the sticker again.",
-            "The colours here are only for this card; the numbers are for reading it.",
+            "The colours here are only for this card; the numbers are for reading it."
+            + (" The 1:1 cards are sized to the printed board." if BOARD_SY != 1 or BOARD_SX != 1 else ""),
         ],
     )
     y = page.top + 6
     x = MARGIN + 2
     for k in range(2):
-        items, w, h, nets = numbered_detail(ref, side, x, y, 1.0, 0.95)
+        items, w, h, nets = numbered_detail(ref, side, x, y, BOARD_SX, 0.95, BOARD_SY)
         key, kh = number_key(x + w + 1.5, y + 0.8, nets, 0.95, card_cols, 13.0)
         cw = w + 1.5 + card_cols * 13.0
         page.add(*items, *key, rect(x - 1.0, y - 1.0, cw + 2.0, max(h, kh) + 2.0, stroke="#000", width=CUT, rx="1"))
@@ -1292,7 +1322,7 @@ def face_items(b, side, L_, T, ink):
 
 def wrap(b, ox, oy):
     """Cross-shaped net: the top face in the middle (board top view, back edge up), a side on each edge."""
-    w, d, h = b.x1 - b.x0, b.y1 - b.y0, b.height
+    w, d, h = (b.x1 - b.x0) * BOARD_SX, (b.y1 - b.y0) * BOARD_SY, b.height
     fill, ink = STYLE[b.kind]
     tx, ty = ox + h, oy + h
     out = []
@@ -1337,7 +1367,7 @@ def captions(b):
 
 def wrap_size(b):
     """Room a wrap takes on the sheet, captions included: (width, height, net width)."""
-    w, d, h = b.x1 - b.x0, b.y1 - b.y0, b.height
+    w, d, h = (b.x1 - b.x0) * BOARD_SX, (b.y1 - b.y0) * BOARD_SY, b.height
     cap_w = max(len(c) for c in captions(b)) * 0.52 * 2.0
     return max(w + 2 * h, cap_w), d + 2 * h + 6.5, w + 2 * h
 
@@ -1491,16 +1521,20 @@ def overlay_page():
     page = Page(
         "Lid overlay · 1:1 · two copies",
         [
-            f"{w:g} × {h:g} mm. Cut along the outer edge and cut out the 10 pink button openings.",
+            f"{stretch_note('lid', (w, h), (round(w * CASE_SX, 2), round(h * CASE_SY, 2)))}. Cut along the outer edge and cut out the 10 pink button openings.",
             "Punch out the pink BOOT / RESET pinholes. PWR / STATUS windows (blue dashed): cut them out or leave them.",
             "Glue it into the 0.3 mm recess on top of the lid (glue stick or spray mount), or print on sticker paper.",
             f"Artwork: {OVERLAY.relative_to(ROOT).as_posix()} (regenerate with make_enclosure.py).",
         ],
     )
-    x = (PAGE_W - w) / 2
+    pw, ph = w * CASE_SX, h * CASE_SY
+    x = (PAGE_W - pw) / 2
     for k in range(2):
-        y = page.top + 4 + k * (h + 14)
-        page.add(f'<svg x="{x:.3f}" y="{y:.3f}" width="{w:g}" height="{h:g}" viewBox="0 0 {w:g} {h:g}">{body}</svg>')
+        y = page.top + 4 + k * (ph + 14)
+        page.add(
+            f'<svg x="{x:.3f}" y="{y:.3f}" width="{pw:.3f}" height="{ph:.3f}" viewBox="0 0 {w:g} {h:g}" '
+            f'preserveAspectRatio="none">{body}</svg>'
+        )
     return page
 
 
@@ -1508,21 +1542,22 @@ def board_page():
     page = Page(
         "Board sticker, top · 1:1 · two copies",
         [
-            f"{L.WIDTH:g} × {L.HEIGHT:g} mm board top. Parts under {L.MODEL_MIN_HEIGHT:g} mm tall are printed here; "
-            "the 3D-printed board has the rest as blocks.",
+            f"Board top, {stretch_note('board', (L.WIDTH, L.HEIGHT), PRINTED_BOARD)}.",
+            f"Parts under {L.MODEL_MIN_HEIGHT:g} mm tall are printed here; the 3D-printed board has the rest as blocks.",
             "Cut the outline and every pink area (the four holes and the block windows), slide it over the blocks, glue it.",
             f"Traces: the routed rev A board ({COPPER_FILE} at {COPPER_REV}). Small parts: pcb_design.py; blocks: board_layout.py.",
         ],
     )
-    x = (PAGE_W - L.WIDTH) / 2
+    x = (PAGE_W - BOARD_W) / 2
     for k in range(2):
-        page.add(*board_sticker(x, page.top + 4 + k * (L.HEIGHT + 8)))
+        y = page.top + 4 + k * (BOARD_H + 6)
+        page.add(*stretched(board_sticker(x, y), x, y))
     key, key_h = piece_key(MARGIN, page.top + 4, x - MARGIN - 2)
     page.add(*key)
-    assert key_h <= 2 * L.HEIGHT + 8, "board key overflows"
-    items, h = legend(MARGIN, page.top + 4 + 2 * (L.HEIGHT + 8) - 2, PAGE_W - 2 * MARGIN)
+    assert key_h <= 2 * BOARD_H + 6, "board key overflows"
+    items, h = legend(MARGIN, page.top + 4 + 2 * (BOARD_H + 6) - 2, PAGE_W - 2 * MARGIN)
     page.add(*items)
-    assert page.top + 2 + 2 * (L.HEIGHT + 8) + h < CONTENT_BOTTOM, "top page overflows"
+    assert page.top + 2 + 2 * (BOARD_H + 6) + h < CONTENT_BOTTOM, "top page overflows"
     return page
 
 
@@ -1530,22 +1565,22 @@ def bottom_page():
     page = Page(
         "Board sticker, bottom, and edge strips · 1:1 · two copies",
         [
-            "Bottom: seen from below (mirrored), so it lines up when glued under the board. Cut out the pink holes. "
-            "White outlines: the big top-side parts (x-ray); dashed: top traces under them, from their vias "
-            "to the part's edge. Squares: where a trace ends. Circles: vias. Silver: exposed pads.",
+            f"Bottom, {stretch_note('board', (L.WIDTH, L.HEIGHT), PRINTED_BOARD)}.",
+            "Seen from below (mirrored), so it lines up when glued under the board. Cut out the pink holes. "
+            "The board key says what each piece is.",
             f"Edge strips: {L.THICKNESS:g} mm tall, the board's thickness. Glue each round the matching edge of the printed board.",
             "Front edge: the button rows behind it; back edge: the audio connectors; left edge: USB-C and microSD. "
             "Copper colours: key on page 1.",
         ],
     )
-    x = (PAGE_W - L.WIDTH) / 2
+    x = (PAGE_W - BOARD_W) / 2
     y = page.top + 4
     key, key_h = piece_key(MARGIN, y, x - MARGIN - 2, bottom=True)
     page.add(*key)
-    assert key_h <= 2 * L.HEIGHT + 8, "board key overflows"
+    assert key_h <= 2 * BOARD_H + 6, "board key overflows"
     for _ in range(2):
-        page.add(*board_bottom(x, y))
-        y += L.HEIGHT + 8
+        page.add(*stretched(board_bottom(x, y), x, y))
+        y += BOARD_H + 6
     for _ in range(2):
         items, h = edge_strips(MARGIN + 2, y)
         page.add(*items)
@@ -1560,6 +1595,11 @@ def wrap_pages():
         "Cut the solid outline, fold the four sides down on the dashed lines and glue it round the block.",
         "Top label only: cut along the dashed lines instead. The face with the opening drawn on it faces out of the wall.",
     ]
+    if (BOARD_SX, BOARD_SY) != (1, 1):
+        notes.append(
+            f"Top faces are sized to the printed board ({BOARD_SX * 100:.1f} % across, {BOARD_SY * 100:.1f} % "
+            "front to back); side heights are as designed."
+        )
     by_ref = {b.ref: b for b in blocks()}
     order = [by_ref.pop(r) for r in WRAP_ORDER if r in by_ref] + list(by_ref.values())
     pages = [Page("Part wraps · 1:1", notes)]
