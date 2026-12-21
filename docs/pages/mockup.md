@@ -20,6 +20,16 @@ All of them are in [hardware/mockup/](../../hardware/mockup/), US Letter (they f
 | [darko_mockup_all.pdf](../../hardware/mockup/darko_mockup_all.pdf) | All four in one file | |
 | [darko_mockup_descriptions.md](../../hardware/mockup/darko_mockup_descriptions.md) | The sheets' words without the artwork: instructions, colour table, board key, J2 and U1 net keys | Read on screen or print as a reference. |
 
+## Fitting the actual print
+
+3D prints come out a little off size, though the models are right, so the sheets are sized to the measured prints rather than to the design. Measured so far: the board at 99.7 × 74.9 mm (designed 100 × 75; with a JST header 11.36 mm tall, designed 11.4) and the case at 105.82 × 80.75 mm, 23.27 mm tall closed (designed 106 × 81 × 24).
+
+- **Board-sized artwork** follows the printed board: the top and bottom stickers, the 1:1 J2 and U1 cards, the edge-strip lengths, and the top faces of the part wraps (their side heights stay as designed, since the measured height matches).
+- **The lid overlay** follows the printed case.
+- **The hardware sheet** (screws, inserts, feet, velcro) stays 1:1: those are real parts.
+
+Each page's notes give the size it was made for. After a reprint, measure the board and the case across x and y, set `PRINTED_BOARD` and `PRINTED_CASE` at the top of `make_mockup_prints.py`, and regenerate (set them to the design sizes for an exact 1:1).
+
 ## Copper colours
 
 The traces, vias and pours on both board stickers are coloured by what they carry, so a circuit can be followed from part to part. The key is printed under the top stickers. The bottom sticker uses the same colours, and adds an x-ray of the top side:
