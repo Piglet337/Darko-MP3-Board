@@ -1,18 +1,18 @@
 # Darko MP3 Board: audio sources with a BrightSign
 
-The board can be used on its own or next to a BrightSign player. These are the three ways it can get its audio, in order of preference. Only option 3 works with the current firmware. Options 1 and 2 are not built yet, and the BrightSign side hasn't been checked against a particular model.
+The board can be used on its own or next to a BrightSign player. These are the three ways it can get its audio, in order of preference. In every option the BrightSign connects to the board over **USB** (J1): this link is integral to the design, not an extra. Only option 3 works with the current firmware. Options 1 and 2 are not built yet, and the BrightSign side hasn't been checked against a particular model.
 
 | | Option | Where the audio lives | Who plays it | Board hardware | Firmware needed |
 |---|---|---|---|---|---|
-| 1 | **Ideal:** played by the BrightSign | On the BrightSign | The BrightSign, through its own audio output | No change | Send button presses to the BrightSign, and drive the LEDs from it |
+| 1 | **Ideal:** played by the BrightSign | On the BrightSign | The BrightSign, through its own audio output | No change; power for J1 to work out | USB serial: send button presses to the BrightSign, and drive the LEDs from it |
 | 2 | **Else:** uploaded by the BrightSign | Copied by the BrightSign to the board's microSD card over USB | The board | No change to the board; power for J1 to work out | Show the card as a USB drive (no Wi-Fi server), then rescan it |
-| 3 | **Alternative:** stored on the card | Put on the card by hand; the BrightSign uploads nothing | The board | No change | None: this is how the board works today |
+| 3 | **Alternative:** stored on the card | Put on the card by hand; the BrightSign uploads nothing | The board | No change; power for J1 to work out | USB serial commands from the BrightSign (playback works on its own today) |
 
 ## 1. Audio stored on the BrightSign and played there
 
 The BrightSign plays the sound itself. The board becomes the button and LED controller: it reports presses and holds to the BrightSign and lights the LEDs as the BrightSign tells it. The board's amplifiers, DAC and card aren't used for playback.
 
-- **Link:** UDP messages over Wi-Fi (the module's 2.4 GHz radio) are the likely choice. USB serial over J1 is the alternative, if the BrightSign model accepts a USB CDC serial device. Both need checking on the chosen model.
+- **Link:** USB serial over J1. The ESP32-S3's native USB shows up on the BrightSign as a USB CDC serial port; presses go out and LED commands come in as text lines. Check that the chosen BrightSign model opens a USB CDC device as a serial port, and that opening it doesn't reset the board. No Wi-Fi.
 - **Audio into the board isn't possible:** the board has no line or digital audio input, and every usable GPIO is already taken ([hardware](hardware.md)). The BrightSign's audio has to go to the speakers directly.
 - **Open questions:** which BrightSign model and firmware; the message format for presses and LED commands; whether the board still needs its own outputs in this setup.
 
@@ -29,9 +29,11 @@ The BrightSign keeps the master copy of the audio and copies it to the board, wh
 
 ## 3. Audio stored directly on the card
 
-The audio is put on the microSD card by hand and the BrightSign doesn't touch it. The board works on its own, as described in the [user guide](user-guide.md). The BrightSign can still send commands to the board in this setup, over the same link as option 1, but no files.
+The audio is put on the microSD card by hand and the BrightSign doesn't touch it. The board plays on its own, as described in the [user guide](user-guide.md). The BrightSign still drives it over USB serial (play, stop, volume, and so on: the existing console commands), but sends no files.
 
 ## What the options share
 
-- Options 1 and 2 both need a link between the board and the BrightSign, so choosing it comes first. If both use USB (serial for commands, the drive for files), one cable does both jobs and the board needs no Wi-Fi for audio.
+- **USB is the one link for every option:** serial for commands (all three), plus the drive for files (option 2). One cable, and no Wi-Fi for audio.
+- **Power is the shared problem:** J1 is also the 5 V input, and a BrightSign port can't be expected to supply 2 A. The choices (a power injector, a separate 5 V input, or a volume limit) are in [peripheral.md](peripheral.md#power-with-the-brightsign-on-j1).
+- The USB serial command format (`ok` / `error E…` replies, `[...]` event lines) is proposed in [peripheral.md](peripheral.md#5-host-link-usb-serial-from-the-brightsign).
 - The Wi-Fi radio is already planned for firmware updates ([enclosure](enclosure.md): the antenna keep-out and the "don't mount on metal" rule).
