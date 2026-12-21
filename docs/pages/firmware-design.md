@@ -16,7 +16,7 @@ Diagrams are generated: `python software/tools/make_design_diagrams.py` (design)
 - **Serial console:** playback, playlist, track, LED, pattern, button and error commands (see the [user guide](user-guide.md)).
 - **Errors:** numbered error codes (E1xx SD card, E2xx audio, E3xx settings, E4xx LEDs, E5xx update). Errors are kept in a log of recent errors, printed on the console and listed by `errors`.
 - **Firmware update from the card:** put `firmware.bin` in the card root. It's written to the spare OTA slot and the file is renamed `.applied` or `.failed`.
-- **Quality:** 199 unit tests on the PC. `python software/tools/run_tests.py` runs the format check, then tests and ESP32 builds in both code styles. A pre-commit hook checks formatting.
+- **Quality:** 204 unit tests on the PC. `python software/tools/run_tests.py` runs the format check, then tests and ESP32 builds in both code styles. A pre-commit hook checks formatting.
 
 ## Architecture
 [![Architecture](../images/diagrams/architecture.svg)](../images/diagrams/architecture.svg)

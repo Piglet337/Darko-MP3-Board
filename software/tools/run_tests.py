@@ -55,7 +55,12 @@ def check_style(project, env, quick):
     pio = [sys.executable, "-m", "platformio"]
     ok = run("unit tests", pio + ["test", "-e", "native", "-d", project], project, env)
     if not quick:
-        ok &= run("ESP32 builds", pio + ["run", "-e", "esp32s3", "-e", "darko_pcb", "-d", project], project, env)
+        ok &= run(
+            "ESP32 builds",
+            pio + ["run", "-e", "esp32s3", "-e", "darko_pcb", "-e", "darko_peripheral", "-d", project],
+            project,
+            env,
+        )
     return ok
 
 

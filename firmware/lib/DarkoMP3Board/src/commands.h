@@ -17,7 +17,8 @@ namespace darko {
 
 /* Text command console (serial). execute() returns a reply starting with
  * "ok" or "error", or "" for a blank line. Type "help" for the list.
- * panel is optional; without it the button/LED commands report an error. */
+ * panel is optional (the Peripheral board has none); without it the button/LED commands
+ * report an error and help leaves them out. */
 class CommandProcessor {
 public:
     CommandProcessor(PlayerController& player, RandomFn random, ButtonPanel* panel = nullptr,
@@ -26,6 +27,9 @@ public:
 
     // Error log shown by the "errors" command.
     void setErrorLog(ErrorLog* log) { errors_ = log; }
+
+    // Firmware version shown by the "version" command.
+    void setVersion(const std::string& version) { version_ = version; }
 
 private:
     std::string ledCommand(const std::vector<std::string>& args);
@@ -38,6 +42,7 @@ private:
     ButtonPanel* panel_;
     Library* library_;
     ErrorLog* errors_ = nullptr;
+    std::string version_ = "dev";
 };
 
 } // namespace darko

@@ -201,6 +201,30 @@ static void help_lists_commands() {
     TEST_ASSERT_TRUE(has(r, "mode"));
 }
 
+// The Peripheral board has no buttons: no panel is given to the console.
+static void help_without_buttons_leaves_out_button_commands() {
+    std::string r = cmd->execute("help");
+
+    TEST_ASSERT_TRUE(has(r, "version | ping"));
+    TEST_ASSERT_FALSE(has(r, "led <buttons>"));
+    TEST_ASSERT_FALSE(has(r, "patterns"));
+}
+
+static void button_commands_without_buttons_report_an_error() {
+    const char* verbs[] = {"buttons", "led all on", "leds", "patterns", "pattern pulse"};
+
+    for (const char* v : verbs)
+        TEST_ASSERT_EQUAL_STRING("error: this board has no buttons", cmd->execute(v).c_str());
+}
+
+static void version_command_reports_the_firmware_version() {
+    TEST_ASSERT_EQUAL_STRING("ok: version dev", cmd->execute("version").c_str());
+    cmd->setVersion("1.2.3");
+    TEST_ASSERT_EQUAL_STRING("ok: version 1.2.3", cmd->execute("VERSION").c_str());
+}
+
+static void ping_answers_pong() { TEST_ASSERT_EQUAL_STRING("ok: pong", cmd->execute("ping").c_str()); }
+
 static void output_layout_command() {
     TEST_ASSERT_EQUAL_STRING("ok: output stereo", cmd->execute("output").c_str());
     TEST_ASSERT_EQUAL_STRING("ok: output mono", cmd->execute("output MONO").c_str());
@@ -298,6 +322,10 @@ int main() {
     RUN_TEST(list_marks_the_current_track);
     RUN_TEST(status_reports_state_track_and_settings);
     RUN_TEST(help_lists_commands);
+    RUN_TEST(help_without_buttons_leaves_out_button_commands);
+    RUN_TEST(button_commands_without_buttons_report_an_error);
+    RUN_TEST(version_command_reports_the_firmware_version);
+    RUN_TEST(ping_answers_pong);
     RUN_TEST(output_layout_command);
     RUN_TEST(unplayable_tracks_are_explained);
     RUN_TEST(errors_command_lists_and_clears);

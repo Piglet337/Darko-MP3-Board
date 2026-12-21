@@ -18,6 +18,7 @@ From the repository root, add `-d firmware` to any `pio` command instead.
 |---|---|---|
 | `esp32s3` (default) | ESP32-S3-DevKitC-1 breadboard prototype | UART port (115200) |
 | `darko_pcb` | Darko custom PCB | native USB CDC |
+| `darko_peripheral` | [MP3_Board_Peripheral](peripheral.md): no buttons, BrightSign over USB serial | native USB CDC (never blocks) |
 | `native` | Unit tests on the PC | — |
 
 ## Code layout

@@ -6,7 +6,8 @@
  * in the card root (playlist 0) and every *.m3u (playlists 1..), read track
  * lengths and /tracks.ini overrides; start on /playlist.m3u if present.
  * Buttons: N LED buttons (src/config.h); each runs its press action on a
- *   short press and its hold action after LONG_PRESS_MS.
+ *   short press and its hold action after LONG_PRESS_MS. The Peripheral
+ *   build (DARKO_PERIPHERAL) has none: a BrightSign sends console commands.
  * Serial console (115200): every playback, navigation, adjustment, button
  * LED and pattern command; type "help". */
 
@@ -67,7 +68,7 @@ darko::PlayerController player(audio, library.at(0), hardwareRandom, playerSetti
 darko::ButtonPanel panel(
     cfg::buttonTable(), hardwareRandom, [] { return static_cast<uint32_t>(millis()); }, ledSettings(), cfg::DEBOUNCE_MS,
     cfg::LONG_PRESS_MS);
-darko::CommandProcessor console(player, hardwareRandom, &panel, &library);
+darko::CommandProcessor console(player, hardwareRandom, cfg::HAS_BUTTONS ? &panel : nullptr, &library);
 darko::ErrorLog errorLog;
 uint32_t loggedFailures = 0; // player failures already in errorLog
 
@@ -349,20 +350,33 @@ void handleConsole() {
     }
 }
 
+void setupSerial() {
+#if ARDUINO_USB_CDC_ON_BOOT
+    if (cfg::SERIAL_NEVER_BLOCKS) {
+        Serial.setTxBufferSize(cfg::SERIAL_TX_BUFFER);
+        Serial.setTxTimeoutMs(0);
+    }
+#endif
+
+    Serial.begin(cfg::SERIAL_BAUD);
+    delay(200);
+}
+
 } // namespace
 
 void setup() {
     pinMode(cfg::STATUS_LED_GPIO, OUTPUT);
     digitalWrite(cfg::STATUS_LED_GPIO, LOW);
-    Serial.begin(cfg::SERIAL_BAUD);
-    delay(200);
-    Serial.printf("\nDarko MP3 Board firmware %s (type 'help')\n", FW_VERSION);
+    setupSerial();
+    Serial.printf("\n%s firmware %s (type 'help')\n",
+                  cfg::HAS_BUTTONS ? "Darko MP3 Board" : "Darko MP3 Board Peripheral", FW_VERSION);
     errorLog.setHandler([](const darko::LoggedError& e) {
         Serial.printf("[error] %s (%s)\n", e.error.describe().c_str(), darko::errorAreaName(e.error.area()));
         errorSeen = true;
         lastErrorMs = millis();
     });
     console.setErrorLog(&errorLog);
+    console.setVersion(FW_VERSION);
 
     setupButtons();
     SPI.begin(cfg::SD_SCK_GPIO, cfg::SD_MISO_GPIO, cfg::SD_MOSI_GPIO, cfg::SD_CS_GPIO);

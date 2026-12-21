@@ -8,7 +8,7 @@ Generated files are never edited by hand: change the source (usually `board_layo
 
 | Script | What it does |
 |---|---|
-| [run_tests.py](../../software/tools/run_tests.py) | The full test run: the format check and the enclosure fit check, then the unit tests and both ESP32 builds, in the standard style and again in house style on a formatted copy. `--quick` skips the builds. See [tests](tests.md). |
+| [run_tests.py](../../software/tools/run_tests.py) | The full test run: the format check and the enclosure fit check, then the unit tests and the three ESP32 builds (`esp32s3`, `darko_pcb`, `darko_peripheral`), in the standard style and again in house style on a formatted copy. `--quick` skips the builds. See [tests](tests.md). |
 | [format_code.py](../../software/tools/format_code.py) | Formats the C/C++ (clang-format with `firmware/.clang-format`) and the Python (Black). `--check` only reports; `--style house` applies the optional house style ([house-style.clang-format](../../software/tools/house-style.clang-format)). The pre-commit hook runs `--check`. |
 | [copy_firmware.py](../../software/tools/copy_firmware.py) | PlatformIO post-build step (`extra_scripts` in `firmware/platformio.ini`): writes `firmware/bin/firmware.bin` for the SD card and `firmware/bin/<env>/` (bootloader, partitions, app and `flash.txt`) for flashing a blank board. |
 
