@@ -18,6 +18,7 @@ This page describes the project and the repository, and links every page. Every 
 | | [Specifications](pages/specifications.md) | Electrical, audio, mechanical and environmental *(generated)* |
 | | [Engineering package](pages/engineering.md) | Index of every engineering file *(generated)* |
 | | [Breadboard prototype](pages/breadboard.md) | The DevKitC-1 prototype and its wiring |
+| | [Audio Board redesign (226MP3)](pages/audio-board.md) | 12 V, 6 slots for plug-in output cartridges (3.5 mm analog, amplifier, split mono, USB-C digital, expander, Bluetooth, Auracast), AUX in, streams and routing, Standalone / Peripheral MODE; replaces the Peripheral once approved *(proposal)* |
 | | [Peripheral variant](pages/peripheral.md) | MP3_Board_Peripheral: no buttons, BrightSign over USB serial, AP-only Wi-Fi update, smallest board *(proposal)* |
 | **Firmware** | [Firmware](pages/firmware.md) | IDE, environments, code layout and style, flashing, SD-card updates, build outputs |
 | | [Firmware design](pages/firmware-design.md) | Features, architecture, use cases, state machines, class and sequence diagrams |
